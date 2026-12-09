@@ -1,0 +1,518 @@
+{
+    "af": {
+        "native": "Afrikaans",
+        "localized": "Африкаанс"
+    },
+    "ak": {
+        "native": "Akan",
+        "localized": "Акан"
+    },
+    "am": {
+        "native": "አማርኛ",
+        "localized": "Амхар"
+    },
+    "ar": {
+        "native": "العربية",
+        "localized": "Араб"
+    },
+    "as": {
+        "native": "অসমীয়া",
+        "localized": "Ассам"
+    },
+    "az": {
+        "native": "Azərbaycan",
+        "localized": "Азербайжан"
+    },
+    "be": {
+        "native": "Беларуская",
+        "localized": "Беларусь"
+    },
+    "bg": {
+        "native": "Български",
+        "localized": "Болгар"
+    },
+    "bho": {
+        "native": "भोजपुरी",
+        "localized": "Божпури"
+    },
+    "bm": {
+        "native": "Bamanakan",
+        "localized": "Бамбара"
+    },
+    "bn": {
+        "native": "বাংলা",
+        "localized": "Бенгал"
+    },
+    "bs": {
+        "native": "Bosanski",
+        "localized": "Босни"
+    },
+    "ca": {
+        "native": "Català",
+        "localized": "Каталан"
+    },
+    "ceb": {
+        "native": "Cebuano",
+        "localized": "Себуано"
+    },
+    "ckb": {
+        "native": "کوردیی ناوەندی",
+        "localized": "Төв Курд"
+    },
+    "cs": {
+        "native": "Čeština",
+        "localized": "Чех"
+    },
+    "cy": {
+        "native": "Cymraeg",
+        "localized": "Уэльс"
+    },
+    "da": {
+        "native": "Dansk",
+        "localized": "Дани"
+    },
+    "de": {
+        "native": "Deutsch",
+        "localized": "Герман"
+    },
+    "de_AT": {
+        "native": "Deutsch (Österreich)",
+        "localized": "Герман (Австри)"
+    },
+    "de_CH": {
+        "native": "Deutsch (Schweiz)",
+        "localized": "Герман (Швейцарь)"
+    },
+    "doi": {
+        "native": "डोगरी",
+        "localized": "Догри"
+    },
+    "ee": {
+        "native": "Eʋegbe",
+        "localized": "Эвэ"
+    },
+    "el": {
+        "native": "Ελληνικά",
+        "localized": "Грек"
+    },
+    "en": {
+        "native": "English",
+        "localized": "Англи"
+    },
+    "en_CA": {
+        "native": "English (Canada)",
+        "localized": "Англи (Канад)"
+    },
+    "eo": {
+        "native": "Esperanto",
+        "localized": "Эсперанто"
+    },
+    "es": {
+        "native": "Español",
+        "localized": "Испани"
+    },
+    "et": {
+        "native": "Eesti",
+        "localized": "Эстони"
+    },
+    "eu": {
+        "native": "Euskara",
+        "localized": "Баск"
+    },
+    "fa": {
+        "native": "فارسی",
+        "localized": "Перс"
+    },
+    "fi": {
+        "native": "Suomi",
+        "localized": "Фин"
+    },
+    "fil": {
+        "native": "Filipino",
+        "localized": "Филипино"
+    },
+    "fr": {
+        "native": "Français",
+        "localized": "Франц"
+    },
+    "fy": {
+        "native": "Frysk",
+        "localized": "Баруун Фриз"
+    },
+    "ga": {
+        "native": "Gaeilge",
+        "localized": "Ирланд"
+    },
+    "gd": {
+        "native": "Gàidhlig",
+        "localized": "Шотландын Гел"
+    },
+    "gl": {
+        "native": "Galego",
+        "localized": "Галего"
+    },
+    "gu": {
+        "native": "ગુજરાતી",
+        "localized": "Гужарати"
+    },
+    "ha": {
+        "native": "Hausa",
+        "localized": "Хауса"
+    },
+    "haw": {
+        "native": "ʻŌlelo Hawaiʻi",
+        "localized": "Хавай"
+    },
+    "he": {
+        "native": "עברית",
+        "localized": "Еврей"
+    },
+    "hi": {
+        "native": "हिन्दी",
+        "localized": "Хинди"
+    },
+    "hr": {
+        "native": "Hrvatski",
+        "localized": "Хорват"
+    },
+    "ht": {
+        "native": "Créole Haïtien",
+        "localized": "Гаитийн Креол"
+    },
+    "hu": {
+        "native": "Magyar",
+        "localized": "Мажар"
+    },
+    "hy": {
+        "native": "Հայերեն",
+        "localized": "Армен"
+    },
+    "id": {
+        "native": "Indonesia",
+        "localized": "Индонези"
+    },
+    "ig": {
+        "native": "Igbo",
+        "localized": "Игбо"
+    },
+    "is": {
+        "native": "Íslenska",
+        "localized": "Исланд"
+    },
+    "it": {
+        "native": "Italiano",
+        "localized": "Итали"
+    },
+    "ja": {
+        "native": "日本語",
+        "localized": "Япон"
+    },
+    "ka": {
+        "native": "ქართული",
+        "localized": "Гүрж"
+    },
+    "kk": {
+        "native": "Қазақ Тілі",
+        "localized": "Казах"
+    },
+    "km": {
+        "native": "ខ្មែរ",
+        "localized": "Кхмер"
+    },
+    "kn": {
+        "native": "ಕನ್ನಡ",
+        "localized": "Каннада"
+    },
+    "ko": {
+        "native": "한국어",
+        "localized": "Солонгос"
+    },
+    "ku": {
+        "native": "Kurdî",
+        "localized": "Курд"
+    },
+    "ky": {
+        "native": "Кыргызча",
+        "localized": "Киргиз"
+    },
+    "lb": {
+        "native": "Lëtzebuergesch",
+        "localized": "Люксембург"
+    },
+    "lg": {
+        "native": "Luganda",
+        "localized": "Ганда"
+    },
+    "ln": {
+        "native": "Lingála",
+        "localized": "Лингала"
+    },
+    "lo": {
+        "native": "ລາວ",
+        "localized": "Лаос"
+    },
+    "lt": {
+        "native": "Lietuvių",
+        "localized": "Литва"
+    },
+    "lv": {
+        "native": "Latviešu",
+        "localized": "Латви"
+    },
+    "mai": {
+        "native": "मैथिली",
+        "localized": "Май"
+    },
+    "mg": {
+        "native": "Malagasy",
+        "localized": "Малагаси"
+    },
+    "mi": {
+        "native": "Māori",
+        "localized": "Маори"
+    },
+    "mk": {
+        "native": "Македонски",
+        "localized": "Македон"
+    },
+    "ml": {
+        "native": "മലയാളം",
+        "localized": "Малаялам"
+    },
+    "mn": {
+        "native": "Монгол",
+        "localized": "Монгол"
+    },
+    "mni_Mtei": {
+        "native": "Manipuri",
+        "localized": "Манипури"
+    },
+    "mr": {
+        "native": "मराठी",
+        "localized": "Марати"
+    },
+    "ms": {
+        "native": "Melayu",
+        "localized": "Малай"
+    },
+    "mt": {
+        "native": "Malti",
+        "localized": "Малта"
+    },
+    "my": {
+        "native": "မြန်မာ",
+        "localized": "Бирм"
+    },
+    "nb": {
+        "native": "Norsk Bokmål",
+        "localized": "Норвегийн Букмол"
+    },
+    "ne": {
+        "native": "नेपाली",
+        "localized": "Балба"
+    },
+    "nl": {
+        "native": "Nederlands",
+        "localized": "Нидерланд"
+    },
+    "nn": {
+        "native": "Norsk Nynorsk",
+        "localized": "Норвегийн Нинорск"
+    },
+    "oc": {
+        "native": "Occitan",
+        "localized": "Окситан"
+    },
+    "om": {
+        "native": "Oromoo",
+        "localized": "Оромо"
+    },
+    "or": {
+        "native": "ଓଡ଼ିଆ",
+        "localized": "Ория"
+    },
+    "pa": {
+        "native": "ਪੰਜਾਬੀ",
+        "localized": "Панжаби"
+    },
+    "pl": {
+        "native": "Polski",
+        "localized": "Польш"
+    },
+    "ps": {
+        "native": "پښتو",
+        "localized": "Пушту"
+    },
+    "pt": {
+        "native": "Português",
+        "localized": "Португал"
+    },
+    "pt_BR": {
+        "native": "Português (Brasil)",
+        "localized": "Португал (Бразил)"
+    },
+    "qu": {
+        "native": "Runasimi",
+        "localized": "Кечуа"
+    },
+    "ro": {
+        "native": "Română",
+        "localized": "Румын"
+    },
+    "ru": {
+        "native": "Русский",
+        "localized": "Орос"
+    },
+    "rw": {
+        "native": "Kinyarwanda",
+        "localized": "Киньяруанда"
+    },
+    "sa": {
+        "native": "संस्कृत भाषा",
+        "localized": "Санскрит"
+    },
+    "sc": {
+        "native": "Sardu",
+        "localized": "Сардин"
+    },
+    "sd": {
+        "native": "سنڌي",
+        "localized": "Синдхи"
+    },
+    "si": {
+        "native": "සිංහල",
+        "localized": "Синхала"
+    },
+    "sk": {
+        "native": "Slovenčina",
+        "localized": "Словак"
+    },
+    "sl": {
+        "native": "Slovenščina",
+        "localized": "Словени"
+    },
+    "sn": {
+        "native": "Chishona",
+        "localized": "Шона"
+    },
+    "so": {
+        "native": "Soomaali",
+        "localized": "Сомали"
+    },
+    "sq": {
+        "native": "Shqip",
+        "localized": "Албани"
+    },
+    "sr_Cyrl": {
+        "native": "Српски",
+        "localized": "Серб"
+    },
+    "sr_Latn": {
+        "native": "Srpski",
+        "localized": "Серб"
+    },
+    "sr_Latn_ME": {
+        "native": "Srpski (Crna Gora)",
+        "localized": "Серб (Монтенегро)"
+    },
+    "su": {
+        "native": "Basa Sunda",
+        "localized": "Сундан"
+    },
+    "sv": {
+        "native": "Svenska",
+        "localized": "Швед"
+    },
+    "sw": {
+        "native": "Kiswahili",
+        "localized": "Свахили"
+    },
+    "ta": {
+        "native": "தமிழ்",
+        "localized": "Тамил"
+    },
+    "te": {
+        "native": "తెలుగు",
+        "localized": "Тэлүгү"
+    },
+    "tg": {
+        "native": "Тоҷикӣ",
+        "localized": "Тажик"
+    },
+    "th": {
+        "native": "ไทย",
+        "localized": "Тай"
+    },
+    "ti": {
+        "native": "ትግርኛ",
+        "localized": "Тигринья"
+    },
+    "tk": {
+        "native": "Türkmen Dili",
+        "localized": "Туркмен"
+    },
+    "tl": {
+        "native": "Tagalog",
+        "localized": "Tagalog"
+    },
+    "tr": {
+        "native": "Türkçe",
+        "localized": "Турк"
+    },
+    "tt": {
+        "native": "Татар",
+        "localized": "Татар"
+    },
+    "ug": {
+        "native": "ئۇيغۇرچە",
+        "localized": "Уйгур"
+    },
+    "uk": {
+        "native": "Українська",
+        "localized": "Украин"
+    },
+    "ur": {
+        "native": "اردو",
+        "localized": "Урду"
+    },
+    "uz_Cyrl": {
+        "native": "Ўзбекча",
+        "localized": "Узбек"
+    },
+    "uz_Latn": {
+        "native": "O‘zbek",
+        "localized": "Узбек"
+    },
+    "vi": {
+        "native": "Tiếng Việt",
+        "localized": "Вьетнам"
+    },
+    "xh": {
+        "native": "Isixhosa",
+        "localized": "Хоса"
+    },
+    "yi": {
+        "native": "ייִדיש",
+        "localized": "Иддиш"
+    },
+    "yo": {
+        "native": "Èdè Yorùbá",
+        "localized": "Ёруба"
+    },
+    "zh_CN": {
+        "native": "中文 (中国)",
+        "localized": "Хятад (Хятад)"
+    },
+    "zh_HK": {
+        "native": "中文 (中国香港特别行政区)",
+        "localized": "Хятад (Бнхау-Ын Тусгай Захиргааны Бүс Хонг Конг)"
+    },
+    "zh_TW": {
+        "native": "中文 (台湾)",
+        "localized": "Хятад (Тайвань)"
+    },
+    "zu": {
+        "native": "Isizulu",
+        "localized": "Зулу"
+    }
+}

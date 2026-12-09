@@ -1,0 +1,47 @@
+{
+    "name": "laravel-lang/locales",
+    "description": "Basic functionality for working with localizations",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "laravel-lang",
+        "i18n",
+        "locales",
+        "localization",
+        "translation",
+        "translations"
+    ],
+    "authors": [
+        {
+            "name": "Andrey Helldar",
+            "email": "helldar@dragon-code.pro"
+        },
+        {
+            "name": "Laravel-Lang Team",
+            "homepage": "https://laravel-lang.com"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/Laravel-Lang/mona"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0 || ^13.0 || dev-master",
+        "laravel-lang/config": "self.version",
+        "laravel-lang/exceptions": "self.version",
+        "laravel-lang/filesystem": "self.version",
+        "laravel-lang/locale-list": "self.version",
+        "laravel-lang/locale-names": "self.version"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "LaravelLang\\Locales\\": "src/"
+        }
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,14 @@
+// Copia este bloque en config/fortify.php
+'home' => '/cuenta',
+'username' => 'email',
+'features' => [
+    Features::registration(),
+    Features::resetPasswords(),
+    Features::emailVerification(),
+    Features::updateProfileInformation(),
+    Features::updatePasswords(),
+    Features::twoFactorAuthentication([
+        'confirm' => true,
+        'confirmPassword' => true,
+    ]),
+],

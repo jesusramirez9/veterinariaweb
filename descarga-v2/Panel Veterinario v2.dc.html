@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f5f2;font-family:Figtree,system-ui,sans-serif;color:#1f1d1a;-webkit-font-smoothing:antialiased}
+a{color:oklch(0.48 0.09 175);text-decoration:none}a:hover{color:oklch(0.38 0.09 175);text-decoration:underline}
+*{box-sizing:border-box}input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="display:grid;grid-template-columns:{{ layout.cols }};min-height:100vh">
+<sc-if value="{{ layout.overlay }}"><div onClick="{{ closeMenu }}" style="position:fixed;inset:0;background:rgba(31,29,26,.45);z-index:39"></div></sc-if>
+
+<aside style="background:#1f1d1a;color:#e9e6df;padding:20px 14px;display:flex;flex-direction:column;gap:22px;top:0;height:100vh;overflow:auto;z-index:40;transition:left .2s ease;position:{{ layout.asidePos }};left:{{ layout.asideLeft }};width:{{ layout.asideW }}">
+  <div style="display:flex;align-items:center;gap:10px;padding:4px 8px">
+    <div style="width:30px;height:30px;border-radius:8px;background:oklch(0.62 0.09 175);display:grid;place-items:center;font-weight:700;color:#10201d">V</div>
+    <div style="display:flex;flex-direction:column">
+      <span style="font-weight:600;font-size:15px">Clínica Huellas</span>
+      <span style="font-size:12px;color:#9b968c">Sucursal {{ branchName }}</span>
+    </div>
+  </div>
+  <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="3">
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7d786f;padding:0 10px 6px">{{ g.label }}</span>
+      <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="4">
+        <button onClick="{{ n.go }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;font-size:14px;background:{{ n.bg }};color:{{ n.fg }}" style-hover="background:#2c2a26">
+          <span>{{ n.label }}</span>
+          <sc-if value="{{ n.badge }}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#3a3732;color:#e9e6df;padding:1px 6px;border-radius:10px">{{ n.badge }}</span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </sc-for>
+  <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid #34312c">
+    <div style="width:32px;height:32px;border-radius:50%;background:#3a3732;display:grid;place-items:center;font-size:12px;font-weight:600">LM</div>
+    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:500">Dra. Laura Méndez</span><span style="font-size:12px;color:#9b968c">{{ viewAs }}</span></div>
+  </div>
+</aside>
+
+<main style="display:flex;flex-direction:column;min-width:0">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e6e3dc;background:#fbfaf8;flex-wrap:wrap;padding:{{ layout.headPad }}">
+    <div style="display:flex;align-items:center;gap:12px">
+    <sc-if value="{{ layout.mobile }}"><button onClick="{{ openMenu }}" style="white-space:nowrap;padding:9px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:14px;font-weight:600;cursor:pointer">Menú</button></sc-if>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:12px;color:#6b665e">{{ today }}</span>
+      <h1 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em">{{ title }}</h1>
+    </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div style="position:relative">
+        <button onClick="{{ toggleNotif }}" style="position:relative;padding:9px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;white-space:nowrap">Avisos<sc-if value="{{ unreadCount }}"><span style="position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:oklch(0.55 0.14 25);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">{{ unreadCount }}</span></sc-if></button>
+        <sc-if value="{{ notifOpen }}">
+          <div style="position:fixed;right:24px;top:72px;width:360px;max-width:calc(100vw - 48px);background:#fff;border:1px solid #e6e3dc;border-radius:12px;box-shadow:0 12px 32px rgba(31,29,26,.12);z-index:20;overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eeebe5"><span style="font-weight:600;font-size:14px">Avisos</span><button onClick="{{ readAll }}" style="all:unset;cursor:pointer;font-size:13px;color:oklch(0.48 0.09 175)">Marcar todo como leído</button></div>
+            <sc-for list="{{ notifs }}" as="n">
+              <button onClick="{{ n.open }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #f1eee9;background:{{ n.bg }}" style-hover="background:#faf9f6">
+                <span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:{{ n.dot }}"></span>
+                <span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span style="font-size:14px;font-weight:500">{{ n.title }}</span><span style="font-size:13px;color:#6b665e">{{ n.detail }}</span></span>
+                <span style="font-size:11px;color:#8a857c;white-space:nowrap">{{ n.time }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <input placeholder="Buscar mascota, cliente o factura…" value="{{ query }}" onChange="{{ onQuery }}" style="width:280px;max-width:40vw;padding:9px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:14px;outline:none">
+      <button onClick="{{ openModal }}" style="padding:9px 14px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:oklch(0.42 0.09 175)">+ Nueva cita</button>
+    </div>
+  </header>
+
+  <div style="display:flex;flex-direction:column;gap:24px;padding:{{ layout.bodyPad }}">
+  <sc-if value="{{ previewRole }}"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;background:oklch(0.95 0.05 80);color:oklch(0.38 0.1 70);font-size:14px"><span>Vista previa del panel con el rol <strong>{{ viewAs }}</strong>. Solo se muestran los módulos permitidos.</span><button onClick="{{ backToAdmin }}" style="white-space:nowrap;padding:7px 12px;border:0;border-radius:8px;background:#1f1d1a;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Volver a Administrador</button></div></sc-if>
+
+  <sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:13px;color:#6b665e">{{ k.label }}</span>
+          <span style="font-size:28px;font-weight:600;letter-spacing:-.02em">{{ k.value }}</span>
+          <span style="font-size:12px;color:#6b665e">{{ k.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px">
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #eeebe5">
+          <h2 style="margin:0;font-size:15px;font-weight:600">Citas de hoy</h2>
+          <button onClick="{{ goAgenda }}" style="all:unset;cursor:pointer;font-size:13px;color:oklch(0.48 0.09 175)">Ver agenda</button>
+        </div>
+        <sc-for list="{{ appts }}" as="a" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid #f1eee9">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#6b665e">{{ a.time }}</span>
+            <div style="display:flex;flex-direction:column;min-width:0">
+              <span style="font-size:14px;font-weight:500">{{ a.pet }} <span style="color:#8a857c;font-weight:400">· {{ a.species }}</span></span>
+              <span style="font-size:13px;color:#6b665e">{{ a.reason }} · {{ a.vet }}</span>
+            </div>
+            <button onClick="{{ a.cycle }}" title="Cambiar estado" style="border:0;cursor:pointer;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ a.chipBg }};color:{{ a.chipFg }}">{{ a.status }}</button>
+          </div>
+        </sc-for>
+      </section>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <h2 style="margin:0;font-size:15px;font-weight:600">Alertas</h2>
+          <sc-for list="{{ alerts }}" as="al" hint-placeholder-count="3">
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px">
+              <span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:{{ al.dot }}"></span>
+              <div style="display:flex;flex-direction:column"><span style="font-weight:500">{{ al.title }}</span><span style="font-size:13px;color:#6b665e">{{ al.detail }}</span></div>
+            </div>
+          </sc-for>
+        </section>
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:15px;font-weight:600">Ingresos · últimos 7 días</h2><span style="font-family:'JetBrains Mono',monospace;font-size:13px">S/ 48,920</span></div>
+          <div style="display:flex;align-items:flex-end;gap:10px;height:120px">
+            <sc-for list="{{ week }}" as="w" hint-placeholder-count="7">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                <div style="width:100%;border-radius:5px 5px 2px 2px;background:{{ w.bg }};height:{{ w.h }}"></div>
+                <span style="font-size:11px;color:#8a857c">{{ w.d }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.agenda }}">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button style="padding:7px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer">‹</button>
+      <span style="font-weight:600;font-size:15px;padding:0 6px">Martes 8 de diciembre</span>
+      <button style="padding:7px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer">›</button>
+      <span style="flex:1"></span>
+      <span style="font-size:13px;color:#6b665e">Clic en una cita para cambiar su estado</span>
+    </div>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="display:grid;grid-template-columns:64px repeat(3,minmax(200px,1fr));min-width:700px">
+        <div style="border-bottom:1px solid #eeebe5"></div>
+        <sc-for list="{{ vets }}" as="v" hint-placeholder-count="3">
+          <div style="padding:12px 14px;border-bottom:1px solid #eeebe5;border-left:1px solid #eeebe5;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">{{ v.name }}</span><span style="font-size:12px;color:#6b665e">{{ v.room }}</span></div>
+        </sc-for>
+        <div style="position:relative;height:640px">
+          <sc-for list="{{ hours }}" as="h" hint-placeholder-count="10">
+            <span style="position:absolute;left:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;top:{{ h.top }}">{{ h.label }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ vetCols }}" as="c" hint-placeholder-count="3">
+          <div style="position:relative;height:640px;border-left:1px solid #eeebe5;background:repeating-linear-gradient(#fff 0 63px,#f1eee9 63px 64px)">
+            <sc-for list="{{ c.items }}" as="a">
+              <button onClick="{{ a.cycle }}" style="all:unset;cursor:pointer;position:absolute;left:6px;right:6px;padding:6px 9px;border-radius:7px;display:flex;flex-direction:column;gap:2px;overflow:hidden;top:{{ a.top }};height:{{ a.height }};background:{{ a.chipBg }};color:{{ a.chipFg }}">
+                <span style="font-size:13px;font-weight:600">{{ a.time }} · {{ a.pet }}</span>
+                <span style="font-size:12px">{{ a.reason }} — {{ a.status }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.pacientes }}">
+    <sc-if value="{{ noPatient }}">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ speciesFilters }}" as="f" hint-placeholder-count="4">
+          <button onClick="{{ f.go }}" style="padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #dedad2;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}</button>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+        <div style="display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(120px,1fr) 80px 80px minmax(140px,1fr) 110px;min-width:760px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5">
+          <span>Mascota</span><span>Raza</span><span>Edad</span><span>Peso</span><span>Propietario</span><span>Última visita</span>
+        </div>
+        <sc-for list="{{ patients }}" as="p" hint-placeholder-count="6">
+          <button onClick="{{ p.open }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(120px,1fr) 80px 80px minmax(140px,1fr) 110px;min-width:760px;width:100%;box-sizing:border-box;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px" style-hover="background:#faf9f6">
+            <span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:oklch(0.94 0.03 175);color:oklch(0.38 0.09 175);display:grid;place-items:center;font-size:12px;font-weight:600">{{ p.initial }}</span><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ p.name }}</span><span style="font-size:12px;color:#8a857c">{{ p.species }} · {{ p.code }}</span></span></span>
+            <span>{{ p.breed }}</span><span>{{ p.age }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ p.weight }}</span><span>{{ p.owner }}</span><span style="color:#6b665e">{{ p.last }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ noResults }}"><div style="padding:28px;text-align:center;color:#6b665e;font-size:14px">Sin resultados para la búsqueda.</div></sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ hasPatient }}">
+      <button onClick="{{ closePatient }}" style="all:unset;cursor:pointer;font-size:13px;color:oklch(0.48 0.09 175)">‹ Volver a pacientes</button>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+        <section style="flex:1 1 280px;max-width:360px;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#f1eee9 0 8px,#f7f5f1 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a857c">foto de la mascota</div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:22px;font-weight:600">{{ sel.name }}</span><span style="color:#6b665e;font-size:14px">{{ sel.species }} · {{ sel.breed }} · {{ sel.code }}</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px">
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6b665e">Edad</span>{{ sel.age }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6b665e">Peso</span>{{ sel.weight }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6b665e">Sexo</span>{{ sel.sex }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6b665e">Microchip</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ sel.chip }}</span></div>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.12 25);font-size:13px"><strong>Alergias:</strong> {{ sel.allergy }}</div>
+          <div style="border-top:1px solid #eeebe5;padding-top:14px;display:flex;flex-direction:column;gap:2px;font-size:14px"><span style="font-size:12px;color:#6b665e">Propietario</span><span style="font-weight:500">{{ sel.owner }}</span><span style="color:#6b665e">{{ sel.phone }}</span></div>
+        </section>
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden;flex:999 1 420px;min-width:0">
+          <div style="display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid #eeebe5">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+              <button onClick="{{ t.go }}" style="border:0;cursor:pointer;padding:8px 14px;border-radius:7px;font-size:14px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ tab.historia }}">
+            <div style="padding:8px 20px 20px;display:flex;flex-direction:column">
+              <sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #f1eee9">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ h.date }}</span>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <span style="font-weight:600;font-size:15px">{{ h.title }} <span style="font-weight:400;color:#8a857c;font-size:13px">· {{ h.vet }}</span></span>
+                    <span style="font-size:14px;line-height:1.5;color:#3d3a35;text-wrap:pretty">{{ h.note }}</span>
+                    <span style="font-size:13px;color:oklch(0.42 0.09 175)">Tratamiento: {{ h.tx }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tab.vacunas }}">
+            <div style="padding:8px 20px 20px">
+              <sc-for list="{{ vaccines }}" as="v" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 100px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #f1eee9;font-size:14px">
+                  <span style="font-weight:500">{{ v.name }}</span>
+                  <span style="color:#6b665e;font-size:13px">{{ v.applied }}</span>
+                  <span style="font-size:13px">{{ v.next }}</span>
+                  <span style="justify-self:start;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ v.chipBg }};color:{{ v.chipFg }}">{{ v.status }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tab.recetas }}">
+            <div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ prescriptions }}" as="r" hint-placeholder-count="2">
+                <div style="border:1px solid #eeebe5;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                  <div style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:600">{{ r.drug }}</span><span style="font-size:13px;color:#6b665e">{{ r.dose }}</span></div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ r.date }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ is.clientes }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+      <sc-for list="{{ clients }}" as="c" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:600;font-size:15px">{{ c.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a857c">{{ c.code }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px;font-size:13px;color:#6b665e"><span>{{ c.phone }}</span><span>{{ c.email }}</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{ c.pets }}" as="pt"><span style="font-size:12px;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#f1eee9">{{ pt }}</span></sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #f1eee9;padding-top:10px"><span style="color:#6b665e">Saldo</span><span style="font-family:'JetBrains Mono',monospace;color:{{ c.balColor }}">{{ c.balance }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.hospital }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+      <sc-for list="{{ hospital }}" as="h" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">Jaula {{ h.cage }}</span><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ h.chipBg }};color:{{ h.chipFg }}">{{ h.state }}</span></div>
+          <div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:16px">{{ h.pet }}</span><span style="font-size:13px;color:#6b665e">{{ h.dx }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px">
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">Temp.</span><span style="font-family:'JetBrains Mono',monospace">{{ h.temp }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">FC</span><span style="font-family:'JetBrains Mono',monospace">{{ h.hr }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">Ingreso</span><span>{{ h.since }}</span></div>
+          </div>
+          <div style="background:#f7f5f1;border-radius:8px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px"><span>{{ h.med }}</span><span style="font-family:'JetBrains Mono',monospace;font-weight:500">{{ h.at }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.inventario }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      <sc-for list="{{ invKpis }}" as="k" hint-placeholder-count="3">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6b665e">{{ k.label }}</span><span style="font-size:24px;font-weight:600">{{ k.value }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="display:grid;grid-template-columns:minmax(200px,1.6fr) 120px minmax(160px,1fr) 100px 110px 110px;min-width:820px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Producto</span><span>Categoría</span><span>Stock</span><span>Lote</span><span>Caducidad</span><span>Estado</span></div>
+      <sc-for list="{{ inventory }}" as="i" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:minmax(200px,1.6fr) 120px minmax(160px,1fr) 100px 110px 110px;min-width:820px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-weight:500">{{ i.name }}</span><span style="color:#6b665e">{{ i.cat }}</span>
+          <span style="display:flex;align-items:center;gap:10px;padding-right:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;width:52px">{{ i.stock }}</span><span style="flex:1;height:6px;border-radius:3px;background:#f1eee9;overflow:hidden"><span style="display:block;height:100%;width:{{ i.pct }};background:{{ i.bar }}"></span></span></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ i.lot }}</span><span>{{ i.exp }}</span>
+          <span style="justify-self:start;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ i.chipBg }};color:{{ i.chipFg }}">{{ i.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.facturacion }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;align-items:start">
+      <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+        <div style="display:grid;grid-template-columns:100px minmax(140px,1fr) 100px 110px 100px;min-width:560px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Folio</span><span>Cliente</span><span>Fecha</span><span>Total</span><span>Estado</span></div>
+        <sc-for list="{{ invoices }}" as="f" hint-placeholder-count="6">
+          <button onClick="{{ f.open }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:100px minmax(140px,1fr) 100px 110px 100px;min-width:560px;width:100%;box-sizing:border-box;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px;background:{{ f.rowBg }}">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ f.id }}</span><span>{{ f.client }}</span><span style="color:#6b665e;font-size:13px">{{ f.date }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ f.total }}</span>
+            <span style="justify-self:start;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ f.chipBg }};color:{{ f.chipFg }}">{{ f.status }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600;font-size:16px">{{ inv.id }}</span><span style="font-size:13px;color:#6b665e">{{ inv.date }}</span></div>
+        <span style="font-size:14px">{{ inv.client }} · {{ inv.pet }}</span>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #eeebe5">
+          <sc-for list="{{ inv.lines }}" as="l"><div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1eee9;font-size:14px"><span>{{ l.d }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ l.p }}</span></div></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+          <div style="display:flex;justify-content:space-between;color:#6b665e"><span>Subtotal</span><span style="font-family:'JetBrains Mono',monospace">{{ inv.sub }}</span></div>
+          <div style="display:flex;justify-content:space-between;color:#6b665e"><span>IGV 18%</span><span style="font-family:'JetBrains Mono',monospace">{{ inv.tax }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding-top:6px"><span>Total</span><span style="font-family:'JetBrains Mono',monospace">{{ inv.total }}</span></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button onClick="{{ markPaid }}" style="flex:1;padding:10px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer">Registrar pago</button>
+          <button style="padding:10px 14px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer">PDF</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.reportes }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px">
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Ingresos mensuales 2026</h2>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:200px">
+          <sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;border-radius:4px 4px 2px 2px;background:{{ m.bg }};height:{{ m.h }}"></div><span style="font-size:11px;color:#8a857c">{{ m.l }}</span></div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Servicios más vendidos · noviembre</h2>
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
+            <div style="display:flex;justify-content:space-between"><span>{{ s.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#6b665e">{{ s.n }}</span></div>
+            <div style="height:6px;border-radius:3px;background:#f1eee9;overflow:hidden"><div style="height:100%;background:oklch(0.62 0.09 175);width:{{ s.pct }}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.usuarios }}">
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">Ver el panel como</span><span style="font-size:13px;color:#6b665e">Comprueba qué ve cada rol antes de asignarlo.</span></span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ roleChips }}" as="r"><button onClick="{{ r.go }}" style="white-space:nowrap;padding:7px 13px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #dedad2;background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}</button></sc-for></div>
+    </section>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="display:grid;grid-template-columns:minmax(180px,1.4fr) 140px minmax(200px,1.6fr) 120px;min-width:700px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Usuario</span><span>Rol</span><span>Permisos</span><span>Horario</span></div>
+      <sc-for list="{{ staff }}" as="u" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:minmax(180px,1.4fr) 140px minmax(200px,1.6fr) 120px;min-width:700px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ u.name }}</span><span style="font-size:12px;color:#8a857c">{{ u.email }}</span></span>
+          <span>{{ u.role }}</span>
+          <span style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{ u.perms }}" as="pm"><span style="font-size:12px;padding:2px 8px;border-radius:20px;background:#f1eee9">{{ pm }}</span></sc-for></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ u.shift }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.reservas }}">
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden">
+      <sc-for list="{{ bookings }}" as="b" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 110px auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ b.pet }} <span style="color:#8a857c;font-weight:400">· {{ b.owner }}</span></span><span style="font-size:13px;color:#6b665e">{{ b.reason }}</span></div>
+          <span style="font-size:13px">{{ b.slot }}</span>
+          <span style="justify-self:start;font-size:12px;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#f1eee9">{{ b.channel }}</span>
+          <div style="display:flex;gap:6px;justify-content:flex-end">
+            <sc-if value="{{ b.pending }}">
+              <button onClick="{{ b.accept }}" style="padding:6px 12px;border:0;border-radius:7px;background:oklch(0.48 0.09 175);color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">Aceptar</button>
+              <button onClick="{{ b.reject }}" style="padding:6px 12px;border:1px solid #dedad2;border-radius:7px;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap">Rechazar</button>
+            </sc-if>
+            <sc-if value="{{ b.done }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ b.chipBg }};color:{{ b.chipFg }}">{{ b.status }}</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.cirugias }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
+      <sc-for list="{{ surgeries }}" as="c" hint-placeholder-count="3">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ c.date }} · {{ c.time }}</span><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ c.chipBg }};color:{{ c.chipFg }}">{{ c.ready }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:16px">{{ c.proc }}</span><span style="font-size:13px;color:#6b665e">{{ c.pet }} · {{ c.surgeon }} · {{ c.room }}</span></div>
+          <div style="font-size:13px;background:#f7f5f1;border-radius:8px;padding:10px 12px;line-height:1.5"><strong style="font-weight:600">Anestesia:</strong> {{ c.anes }}</div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ c.checks }}" as="k">
+              <button onClick="{{ k.toggle }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px">
+                <span style="width:18px;height:18px;border-radius:5px;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;border:1.5px solid {{ k.border }};background:{{ k.bg }}">{{ k.mark }}</span>{{ k.label }}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.laboratorio }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;align-items:start">
+      <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden">
+        <sc-for list="{{ labs }}" as="l" hint-placeholder-count="5">
+          <button onClick="{{ l.open }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #f1eee9;font-size:14px;background:{{ l.rowBg }}">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ l.id }}</span>
+            <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ l.test }}</span><span style="font-size:13px;color:#6b665e">{{ l.pet }} · {{ l.date }}</span></span>
+            <span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ l.chipBg }};color:{{ l.chipFg }}">{{ l.status }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:16px">{{ lab.test }}</span><span style="font-size:13px;color:#6b665e">{{ lab.pet }} · {{ lab.id }} · {{ lab.by }}</span></div>
+        <sc-if value="{{ lab.hasResults }}">
+          <div style="display:flex;flex-direction:column;border-top:1px solid #eeebe5">
+            <sc-for list="{{ lab.results }}" as="r">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 110px;gap:10px;padding:9px 0;border-bottom:1px solid #f1eee9;font-size:14px;align-items:center">
+                <span>{{ r.p }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:{{ r.color }}">{{ r.v }}</span><span style="font-size:12px;color:#8a857c">{{ r.ref }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ lab.noResults }}"><div style="padding:20px;border-radius:8px;background:#f7f5f1;font-size:14px;color:#6b665e;text-align:center">Muestra en proceso. Resultados estimados: {{ lab.eta }}</div></sc-if>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(135deg,#f1eee9 0 8px,#f7f5f1 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c">radiografía</div>
+          <div style="aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(135deg,#f1eee9 0 8px,#f7f5f1 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c">ecografía / PDF</div>
+        </div>
+        <button style="padding:10px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer;font-size:14px">Adjuntar a historia clínica</button>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.estetica }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:start">
+      <sc-for list="{{ groomCols }}" as="col" hint-placeholder-count="4">
+        <div style="background:#efede8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:160px">
+          <span style="font-size:13px;font-weight:600;padding:2px 4px;display:flex;justify-content:space-between">{{ col.label }}<span style="font-family:'JetBrains Mono',monospace;color:#6b665e;font-weight:400">{{ col.count }}</span></span>
+          <sc-for list="{{ col.items }}" as="g">
+            <div style="background:#fff;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:6px;border:1px solid #e6e3dc">
+              <span style="font-weight:600;font-size:14px">{{ g.pet }}</span>
+              <span style="font-size:13px;color:#6b665e">{{ g.service }} · {{ g.time }}</span>
+              <sc-if value="{{ g.canAdvance }}"><button onClick="{{ g.advance }}" style="all:unset;cursor:pointer;font-size:13px;color:oklch(0.48 0.09 175);font-weight:500">Avanzar →</button></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:15px;font-weight:600">Guardería</h2><span style="font-size:13px;color:#6b665e">4 de 8 espacios ocupados</span></div>
+      <sc-for list="{{ daycare }}" as="d">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 140px 140px;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #f1eee9"><span style="font-weight:500">{{ d.pet }} <span style="font-weight:400;color:#8a857c">· {{ d.owner }}</span></span><span style="color:#6b665e">{{ d.range }}</span><span style="font-size:13px">{{ d.note }}</span></div>
+      </sc-for>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is.tienda }}">
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden">
+      <div style="padding:14px 18px;border-bottom:1px solid #eeebe5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-weight:600;font-size:15px">Pedidos del portal web</span><span style="font-size:13px;color:#6b665e">Se actualiza al recibir pedidos del Portal Cliente</span></div>
+      <sc-for list="{{ webOrders }}" as="o">
+        <div style="display:grid;grid-template-columns:90px minmax(0,1fr) 110px auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ o.id }}</span>
+          <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ o.client }} · {{ o.deliveryLabel }}</span><span style="font-size:13px;color:#6b665e">{{ o.items }} · {{ o.pay }}</span></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ o.totalLabel }}</span>
+          <button onClick="{{ o.advance }}" style="white-space:nowrap;padding:5px 10px;border:0;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:{{ o.chipBg }};color:{{ o.chipFg }}">{{ o.status }}</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noWebOrders }}"><div style="padding:22px;text-align:center;font-size:14px;color:#6b665e">Aún no hay pedidos web. Haz una compra en el Portal Cliente para verla aquí.</div></sc-if>
+    </section>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+      <div style="flex:999 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <button onClick="{{ p.add }}" style="all:unset;cursor:pointer;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px" style-hover="border-color:oklch(0.62 0.09 175)">
+            <div style="aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(135deg,#f1eee9 0 8px,#f7f5f1 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c">producto</div>
+            <span style="font-size:14px;font-weight:500;line-height:1.3">{{ p.name }}</span>
+            <span style="display:flex;justify-content:space-between;font-size:13px"><span style="font-family:'JetBrains Mono',monospace">{{ p.price }}</span><span style="color:#8a857c">{{ p.stock }} u</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <section style="flex:1 1 280px;max-width:380px;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:20px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Venta actual</h2>
+        <sc-if value="{{ cartEmpty }}"><span style="font-size:14px;color:#6b665e;padding:16px 0">Toca un producto para agregarlo.</span></sc-if>
+        <sc-for list="{{ cart }}" as="c">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #f1eee9">
+            <span style="flex:1;min-width:0">{{ c.name }}</span>
+            <span style="display:flex;align-items:center;gap:6px"><button onClick="{{ c.dec }}" style="width:24px;height:24px;border:1px solid #dedad2;border-radius:6px;background:#fff;cursor:pointer">−</button><span style="font-family:'JetBrains Mono',monospace;font-size:13px;width:18px;text-align:center">{{ c.qty }}</span><button onClick="{{ c.inc }}" style="width:24px;height:24px;border:1px solid #dedad2;border-radius:6px;background:#fff;cursor:pointer">+</button></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:13px;width:84px;text-align:right">{{ c.total }}</span>
+          </div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding-top:4px"><span>Total</span><span style="font-family:'JetBrains Mono',monospace">{{ cartTotal }}</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ payMethods }}" as="m"><button onClick="{{ m.go }}" style="padding:6px 10px;border-radius:7px;font-size:13px;cursor:pointer;border:1px solid #dedad2;background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button></sc-for>
+        </div>
+        <button onClick="{{ checkout }}" style="padding:11px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer;font-size:14px">Cobrar y emitir boleta</button>
+        <sc-if value="{{ saleMsg }}"><span style="font-size:13px;color:oklch(0.4 0.09 160)">{{ saleMsg }}</span></sc-if>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.caja }}">
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px"><span style="width:9px;height:9px;border-radius:50%;background:{{ caja.dot }}"></span>Caja {{ caja.state }}</span>
+        <span style="font-size:13px;color:#6b665e">{{ caja.detail }}</span>
+      </div>
+      <button onClick="{{ toggleCaja }}" style="padding:9px 16px;border:1px solid #1f1d1a;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap">{{ caja.action }}</button>
+    </section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+      <sc-for list="{{ cajaMethods }}" as="k" hint-placeholder-count="5">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6b665e">{{ k.label }}</span><span style="font-size:20px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:-.02em">{{ k.value }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <sc-for list="{{ movements }}" as="m" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:60px minmax(0,1fr) 120px 110px;gap:12px;min-width:520px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ m.time }}</span><span>{{ m.d }}</span><span style="font-size:13px;color:#6b665e">{{ m.method }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;text-align:right;color:{{ m.color }}">{{ m.amount }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.sunat }}">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:stretch">
+      <sc-for list="{{ sunatKpis }}" as="k" hint-placeholder-count="3">
+        <div style="flex:1 1 160px;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6b665e">{{ k.label }}</span><span style="font-size:24px;font-weight:600">{{ k.value }}</span></div>
+      </sc-for>
+      <button onClick="{{ resendSunat }}" style="flex:0 0 auto;padding:0 18px;border:0;border-radius:12px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer;font-size:14px;min-height:48px">Reenviar pendientes a SUNAT</button>
+    </div>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="display:grid;grid-template-columns:120px 90px minmax(160px,1fr) 130px 110px 120px;min-width:760px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Comprobante</span><span>Tipo</span><span>Cliente</span><span>DNI / RUC</span><span>Total</span><span>SUNAT</span></div>
+      <sc-for list="{{ receipts }}" as="r" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:120px 90px minmax(160px,1fr) 130px 110px 120px;min-width:760px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ r.id }}</span><span style="color:#6b665e">{{ r.type }}</span><span>{{ r.client }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ r.doc }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ r.total }}</span>
+          <span style="justify-self:start;font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ r.chipBg }};color:{{ r.chipFg }}">{{ r.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.compras }}">
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="display:grid;grid-template-columns:100px minmax(160px,1fr) minmax(180px,1.4fr) 110px 100px 120px;min-width:820px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Orden</span><span>Proveedor</span><span>Productos</span><span>Total</span><span>Entrega</span><span>Estado</span></div>
+      <sc-for list="{{ purchases }}" as="o" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:100px minmax(160px,1fr) minmax(180px,1.4fr) 110px 100px 120px;min-width:820px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ o.id }}</span><span>{{ o.supplier }}</span><span style="font-size:13px;color:#6b665e">{{ o.items }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ o.total }}</span><span style="font-size:13px">{{ o.eta }}</span>
+          <span style="display:flex">
+            <sc-if value="{{ o.canReceive }}"><button onClick="{{ o.receive }}" style="padding:5px 10px;border:0;border-radius:7px;background:oklch(0.48 0.09 175);color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Recibir</button></sc-if>
+            <sc-if value="{{ o.showChip }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ o.chipBg }};color:{{ o.chipFg }}">{{ o.status }}</span></sc-if>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.sucursales }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+      <sc-for list="{{ branches }}" as="b" hint-placeholder-count="3">
+        <div style="background:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;border:1.5px solid {{ b.border }}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:16px">{{ b.name }}</span><span style="font-size:13px;color:#6b665e">{{ b.address }}</span></div><sc-if value="{{ b.active }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.04 160);color:oklch(0.38 0.09 160)">Activa</span></sc-if></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">Citas hoy</span><span style="font-size:18px;font-weight:600">{{ b.appts }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">Ingresos mes</span><span style="font-size:18px;font-weight:600">{{ b.rev }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8a857c">Stock bajo</span><span style="font-size:18px;font-weight:600">{{ b.low }}</span></div>
+          </div>
+          <sc-if value="{{ b.inactive }}"><button onClick="{{ b.select }}" style="padding:8px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer;font-size:13px">Cambiar a esta sucursal</button></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.auditoria }}">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-for list="{{ auditFilters }}" as="f" hint-placeholder-count="5">
+        <button onClick="{{ f.go }}" style="padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #dedad2;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <sc-for list="{{ audit }}" as="a" hint-placeholder-count="7">
+        <div style="display:grid;grid-template-columns:110px 150px 120px minmax(0,1fr);gap:12px;min-width:720px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ a.time }}</span><span style="font-weight:500">{{ a.user }}</span><span style="justify-self:start;font-size:12px;padding:2px 8px;border-radius:20px;background:#f1eee9">{{ a.module }}</span><span style="color:#3d3a35">{{ a.action }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.emergencias }}">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <sc-for list="{{ triageLegend }}" as="t"><span style="display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:20px;background:#fff;border:1px solid #e6e3dc;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{ t.c }}"></span>{{ t.l }}</span></sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ emergencies }}" as="e" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;display:grid;grid-template-columns:6px minmax(0,1fr) auto;overflow:hidden">
+          <span style="background:{{ e.color }}"></span>
+          <div style="padding:14px 18px;display:flex;flex-direction:column;gap:4px;min-width:0">
+            <span style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span style="font-weight:600;font-size:15px">{{ e.pet }}</span><span style="font-size:13px;color:#6b665e">{{ e.owner }}</span><span style="font-size:12px;font-weight:600;color:{{ e.color }}">{{ e.level }}</span></span>
+            <span style="font-size:14px;color:#3d3a35">{{ e.reason }}</span>
+            <span style="font-size:13px;color:#6b665e">Llegó {{ e.arrived }} · espera {{ e.wait }} · {{ e.vitals }}</span>
+          </div>
+          <div style="padding:14px 18px;display:flex;align-items:center">
+            <sc-if value="{{ e.waiting }}"><button onClick="{{ e.attend }}" style="padding:8px 14px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap">Atender</button></sc-if>
+            <sc-if value="{{ e.inCare }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.03 240);color:oklch(0.4 0.09 240)">En atención · {{ e.vet }}</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.certificados }}">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <sc-for list="{{ certTypes }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.go }}" style="padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid #dedad2;background:{{ c.bg }};color:{{ c.fg }};white-space:nowrap">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+      <section style="flex:1 1 300px;max-width:400px;background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:hidden">
+        <div style="padding:12px 18px;border-bottom:1px solid #eeebe5;font-weight:600;font-size:14px">Emitidos recientemente</div>
+        <sc-for list="{{ certs }}" as="d">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+            <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ d.type }}</span><span style="font-size:13px;color:#6b665e">{{ d.pet }} · {{ d.date }}</span></span>
+            <span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ d.chipBg }};color:{{ d.chipFg }}">{{ d.status }}</span>
+          </div>
+        </sc-for>
+      </section>
+      <section style="flex:999 1 420px;min-width:0;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:13px;color:#6b665e">Vista previa</span>
+          <div style="display:flex;gap:8px">
+            <button style="padding:8px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer;font-size:13px">Descargar PDF</button>
+            <button onClick="{{ signCert }}" style="padding:8px 14px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap">{{ certSignLabel }}</button>
+          </div>
+        </div>
+        <div style="border:1px solid #e6e3dc;border-radius:6px;padding:36px 40px;display:flex;flex-direction:column;gap:18px;background:#fdfcfa">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #1f1d1a;padding-bottom:14px">
+            <div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:16px">Clínica Veterinaria Huellas</span><span style="font-size:12px;color:#6b665e">RUC 20612345678 · Av. Arequipa 1450, Lince</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ certDoc.code }}</span>
+          </div>
+          <span style="font-size:20px;font-weight:600;text-align:center;letter-spacing:.02em">{{ certDoc.title }}</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-size:14px">
+            <sc-for list="{{ certDoc.fields }}" as="x"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#8a857c;text-transform:uppercase;letter-spacing:.05em">{{ x.k }}</span><span>{{ x.v }}</span></div></sc-for>
+          </div>
+          <p style="margin:0;font-size:14px;line-height:1.6;text-wrap:pretty">{{ certDoc.body }}</p>
+          <div style="display:flex;justify-content:flex-end;padding-top:20px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:220px">
+              <span style="font-size:13px;color:oklch(0.42 0.09 175);height:20px">{{ certDoc.signature }}</span>
+              <span style="width:100%;border-top:1px solid #1f1d1a"></span>
+              <span style="font-size:13px">Dra. Laura Méndez · CMVP 4521</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.mensajes }}">
+    <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;display:flex;flex-wrap:wrap;min-height:480px;overflow:hidden">
+      <div style="flex:1 1 260px;max-width:320px;border-right:1px solid #eeebe5;display:flex;flex-direction:column">
+        <sc-for list="{{ convos }}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.open }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-bottom:1px solid #f1eee9;background:{{ c.bg }}">
+            <span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600;font-size:14px">{{ c.name }}</span><span style="font-size:11px;color:#8a857c">{{ c.time }}</span></span>
+            <span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:13px;color:#6b665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.last }}</span><sc-if value="{{ c.unread }}"><span style="min-width:18px;height:18px;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:11px;display:grid;place-items:center;flex:none">{{ c.unread }}</span></sc-if></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex:999 1 360px;min-width:0;display:flex;flex-direction:column">
+        <div style="padding:12px 18px;border-bottom:1px solid #eeebe5;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">{{ thread.name }}</span><span style="font-size:12px;color:#6b665e">WhatsApp · {{ thread.pets }}</span></span></div>
+        <div style="flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;background:#faf9f6;overflow:auto">
+          <sc-for list="{{ thread.msgs }}" as="m">
+            <div style="max-width:72%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:3px;align-self:{{ m.align }};background:{{ m.bg }};color:{{ m.fg }}">{{ m.t }}<span style="font-size:11px;opacity:.7;align-self:flex-end">{{ m.time }}</span></div>
+          </sc-for>
+        </div>
+        <form onSubmit="{{ sendMsg }}" style="display:flex;gap:8px;padding:12px;border-top:1px solid #eeebe5;flex-wrap:wrap">
+          <sc-for list="{{ quickReplies }}" as="q"><button type="button" onClick="{{ q.use }}" style="padding:5px 10px;border:1px solid #dedad2;border-radius:20px;background:#fff;font-size:12px;cursor:pointer;white-space:nowrap">{{ q.label }}</button></sc-for>
+          <div style="display:flex;gap:8px;width:100%">
+            <input name="msg" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Escribe un mensaje…" style="flex:1;min-width:0;padding:9px 12px;border:1px solid #dedad2;border-radius:8px;font-size:14px;outline:none">
+            <button type="submit" style="padding:9px 16px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">Campañas y segmentos</h2>
+      <sc-for list="{{ campaigns }}" as="c">
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ c.name }}</span><span style="font-size:13px;color:#6b665e">{{ c.segment }}</span></span>
+          <span style="font-size:13px;color:#6b665e">{{ c.channel }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ c.reach }}</span>
+          <sc-if value="{{ c.draft }}"><button onClick="{{ c.send }}" style="padding:6px 12px;border:1px solid #1f1d1a;border-radius:7px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">Enviar</button></sc-if>
+          <sc-if value="{{ c.sent }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.04 160);color:oklch(0.38 0.09 160)">{{ c.status }}</span></sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is.gastos }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+      <sc-for list="{{ expKpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6b665e">{{ k.label }}</span><span style="font-size:22px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:-.02em">{{ k.value }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+      <div style="flex:999 1 520px;min-width:0;background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+        <div style="display:grid;grid-template-columns:minmax(180px,1.4fr) 120px 100px 110px 110px;min-width:640px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Concepto</span><span>Categoría</span><span>Vence</span><span>Monto</span><span>Estado</span></div>
+        <sc-for list="{{ expenses }}" as="x" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:minmax(180px,1.4fr) 120px 100px 110px 110px;min-width:640px;align-items:center;padding:12px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+            <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ x.name }}</span><span style="font-size:12px;color:#8a857c">{{ x.supplier }}</span></span>
+            <span style="color:#6b665e;font-size:13px">{{ x.cat }}</span><span style="font-size:13px">{{ x.due }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ x.amount }}</span>
+            <span style="display:flex">
+              <sc-if value="{{ x.unpaid }}"><button onClick="{{ x.pay }}" style="padding:5px 10px;border:0;border-radius:7px;background:oklch(0.48 0.09 175);color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Pagar</button></sc-if>
+              <sc-if value="{{ x.isPaid }}"><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.04 160);color:oklch(0.38 0.09 160)">Pagado</span></sc-if>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <section style="flex:1 1 280px;max-width:380px;background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Gastos por categoría · diciembre</h2>
+        <sc-for list="{{ expCats }}" as="c">
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
+            <div style="display:flex;justify-content:space-between"><span>{{ c.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#6b665e">{{ c.v }}</span></div>
+            <div style="height:6px;border-radius:3px;background:#f1eee9;overflow:hidden"><div style="height:100%;background:oklch(0.62 0.09 175);width:{{ c.pct }}"></div></div>
+          </div>
+        </sc-for>
+        <button style="padding:10px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer;font-size:14px">Exportar para contador (PLE)</button>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is.usuarios }}">
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;overflow:auto">
+      <div style="padding:14px 18px;border-bottom:1px solid #eeebe5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">Permisos por rol</span><span style="font-size:13px;color:#6b665e">Se guardan como permisos de spatie/laravel-permission. El rol Administrador tiene todos.</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">PUT /admin/roles/{role}/permisos</span></div>
+      <div style="display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(4,minmax(110px,1fr));min-width:680px;font-size:12px;color:#6b665e;text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid #eeebe5"><span>Módulo</span><sc-for list="{{ roleNames }}" as="rn"><span style="text-align:center">{{ rn }}</span></sc-for></div>
+      <sc-for list="{{ permRows }}" as="pr">
+        <div style="display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(4,minmax(110px,1fr));min-width:680px;align-items:center;padding:8px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+          <span style="display:flex;flex-direction:column"><span>{{ pr.label }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c">{{ pr.perm }}</span></span>
+          <sc-for list="{{ pr.cells }}" as="c"><span style="display:flex;justify-content:center"><button onClick="{{ c.toggle }}" title="{{ c.title }}" style="width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:13px;cursor:pointer;border:1.5px solid {{ c.border }};background:{{ c.bg }};opacity:{{ c.op }}">{{ c.mark }}</button></span></sc-for>
+        </div>
+      </sc-for>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is.config }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px">
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Servicios y tarifas</h2>
+        <sc-for list="{{ tariffs }}" as="t"><div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #f1eee9"><span>{{ t.n }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ t.p }}</span></div></sc-for>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:15px;font-weight:600">Recordatorios automáticos</h2>
+        <sc-for list="{{ reminders }}" as="r">
+          <button onClick="{{ r.toggle }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid #f1eee9">
+            <span style="display:flex;flex-direction:column"><span>{{ r.n }}</span><span style="font-size:12px;color:#8a857c">{{ r.d }}</span></span>
+            <span style="width:36px;height:20px;border-radius:10px;padding:2px;display:flex;flex:none;background:{{ r.track }};justify-content:{{ r.align }}"><span style="width:16px;height:16px;border-radius:50%;background:#fff"></span></span>
+          </button>
+        </sc-for>
+      </section>
+    </div>
+  </sc-if>
+
+  </div>
+</main>
+</div>
+
+<sc-if value="{{ modal }}">
+  <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(31,29,26,.4);display:grid;place-items:center;padding:20px;z-index:10">
+    <form onClick="{{ stop }}" onSubmit="{{ saveAppt }}" style="background:#fff;border-radius:14px;padding:24px;width:min(440px,100%);display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:18px;font-weight:600">Nueva cita</h2>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b665e">Mascota
+        <select name="pet" style="padding:9px 10px;border:1px solid #dedad2;border-radius:8px;font-size:14px;color:#1f1d1a"><sc-for list="{{ petNames }}" as="pn"><option value="{{ pn }}">{{ pn }}</option></sc-for></select>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b665e">Hora<input name="time" type="time" value="16:30" style="padding:8px 10px;border:1px solid #dedad2;border-radius:8px;font-size:14px"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b665e">Veterinario
+          <select name="vet" style="padding:9px 10px;border:1px solid #dedad2;border-radius:8px;font-size:14px;color:#1f1d1a"><option>Dra. Méndez</option><option>Dr. Ruiz</option><option>Dra. Paz</option></select>
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6b665e">Motivo<input name="reason" value="Consulta general" style="padding:9px 10px;border:1px solid #dedad2;border-radius:8px;font-size:14px"></label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px">
+        <button type="button" onClick="{{ closeModal }}" style="padding:9px 14px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer">Cancelar</button>
+        <button type="submit" style="padding:9px 14px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer">Agendar</button>
+      </div>
+    </form>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dashboard&quot;,&quot;agenda&quot;,&quot;pacientes&quot;,&quot;clientes&quot;,&quot;hospital&quot;,&quot;inventario&quot;,&quot;facturacion&quot;,&quot;reportes&quot;,&quot;usuarios&quot;,&quot;config&quot;],&quot;default&quot;:&quot;dashboard&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showHospitalizacion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ACC='oklch(0.48 0.09 175)';
+const CHIP={
+  ok:['oklch(0.94 0.04 160)','oklch(0.38 0.09 160)'],
+  info:['oklch(0.94 0.03 240)','oklch(0.4 0.09 240)'],
+  warn:['oklch(0.95 0.05 80)','oklch(0.45 0.1 70)'],
+  bad:['oklch(0.95 0.03 25)','oklch(0.45 0.13 25)'],
+  mute:['#f1eee9','#5c574f']
+};
+const ST=['Programada','En espera','En consulta','Atendida'];
+const STK={'Programada':'mute','En espera':'warn','En consulta':'info','Atendida':'ok'};
+const VETS=[{name:'Dra. Méndez',room:'Consultorio 1'},{name:'Dr. Ruiz',room:'Consultorio 2'},{name:'Dra. Paz',room:'Quirófano'}];
+const PATIENTS=[
+  {code:'P-0142',name:'Luna',species:'Perro',breed:'Golden Retriever',age:'4 años',weight:'28.4 kg',owner:'Ana Torres',phone:'55 1234 8890',last:'02 dic',sex:'Hembra',chip:'985112004563210',allergy:'Penicilina'},
+  {code:'P-0187',name:'Milo',species:'Gato',breed:'Europeo común',age:'2 años',weight:'4.1 kg',owner:'Jorge Salas',phone:'55 3321 0098',last:'28 nov',sex:'Macho',chip:'985112004998712',allergy:'Ninguna conocida'},
+  {code:'P-0203',name:'Rocco',species:'Perro',breed:'Bulldog francés',age:'6 años',weight:'12.9 kg',owner:'Marta Díaz',phone:'55 7788 1203',last:'08 dic',sex:'Macho',chip:'985112004120044',allergy:'Pollo (alimentaria)'},
+  {code:'P-0211',name:'Nala',species:'Gato',breed:'Siamés',age:'9 años',weight:'3.6 kg',owner:'Ana Torres',phone:'55 1234 8890',last:'15 nov',sex:'Hembra',chip:'985112004771023',allergy:'Ninguna conocida'},
+  {code:'P-0230',name:'Kiwi',species:'Ave',breed:'Periquito',age:'1 año',weight:'0.04 kg',owner:'Pablo Rey',phone:'55 9012 4433',last:'30 oct',sex:'Macho',chip:'—',allergy:'Ninguna conocida'},
+  {code:'P-0244',name:'Toby',species:'Perro',breed:'Beagle',age:'11 años',weight:'15.2 kg',owner:'Lucía Ortega',phone:'55 6654 2210',last:'07 dic',sex:'Macho',chip:'985112004332901',allergy:'AINEs'},
+  {code:'P-0251',name:'Copo',species:'Conejo',breed:'Mini Lop',age:'3 años',weight:'1.8 kg',owner:'Jorge Salas',phone:'55 3321 0098',last:'21 nov',sex:'Hembra',chip:'—',allergy:'Ninguna conocida'}
+];
+const INVOICES=[
+  {id:'F-2318',client:'Marta Díaz',pet:'Rocco',date:'08 dic',status:'Pendiente',lines:[{d:'Consulta dermatológica',v:650},{d:'Citología de piel',v:420},{d:'Apoquel 16 mg × 20',v:1180}]},
+  {id:'F-2317',client:'Lucía Ortega',pet:'Toby',date:'07 dic',status:'Pagada',lines:[{d:'Hospitalización (1 día)',v:1400},{d:'Fluidoterapia',v:380},{d:'Perfil bioquímico',v:890}]},
+  {id:'F-2316',client:'Ana Torres',pet:'Luna',date:'02 dic',status:'Pagada',lines:[{d:'Consulta general',v:450},{d:'Vacuna séxtuple',v:520}]},
+  {id:'F-2315',client:'Jorge Salas',pet:'Milo',date:'28 nov',status:'Vencida',lines:[{d:'Esterilización felina',v:1800},{d:'Collar isabelino',v:150}]},
+  {id:'F-2314',client:'Pablo Rey',pet:'Kiwi',date:'30 oct',status:'Pagada',lines:[{d:'Revisión aviar',v:380}]}
+];
+const BOOKINGS=[
+  {id:'R1',pet:'Max',owner:'Rosa Quispe',reason:'Vacuna antirrábica',slot:'Mié 9 dic · 10:00',channel:'WhatsApp'},
+  {id:'R2',pet:'Pelusa',owner:'Carlos Huamán',reason:'Vómitos desde ayer',slot:'Hoy · 17:30',channel:'Web'},
+  {id:'R3',pet:'Simba',owner:'Valeria Flores',reason:'Baño y corte',slot:'Jue 10 dic · 11:00',channel:'Web'},
+  {id:'R4',pet:'Luna',owner:'Ana Torres',reason:'Limpieza dental',slot:'Vie 11 dic · 09:30',channel:'WhatsApp'}
+];
+const LABS=[
+  {id:'L-0912',test:'Perfil bioquímico renal',pet:'Toby',date:'07 dic',by:'Dr. Ruiz',status:'Listo',results:[['Creatinina','3.8 mg/dL','0.5–1.5',2],['Urea (BUN)','92 mg/dL','7–27',2],['Fósforo','7.1 mg/dL','2.5–6.8',1],['Glucosa','98 mg/dL','70–143',0],['Albúmina','2.9 g/dL','2.3–4.0',0]]},
+  {id:'L-0913',test:'Hemograma completo',pet:'Rocco',date:'08 dic',by:'Dr. Ruiz',status:'Listo',results:[['Hematocrito','44 %','37–55',0],['Leucocitos','17.2 ×10³/µL','6–17',1],['Eosinófilos','1.6 ×10³/µL','0.1–1.2',1],['Plaquetas','310 ×10³/µL','200–500',0]]},
+  {id:'L-0914',test:'Citología de piel',pet:'Rocco',date:'08 dic',by:'Dr. Ruiz',status:'En proceso',eta:'Hoy 18:00'},
+  {id:'L-0915',test:'Radiografía de tórax',pet:'Nala',date:'08 dic',by:'Dra. Méndez',status:'En proceso',eta:'Mañana 10:00'},
+  {id:'L-0909',test:'Coproparasitológico',pet:'Kiwi',date:'30 oct',by:'Dra. Méndez',status:'Listo',results:[['Huevos de parásitos','No se observan','Negativo',0],['Ooquistes','No se observan','Negativo',0]]}
+];
+const SURG=[
+  {date:'Hoy',time:'15:00',proc:'Ovariohisterectomía',pet:'Copo · Conejo',surgeon:'Dra. Paz',room:'Quirófano',anes:'Premedicación midazolam + butorfanol; inducción con propofol; mantenimiento con isoflurano.'},
+  {date:'Mié 9 dic',time:'09:00',proc:'Profilaxis dental',pet:'Nala · Gato',surgeon:'Dra. Méndez',room:'Quirófano',anes:'Dexmedetomidina + ketamina IM; isoflurano con mascarilla.'},
+  {date:'Jue 10 dic',time:'10:30',proc:'Extirpación de masa cutánea',pet:'Toby · Perro',surgeon:'Dra. Paz',room:'Quirófano',anes:'Protocolo para paciente renal: fluidoterapia previa y propofol a dosis reducida.'}
+];
+const CHECKS=['Consentimiento firmado','Ayuno de 8 h confirmado','Exámenes pre-quirúrgicos','Kit quirúrgico esterilizado'];
+const PRODUCTS=[['Alimento renal 2 kg',129],['Arena aglomerante 10 kg',45],['Collar antipulgas',68],['Pipeta antipulgas',39],['Snacks dentales',24.5],['Champú hipoalergénico',32],['Juguete mordedor',18],['Correa reflectiva',35]];
+const GROOM=[['Simba','Baño y corte','09:00'],['Mía','Baño medicado','10:00'],['Rocco','Corte de uñas','10:30'],['Bruno','Baño y deslanado','11:30'],['Lola','Corte estilo','08:30']];
+const STAGES=['Recibido','En baño','Listo para recoger','Entregado'];
+const PURCH=[['OC-0331','Distribuidora VetSur S.A.C.','Ketamina 50 ml ×10, Vacuna séxtuple ×40',2860,'09 dic','En camino'],['OC-0330','Nutrican Perú','Alimento renal 2 kg ×24',2160,'11 dic','Enviada'],['OC-0329','Insumos Médicos Lima','Suero Hartmann ×60, jeringas ×500',1340,'05 dic','Recibida'],['OC-0328','Pet Accesorios E.I.R.L.','Collares, correas, juguetes',890,'02 dic','Recibida']];
+const AUDIT=[['14:02','Dr. Ruiz','Recetas','Emitió receta de meloxicam para Toby (P-0244)'],['13:48','Diego Lara','Inventario','Retiró 1 ketamina 50 ml · lote KT-0045 · uso en quirófano'],['13:15','Carla Núñez','Caja','Registró cobro de S/ 450.00 con Yape · F-2319'],['12:40','Dra. Méndez','Clínica','Editó la historia clínica de Luna (P-0142)'],['11:02','Carla Núñez','Agenda','Reprogramó la cita de Kiwi a las 13:30'],['10:20','Dra. Paz','Recetas','Anuló la receta R-0871 (dosis incorrecta)'],['09:01','Carla Núñez','Caja','Abrió caja con S/ 300.00']];
+const EMERG=[
+  {pet:'Bruno · Perro',owner:'Valeria Flores',lvl:0,reason:'Atropellado, sangrado en pata trasera izquierda',arrived:'14:38',wait:'2 min',vitals:'FC 168 · mucosas pálidas'},
+  {pet:'Pelusa · Gato',owner:'Carlos Huamán',lvl:1,reason:'Vómitos repetidos y letargo desde ayer',arrived:'14:20',wait:'20 min',vitals:'T 39.6 °C'},
+  {pet:'Max · Perro',owner:'Rosa Quispe',lvl:1,reason:'Ingirió chocolate hace 1 hora',arrived:'14:31',wait:'9 min',vitals:'FC 140 · agitado'},
+  {pet:'Kira · Perro',owner:'Lucía Ortega',lvl:2,reason:'Cojera leve tras paseo',arrived:'14:05',wait:'35 min',vitals:'Estable'}
+];
+const TRI=[['Rojo · inmediato','oklch(0.55 0.17 25)'],['Amarillo · < 30 min','oklch(0.68 0.14 75)'],['Verde · puede esperar','oklch(0.6 0.12 155)']];
+const CERT_TYPES=['Certificado de salud para viaje','Carnet de vacunación','Consentimiento quirúrgico','Consentimiento de eutanasia','Constancia de microchip'];
+const CERT_BODY=[
+  'Certifico que el paciente descrito fue examinado clínicamente y se encuentra sano, sin signos de enfermedad infectocontagiosa ni parasitaria. Cuenta con vacunación antirrábica vigente y es apto para viajar. Documento válido para el trámite ante SENASA.',
+  'Registro de vacunas y desparasitaciones aplicadas al paciente, con lote, fecha de aplicación y fecha del próximo refuerzo.',
+  'El propietario autoriza el procedimiento quirúrgico y la anestesia general, declara haber sido informado de los riesgos y alternativas, y acepta los costos estimados.',
+  'El propietario solicita y autoriza la eutanasia humanitaria del paciente, declara haber sido informado del procedimiento y elige el destino de los restos.',
+  'Se deja constancia de que el paciente porta un microchip identificador ISO 11784/11785, implantado y verificado en esta clínica.'
+];
+const CONVOS=[
+  {name:'Rosa Quispe',pets:'Max, Nube',time:'14:41',unread:2,msgs:[['in','Hola, Max se comió una barra de chocolate, ¿qué hago?','14:29'],['out','Tráigalo de inmediato, ya lo esperamos en emergencias.','14:30'],['in','Ya llegamos','14:41']]},
+  {name:'Ana Torres',pets:'Luna, Nala',time:'13:10',unread:0,msgs:[['out','Hola Ana, le recordamos que la vacuna séxtuple de Luna vence el 12 de diciembre.','10:00'],['in','Gracias, ¿puedo ir el viernes en la mañana?','13:10']]},
+  {name:'Jorge Salas',pets:'Milo, Copo',time:'12:02',unread:1,msgs:[['in','¿Cómo sigue Milo? ¿Ya lo puedo recoger?','12:02']]},
+  {name:'Valeria Flores',pets:'Bruno, Simba',time:'Ayer',unread:0,msgs:[['in','Confirmo el baño de Simba para el jueves.','Ayer'],['out','Perfecto, la esperamos a las 11:00.','Ayer']]},
+  {name:'Pablo Rey',pets:'Kiwi, Thor',time:'Lun',unread:0,msgs:[['out','Thor está listo para recoger en guardería.','Lun']]}
+];
+const EXP=[['Alquiler local Centro','Inmobiliaria Lince S.A.C.','Alquiler','05 dic',6500,1],['Planilla quincenal','Personal','Planilla','15 dic',18400,0],['Luz del Sur','Luz del Sur S.A.A.','Servicios','12 dic',920,0],['Sedapal','Sedapal','Servicios','14 dic',310,0],['Distribuidora VetSur','OC-0331','Proveedores','20 dic',2860,0],['Mantenimiento de autoclave','TecnoMed E.I.R.L.','Equipos','03 dic',450,1],['Publicidad en redes','Meta Platforms','Marketing','10 dic',600,0]];
+const money=n=>'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const chip=k=>({chipBg:CHIP[k][0],chipFg:CHIP[k][1]});
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+
+class Component extends DCLogic {
+  state={
+    view:this.props.startScreen??'dashboard', query:'', species:'Todos', patient:null, tab:'historia', invoice:'F-2318', modal:false,
+    paid:{}, reminders:[true,true,false,true],
+    lab:'L-0912', checks:{0:[1,1,0,1],1:[1,0,0,0],2:[1,1,1,1]}, cajaOpen:true, cart:{}, pay:'Efectivo', saleMsg:'', sales:[],
+    em:{}, cert:0, signed:{}, convo:0, draft:'', sentMsgs:{}, campSent:{}, expPaid:{}, notifOpen:false, notifRead:false,
+    sync:{bookings:[],orders:[]}, webStatus:{}, viewAs:'Administrador', perms:null, w:typeof window!=='undefined'?window.innerWidth:1280, menu:false,
+    bookings:{}, groom:[0,1,1,2,3], sunatSent:false, received:{}, branch:'Centro', auditMod:'Todos',
+    appts:[
+      {time:'09:00',dur:30,pet:'Luna',species:'Perro',reason:'Vacunación',vet:'Dra. Méndez',s:3},
+      {time:'09:30',dur:45,pet:'Rocco',species:'Perro',reason:'Dermatitis',vet:'Dr. Ruiz',s:3},
+      {time:'10:30',dur:90,pet:'Milo',species:'Gato',reason:'Control post-cirugía',vet:'Dra. Paz',s:2},
+      {time:'11:15',dur:30,pet:'Nala',species:'Gato',reason:'Revisión dental',vet:'Dra. Méndez',s:1},
+      {time:'12:00',dur:45,pet:'Toby',species:'Perro',reason:'Análisis de sangre',vet:'Dr. Ruiz',s:0},
+      {time:'13:30',dur:30,pet:'Kiwi',species:'Ave',reason:'Corte de uñas',vet:'Dra. Méndez',s:0},
+      {time:'15:00',dur:120,pet:'Copo',species:'Conejo',reason:'Esterilización',vet:'Dra. Paz',s:0}
+    ]
+  };
+  extraVals(s){
+    const syncedBk=s.sync.bookings.map((b,i)=>({id:'S'+(b.at||'')+b.pet+i,pet:b.pet,owner:b.owner,reason:b.reason,slot:b.slot+(b.branch?' · '+b.branch:''),channel:b.channel||'Portal web'}));
+    const bookings=[...syncedBk,...BOOKINGS].map(b=>{const st=s.bookings[b.id];return{...b,pending:!st,done:!!st,status:st,...chip(st==='Aceptada'?'ok':'mute'),accept:()=>this.setState(x=>({bookings:{...x.bookings,[b.id]:'Aceptada'}})),reject:()=>this.setState(x=>({bookings:{...x.bookings,[b.id]:'Rechazada'}}))}});
+    const surgeries=SURG.map((c,i)=>{const ck=s.checks[i];const n=ck.filter(Boolean).length;return{...c,ready:n===4?'Lista':n+'/4 requisitos',...chip(n===4?'ok':'warn'),checks:CHECKS.map((label,j)=>({label,mark:ck[j]?'✓':'',bg:ck[j]?ACC:'#fff',border:ck[j]?ACC:'#cfcac0',toggle:()=>this.setState(x=>({checks:{...x.checks,[i]:x.checks[i].map((v,k)=>k===j?(v?0:1):v)}}))}))}});
+    const l0=LABS.find(l=>l.id===s.lab);
+    const labs=LABS.map(l=>({...l,...chip(l.status==='Listo'?'ok':'info'),rowBg:l.id===s.lab?'#faf9f6':'transparent',open:()=>this.setState({lab:l.id})}));
+    const flagC=['#1f1d1a','oklch(0.5 0.11 70)','oklch(0.5 0.14 25)'];
+    const lab={...l0,hasResults:!!l0.results,noResults:!l0.results,results:(l0.results||[]).map(([p,v,ref,fl])=>({p,v,ref,color:flagC[fl]}))};
+    const groomCols=STAGES.map((label,si)=>{const items=GROOM.map(([pet,service,time],gi)=>({pet,service,time,stage:s.groom[gi],canAdvance:s.groom[gi]<3,advance:()=>this.setState(x=>({groom:x.groom.map((v,k)=>k===gi?v+1:v)}))})).filter(g=>g.stage===si);return{label,items,count:String(items.length)}});
+    const products=PRODUCTS.map(([name,p],i)=>({name,price:money(p),stock:String(12+i*3),add:()=>this.setState(x=>({saleMsg:'',cart:{...x.cart,[i]:(x.cart[i]||0)+1}}))}));
+    const cartIds=Object.keys(s.cart).filter(k=>s.cart[k]>0);
+    const cartSum=cartIds.reduce((a,k)=>a+PRODUCTS[k][1]*s.cart[k],0);
+    const setQ=(k,d)=>this.setState(x=>({cart:{...x.cart,[k]:Math.max(0,x.cart[k]+d)}}));
+    const cart=cartIds.map(k=>({name:PRODUCTS[k][0],qty:String(s.cart[k]),total:money(PRODUCTS[k][1]*s.cart[k]),inc:()=>setQ(k,1),dec:()=>setQ(k,-1)}));
+    const methods=['Efectivo','Tarjeta','Yape','Plin','Transferencia'];
+    const baseMov=[['09:01','Apertura de caja','Efectivo',300,1],['09:40','F-2316 · Ana Torres','Tarjeta',1144.6,1],['10:15','Boleta B001-0482 · venta tienda','Yape',168.5,1],['11:30','Compra de bidones de agua','Efectivo',-42,1],['12:05','F-2317 · Lucía Ortega','Transferencia',3150.6,1],['13:15','F-2319 · consulta','Yape',450,1],['13:52','Boleta B001-0483 · venta tienda','Plin',64,1]];
+    const mov=[...baseMov,...s.sales].sort((a,b)=>a[0]<b[0]?1:-1);
+    const cajaMethods=methods.map(m=>({label:m,value:money(mov.filter(x=>x[2]===m).reduce((a,x)=>a+x[3],0))}));
+    const totalCaja=mov.reduce((a,x)=>a+x[3],0);
+    const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+    const rc=[['B001-0484','Boleta','Venta mostrador','DNI 45871236',64,'Pendiente'],['F001-0127','Factura','Albergue Patitas S.A.C.','RUC 20601234567',1416,'Pendiente'],['B001-0483','Boleta','Venta mostrador','DNI 70412398',64,'Aceptado'],['B001-0482','Boleta','Rosa Quispe','DNI 41239876',168.5,'Aceptado'],['F001-0126','Factura','Clínica Canina del Sur E.I.R.L.','RUC 20554433221',2950,'Aceptado'],['B001-0481','Boleta','Jorge Salas','DNI 09876543',2301,'Rechazado']];
+    const receipts=rc.map(([id,type,client,doc,t,st])=>{const status=s.sunatSent&&st==='Pendiente'?'Aceptado':st;return{id,type,client,doc,total:money(t),status,...chip(status==='Aceptado'?'ok':status==='Pendiente'?'warn':'bad')}});
+    const purchases=PURCH.map(([id,supplier,items,t,eta,st])=>{const status=s.received[id]?'Recibida':st;return{id,supplier,items,total:money(t),eta,status,canReceive:status==='En camino',showChip:status!=='En camino',...chip(status==='Recibida'?'ok':'info'),receive:()=>this.setState(x=>({received:{...x.received,[id]:true}}))}});
+    const BR=[['Centro','Av. Arequipa 1450, Lince','7','S/ 48,920','2'],['Miraflores','Calle Berlín 322, Miraflores','11','S/ 63,410','0'],['Surco','Av. Primavera 870, Santiago de Surco','5','S/ 31,280','4']];
+    const branches=BR.map(([name,address,appts,rev,low])=>({name,address,appts,rev,low,active:s.branch===name,inactive:s.branch!==name,border:s.branch===name?ACC:'#e6e3dc',select:()=>this.setState({branch:name})}));
+    const mods=['Todos','Clínica','Recetas','Inventario','Caja','Agenda'];
+    const thread0=CONVOS[s.convo];
+    const msgs=[...thread0.msgs,...(s.sentMsgs[s.convo]||[])];
+    const expTotal=EXP.reduce((a,x)=>a+x[4],0);
+    const isPaidE=(x,i)=>x[5]||s.expPaid[i];
+    const toPay=EXP.reduce((a,x,i)=>a+(isPaidE(x,i)?0:x[4]),0);
+    const cats={};EXP.forEach(x=>cats[x[2]]=(cats[x[2]]||0)+x[4]);
+    const catMax=Math.max(...Object.values(cats));
+    const pet=PATIENTS[0];
+    const notifBase=[
+      {title:'Emergencia en rojo',detail:'Bruno · atropellado · llegó 14:38',time:'14:38',dot:'oklch(0.55 0.17 25)',to:'emergencias'},
+      {title:'Nuevo mensaje de Rosa Quispe',detail:'"Ya llegamos"',time:'14:41',dot:'oklch(0.48 0.09 175)',to:'mensajes'},
+      {title:'Resultados listos',detail:'Hemograma de Rocco · L-0913',time:'13:30',dot:'oklch(0.55 0.09 240)',to:'laboratorio'},
+      {title:'Ketamina bajo mínimo',detail:'Quedan 3 unidades',time:'13:48',dot:'oklch(0.65 0.12 70)',to:'inventario'},
+      {title:'Comprobantes pendientes',detail:'2 sin enviar a SUNAT',time:'12:00',dot:'oklch(0.65 0.12 70)',to:'sunat'}
+    ];
+    return {
+      notifOpen:s.notifOpen,unreadCount:s.notifRead?'':String(notifBase.length),
+      toggleNotif:()=>this.setState(x=>({notifOpen:!x.notifOpen})),
+      readAll:()=>this.setState({notifRead:true}),
+      notifs:notifBase.map(n=>({...n,bg:s.notifRead?'#fff':'oklch(0.98 0.01 175)',open:()=>this.setState({view:n.to,patient:null,notifOpen:false,notifRead:true})})),
+      triageLegend:TRI.map(([l,c])=>({l,c})),
+      emergencies:EMERG.map((e,i)=>({...e,i})).sort((a,b)=>a.lvl-b.lvl).map(e=>({...e,level:TRI[e.lvl][0].split(' ·')[0],color:TRI[e.lvl][1],waiting:!s.em[e.i],inCare:!!s.em[e.i],vet:s.em[e.i],attend:()=>this.setState(x=>({em:{...x.em,[e.i]:['Dra. Paz','Dr. Ruiz','Dra. Méndez'][e.i%3]}}))})),
+      certTypes:CERT_TYPES.map((label,i)=>({label,go:()=>this.setState({cert:i}),bg:s.cert===i?'#1f1d1a':'#fff',fg:s.cert===i?'#fff':'#1f1d1a'})),
+      certs:[['Certificado de salud para viaje','Luna','05 dic',1],['Consentimiento quirúrgico','Copo','08 dic',0],['Carnet de vacunación','Milo','28 nov',1],['Constancia de microchip','Toby','20 nov',1]].map(([type,pet,date,sg],i)=>{const ok=sg||(i===1&&s.signed[2]);return{type,pet,date,status:ok?'Firmado':'Por firmar',...chip(ok?'ok':'warn')}}),
+      certDoc:{code:'CERT-'+String(2041+s.cert),title:CERT_TYPES[s.cert].toUpperCase(),body:CERT_BODY[s.cert],signature:s.signed[s.cert]?'Firmado digitalmente · 08/12/2026 14:52':'',fields:[{k:'Paciente',v:pet.name+' · '+pet.species},{k:'Raza',v:pet.breed},{k:'Microchip',v:pet.chip},{k:'Propietario',v:pet.owner+' · DNI 41239876'},{k:'Fecha',v:'08 de diciembre de 2026'},{k:'Peso',v:pet.weight}]},
+      certSignLabel:s.signed[s.cert]?'Firmado':'Firmar digitalmente',
+      signCert:()=>this.setState(x=>({signed:{...x.signed,[x.cert]:true}})),
+      convos:CONVOS.map((c,i)=>({...c,last:[...c.msgs,...(s.sentMsgs[i]||[])].slice(-1)[0][1],unread:i===s.convo?'':(c.unread?String(c.unread):''),bg:i===s.convo?'#f7f5f1':'#fff',open:()=>this.setState({convo:i,draft:''})})),
+      thread:{name:thread0.name,pets:thread0.pets,msgs:msgs.map(([d,t,time])=>({t,time,align:d==='out'?'flex-end':'flex-start',bg:d==='out'?'oklch(0.48 0.09 175)':'#fff',fg:d==='out'?'#fff':'#1f1d1a'}))},
+      draft:s.draft,onDraft:e=>this.setState({draft:e.target.value}),
+      quickReplies:['Recordatorio de vacuna','Su mascota está lista','Confirmar cita'].map(label=>({label,use:()=>this.setState({draft:label==='Recordatorio de vacuna'?'Le recordamos que la próxima vacuna vence esta semana. ¿Desea agendar?':label==='Su mascota está lista'?'Su mascota ya está lista para recoger. ¡Lo esperamos!':'¿Nos confirma su cita de mañana? Responda SÍ o NO.'})})),
+      sendMsg:e=>{e.preventDefault();const t=s.draft.trim();if(!t)return;const d=new Date();const tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');this.setState(x=>({draft:'',sentMsgs:{...x.sentMsgs,[x.convo]:[...(x.sentMsgs[x.convo]||[]),['out',t,tm]]}}))},
+      campaigns:[['Recordatorio de vacunas de diciembre','Mascotas con vacuna vencida o por vencer','WhatsApp',142],['Chequeo senior','Perros mayores de 7 años sin chequeo en 12 meses','WhatsApp + Email',58],['Promo baño navideño','Clientes de peluquería de los últimos 6 meses','Email',211]].map(([name,segment,channel,reach],i)=>({name,segment,channel,reach:reach+' cl.',draft:!s.campSent[i],sent:!!s.campSent[i],status:'Enviada',send:()=>this.setState(x=>({campSent:{...x.campSent,[i]:true}}))})),
+      expKpis:[{label:'Gastos del mes',value:money(expTotal)},{label:'Por pagar',value:money(toPay)},{label:'Ingresos del mes',value:money(48920)},{label:'Utilidad estimada',value:money(48920-expTotal)}],
+      expenses:EXP.map((x,i)=>({name:x[0],supplier:x[1],cat:x[2],due:x[3],amount:money(x[4]),unpaid:!isPaidE(x,i),isPaid:!!isPaidE(x,i),pay:()=>this.setState(st=>({expPaid:{...st.expPaid,[i]:true}}))})),
+      expCats:Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([name,v])=>({name,v:money(v),pct:(v/catMax*100)+'%'})),
+      branchName:s.branch,bookings,surgeries,labs,lab,groomCols,
+      daycare:[{pet:'Bruno',owner:'Valeria Flores',range:'06 – 10 dic',note:'Dieta propia, 2 tomas'},{pet:'Mía',owner:'Carlos Huamán',range:'07 – 09 dic',note:'Ansiosa con otros perros'},{pet:'Nube',owner:'Rosa Quispe',range:'08 – 15 dic',note:'Medicación diaria 08:00'},{pet:'Thor',owner:'Pablo Rey',range:'08 – 08 dic',note:'Recoge a las 19:00'}],
+      products,cart,cartEmpty:cart.length===0,cartTotal:money(cartSum),saleMsg:s.saleMsg,
+      payMethods:methods.map(m=>({label:m,go:()=>this.setState({pay:m}),bg:s.pay===m?'#1f1d1a':'#fff',fg:s.pay===m?'#fff':'#1f1d1a'})),
+      checkout:()=>{if(!cartSum)return;const n=483+s.sales.length+2;this.setState(x=>({cart:{},saleMsg:'Boleta B001-0'+n+' emitida · '+money(cartSum)+' con '+x.pay,sales:[...x.sales,[now(),'Boleta B001-0'+n+' · venta tienda',x.pay,cartSum,1]]}))},
+      caja:s.cajaOpen?{state:'abierta',dot:'oklch(0.6 0.12 160)',detail:'Abierta 09:01 por Carla Núñez · Saldo esperado '+money(totalCaja),action:'Cerrar caja'}:{state:'cerrada',dot:'#a8a399',detail:'Cierre registrado · Total del día '+money(totalCaja),action:'Abrir caja'},
+      toggleCaja:()=>this.setState(x=>({cajaOpen:!x.cajaOpen})),
+      cajaMethods,
+      movements:mov.map(([time,d,method,a])=>({time,d,method,amount:(a<0?'− ':'')+money(Math.abs(a)),color:a<0?'oklch(0.5 0.14 25)':'#1f1d1a'})),
+      sunatKpis:[{label:'Emitidos hoy',value:String(rc.length)},{label:'Aceptados',value:String(receipts.filter(r=>r.status==='Aceptado').length)},{label:'Pendientes / rechazados',value:String(receipts.filter(r=>r.status!=='Aceptado').length)}],
+      receipts,resendSunat:()=>this.setState({sunatSent:true}),
+      purchases,branches,
+      auditFilters:mods.map(m=>({label:m,go:()=>this.setState({auditMod:m}),bg:s.auditMod===m?'#1f1d1a':'#fff',fg:s.auditMod===m?'#fff':'#1f1d1a'})),
+      audit:AUDIT.filter(a=>s.auditMod==='Todos'||a[2]===s.auditMod).map(([time,user,module,action])=>({time:'08 dic '+time,user,module,action}))
+    };
+  }
+  componentDidMount(){
+    this._load=()=>{try{const d=JSON.parse(localStorage.getItem('huellas-sync-v1')||'{}');this.setState({sync:{bookings:d.bookings||[],orders:d.orders||[]}})}catch(e){}};
+    this._rs=()=>this.setState({w:window.innerWidth});
+    this._load();window.addEventListener('storage',this._load);window.addEventListener('resize',this._rs);window.addEventListener('focus',this._load);
+  }
+  componentWillUnmount(){window.removeEventListener('storage',this._load);window.removeEventListener('resize',this._rs);window.removeEventListener('focus',this._load)}
+  go(view){this.setState({view,patient:null,menu:false})}
+  cycle(i){this.setState(s=>({appts:s.appts.map((a,j)=>j===i?{...a,s:(a.s+1)%4}:a)}))}
+  renderVals(){
+    const s=this.state, showHosp=this.props.showHospitalizacion??true;
+    const titles={emergencias:'Emergencias',certificados:'Certificados y documentos',mensajes:'Mensajería',gastos:'Gastos y contabilidad',reservas:'Reservas online',cirugias:'Cirugías',laboratorio:'Laboratorio y diagnóstico',estetica:'Peluquería y guardería',tienda:'Tienda',caja:'Caja',sunat:'Comprobantes SUNAT',compras:'Compras y proveedores',sucursales:'Sucursales',auditoria:'Auditoría',dashboard:'Resumen del día',agenda:'Agenda',pacientes:'Pacientes',clientes:'Clientes',hospital:'Hospitalización',inventario:'Inventario',facturacion:'Facturación',reportes:'Reportes',usuarios:'Usuarios y roles',config:'Configuración'};
+    const unpaid=INVOICES.filter(f=>f.status!=='Pagada'&&!s.paid[f.id]).length;
+    const syncedBk=s.sync.bookings.map((b,i)=>({id:'S'+(b.at||'')+b.pet+i,pet:b.pet,owner:b.owner,reason:b.reason,slot:b.slot+(b.branch?' · '+b.branch:''),channel:b.channel||'Portal web'}));
+    const ALLBK=[...syncedBk,...BOOKINGS];
+    const pendingBk=ALLBK.filter(b=>!s.bookings[b.id]).length;
+    const groups=[
+      {label:'General',items:[['dashboard','Resumen'],['agenda','Agenda',String(s.appts.length)],['emergencias','Emergencias',String(EMERG.filter((e,i)=>!s.em[i]).length||'')],['reservas','Reservas online',pendingBk?String(pendingBk):'']]},
+      {label:'Clínica',items:[['pacientes','Pacientes'],['clientes','Clientes'],...(showHosp?[['hospital','Hospitalización','3']]:[]),['cirugias','Cirugías'],['laboratorio','Laboratorio','2'],['certificados','Certificados']]},
+      {label:'Clientes',items:[['mensajes','Mensajería',String(CONVOS.filter((c,i)=>c.unread&&i!==s.convo).length||'')]]},
+      {label:'Servicios',items:[['estetica','Peluquería y guardería']]},
+      {label:'Ventas',items:[['tienda','Tienda'],['caja','Caja'],['facturacion','Facturación',unpaid?String(unpaid):''],['sunat','Comprobantes SUNAT',s.sunatSent?'':'2']]},
+      {label:'Operación',items:[['inventario','Inventario','2'],['compras','Compras'],['gastos','Gastos'],['reportes','Reportes']]},
+      {label:'Ajustes',items:[['sucursales','Sucursales'],['usuarios','Usuarios y roles'],['auditoria','Auditoría'],['config','Configuración']]}
+    ];
+    const ROLES=['Administrador','Veterinario','Recepción','Auxiliar'];
+    const allMods=groups.flatMap(g=>g.items.map(i=>[i[0],i[1]]));
+    const DEF={Veterinario:['dashboard','agenda','emergencias','pacientes','clientes','hospital','cirugias','laboratorio','certificados','mensajes','reportes'],'Recepción':['dashboard','agenda','reservas','emergencias','pacientes','clientes','estetica','tienda','caja','facturacion','sunat','mensajes'],Auxiliar:['dashboard','agenda','hospital','estetica','inventario','compras']};
+    const perms=s.perms||DEF;
+    const allowed=id=>s.viewAs==='Administrador'||(perms[s.viewAs]||[]).includes(id);
+    const togglePerm=(role,id)=>this.setState(x=>{const P=x.perms||DEF;const cur=P[role]||[];return{perms:{...P,[role]:cur.includes(id)?cur.filter(y=>y!==id):[...cur,id]}}});
+    const mobile=s.w<900;
+    const navGroups=groups.map(g=>({label:g.label,items:g.items.filter(i=>allowed(i[0])).map(([id,label,badge])=>({label,badge,go:()=>this.go(id),bg:s.view===id?'#33302b':'transparent',fg:s.view===id?'#fff':'#c9c4ba'}))})).filter(g=>g.items.length);
+    const is={};is[s.view]=true;
+    const appts=s.appts.map((a,i)=>{const st=ST[a.s];return{...a,status:st,...chip(STK[st]),cycle:()=>this.cycle(i)}}).sort((a,b)=>toMin(a.time)-toMin(b.time));
+    const vetCols=VETS.map(v=>({items:appts.filter(a=>a.vet===v.name).map(a=>({...a,top:((toMin(a.time)-540)/60*64+2)+'px',height:(a.dur/60*64-4)+'px'}))}));
+    const hours=Array.from({length:10},(_,i)=>({label:String(9+i).padStart(2,'0')+':00',top:(i*64+6)+'px'}));
+    const q=s.query.trim().toLowerCase();
+    const patients=PATIENTS.filter(p=>(s.species==='Todos'||p.species===s.species)&&(!q||(p.name+p.owner+p.code+p.breed).toLowerCase().includes(q))).map(p=>({...p,initial:p.name[0],open:()=>this.setState({patient:p.code,tab:'historia'})}));
+    const sel=PATIENTS.find(p=>p.code===s.patient)||PATIENTS[0];
+    const tabs=[['historia','Historia clínica'],['vacunas','Vacunas'],['recetas','Recetas']].map(([id,label])=>({label,go:()=>this.setState({tab:id}),bg:s.tab===id?'#f1eee9':'transparent',fg:s.tab===id?'#1f1d1a':'#6b665e'}));
+    const tab={};tab[s.tab]=true;
+    const vac=[['Séxtuple (DHPPi+L)','12 dic 2025','12 dic 2026','warn','Próxima'],['Antirrábica','03 mar 2026','03 mar 2027','ok','Vigente'],['Bordetella','10 ago 2025','10 ago 2026','bad','Vencida'],['Desparasitación interna','02 dic 2026','02 mar 2027','ok','Vigente']].map(([name,applied,next,k,status])=>({name,applied,next,status,...chip(k)}));
+    const inv0=INVOICES.find(f=>f.id===s.invoice);
+    const sub=inv0.lines.reduce((a,l)=>a+l.v,0);
+    const invStatus=f=>s.paid[f.id]?'Pagada':f.status;
+    const invoices=INVOICES.map(f=>{const st=invStatus(f);return{...f,status:st,total:money(f.lines.reduce((a,l)=>a+l.v,0)*1.18),...chip(st==='Pagada'?'ok':st==='Pendiente'?'warn':'bad'),rowBg:f.id===s.invoice?'#faf9f6':'transparent',open:()=>this.setState({invoice:f.id})}});
+    const invItems=[['Vacuna séxtuple canina','Biológicos',8,40,'VS-2211','03/2027'],['Apoquel 16 mg','Fármacos',14,30,'AP-8812','11/2027'],['Amoxicilina 250 mg','Fármacos',62,40,'AM-1093','06/2027'],['Ketamina 50 ml','Controlados',3,6,'KT-0045','02/2027'],['Alimento renal 2 kg','Tienda',22,15,'RN-7710','09/2027'],['Suero Hartmann 500 ml','Insumos',48,30,'SH-3301','01/2028']];
+    const inventory=invItems.map(([name,cat,st,min,lot,exp])=>{const low=st<min;return{name,cat,stock:st+' u',lot,exp,pct:Math.min(100,st/(min*2)*100)+'%',bar:low?'oklch(0.6 0.13 25)':'oklch(0.62 0.09 175)',status:low?'Stock bajo':'Correcto',...chip(low?'bad':'ok')}});
+    const wk=[5.2,7.1,6.4,8.9,7.6,9.8,3.9];
+    const mo=[62,58,71,66,74,80,77,83,79,88,92,41];
+    return {
+      navGroups,is,title:s.patient&&s.view==='pacientes'?'Ficha del paciente':titles[s.view],
+      today:'Martes, 8 de diciembre de 2026',
+      query:s.query,onQuery:e=>this.setState({query:e.target.value,view:'pacientes',patient:null}),
+      openModal:()=>this.setState({modal:true}),closeModal:()=>this.setState({modal:false}),stop:e=>e.stopPropagation(),
+      saveAppt:e=>{e.preventDefault();const f=new FormData(e.target);const p=PATIENTS.find(x=>x.name===f.get('pet'));this.setState(st=>({modal:false,appts:[...st.appts,{time:f.get('time'),dur:30,pet:p.name,species:p.species,reason:f.get('reason'),vet:f.get('vet'),s:0}]}))},
+      petNames:PATIENTS.map(p=>p.name),
+      goAgenda:()=>this.go('agenda'),
+      kpis:[
+        {label:'Citas hoy',value:String(s.appts.length),note:s.appts.filter(a=>a.s===3).length+' atendidas'},
+        {label:'Hospitalizados',value:'3',note:'1 en observación crítica'},
+        {label:'Ingresos del día',value:'S/ 9,840',note:'+12% vs. martes anterior'},
+        {label:'Vacunas por vencer',value:'14',note:'Próximos 7 días'}
+      ],
+      appts,
+      alerts:[
+        {title:'Ketamina bajo mínimo',detail:'3 unidades · mínimo 6. Requiere pedido.',dot:'oklch(0.6 0.13 25)'},
+        {title:'Factura F-2315 vencida',detail:'Jorge Salas · S/ 2,301.00',dot:'oklch(0.65 0.12 70)'},
+        {title:'Toby: medicación 14:00',detail:'Meloxicam SC · Jaula 2',dot:'oklch(0.55 0.09 240)'}
+      ],
+      week:wk.map((v,i)=>({d:['Mié','Jue','Vie','Sáb','Dom','Lun','Hoy'][i],h:(v/10*100)+'%',bg:i===6?ACC:'oklch(0.86 0.05 175)'})),
+      vets:VETS,vetCols,hours,
+      speciesFilters:['Todos','Perro','Gato','Ave','Conejo'].map(l=>({label:l,go:()=>this.setState({species:l}),bg:s.species===l?'#1f1d1a':'#fff',fg:s.species===l?'#fff':'#1f1d1a'})),
+      patients,noResults:patients.length===0,
+      noPatient:!s.patient,hasPatient:!!s.patient,closePatient:()=>this.setState({patient:null}),
+      sel,tabs,tab,
+      history:[
+        {date:'02 dic 2026',title:'Consulta general',vet:'Dra. Méndez',note:'Paciente alerta, mucosas rosadas, TLLC < 2 s. Leve sarro en premolares. Peso estable respecto a la visita anterior.',tx:'Vacuna séxtuple. Limpieza dental sugerida en 3 meses.'},
+        {date:'14 sep 2026',title:'Otitis externa',vet:'Dr. Ruiz',note:'Prurito auricular derecho de 5 días. Citología: levaduras (Malassezia) abundantes.',tx:'Limpieza ótica + gotas Otomax 7 días.'},
+        {date:'03 mar 2026',title:'Vacunación anual',vet:'Dra. Méndez',note:'Sin hallazgos relevantes en el examen físico.',tx:'Antirrábica.'}
+      ],
+      vaccines:vac,
+      prescriptions:[{drug:'Otomax gotas óticas',dose:'4 gotas en oído derecho cada 12 h durante 7 días',date:'14 sep 2026'},{drug:'Drontal Plus',dose:'1 tableta, dosis única. Repetir en 3 meses',date:'02 dic 2026'}],
+      clients:[
+        {name:'Ana Torres',code:'C-0091',phone:'55 1234 8890',email:'ana.torres@mail.com',pets:['Luna','Nala'],balance:'S/ 0.00',balColor:'#1f1d1a'},
+        {name:'Jorge Salas',code:'C-0104',phone:'55 3321 0098',email:'jsalas@mail.com',pets:['Milo','Copo'],balance:s.paid['F-2315']?'S/ 0.00':'S/ 2,301.00',balColor:s.paid['F-2315']?'#1f1d1a':'oklch(0.5 0.13 25)'},
+        {name:'Marta Díaz',code:'C-0112',phone:'55 7788 1203',email:'marta.diaz@mail.com',pets:['Rocco'],balance:s.paid['F-2318']?'S/ 0.00':'S/ 2,655.00',balColor:s.paid['F-2318']?'#1f1d1a':'oklch(0.5 0.13 25)'},
+        {name:'Pablo Rey',code:'C-0120',phone:'55 9012 4433',email:'pablo.rey@mail.com',pets:['Kiwi'],balance:'S/ 0.00',balColor:'#1f1d1a'},
+        {name:'Lucía Ortega',code:'C-0127',phone:'55 6654 2210',email:'lortega@mail.com',pets:['Toby'],balance:'S/ 0.00',balColor:'#1f1d1a'}
+      ],
+      hospital:[
+        {cage:'1',pet:'Milo · Gato',dx:'Post-esterilización, recuperación',temp:'38.4 °C',hr:'160',since:'Ayer',med:'Buprenorfina 0.02 mg/kg',at:'16:00',state:'Estable',...chip('ok')},
+        {cage:'2',pet:'Toby · Perro',dx:'Insuficiencia renal crónica, descompensado',temp:'37.6 °C',hr:'118',since:'07 dic',med:'Meloxicam SC',at:'14:00',state:'Crítico',...chip('bad')},
+        {cage:'4',pet:'Copo · Conejo',dx:'Pre-quirúrgico, ayuno',temp:'39.1 °C',hr:'210',since:'Hoy',med:'Sin medicación',at:'—',state:'Observación',...chip('warn')}
+      ],
+      invKpis:[{label:'Productos activos',value:'312'},{label:'Bajo stock mínimo',value:String(inventory.filter(i=>i.status==='Stock bajo').length)},{label:'Caducan en 90 días',value:'5'}],
+      inventory,invoices,
+      inv:{id:inv0.id,date:inv0.date,client:inv0.client,pet:inv0.pet,lines:inv0.lines.map(l=>({d:l.d,p:money(l.v)})),sub:money(sub),tax:money(sub*.18),total:money(sub*1.18)},
+      markPaid:()=>this.setState(st=>({paid:{...st.paid,[st.invoice]:true}})),
+      months:mo.map((v,i)=>({l:'EFMAMJJASOND'[i],h:v+'%',bg:i===11?'oklch(0.86 0.05 175)':ACC})),
+      services:[['Consulta general',184],['Vacunación',142],['Desparasitación',97],['Estética y baño',71],['Cirugía',23]].map(([name,n])=>({name,n:String(n),pct:(n/184*100)+'%'})),
+      staff:[
+        {name:'Dra. Laura Méndez',email:'laura@huellas.vet',role:'Administradora',perms:['Todo'],shift:'L–V 9–18'},
+        {name:'Dr. Andrés Ruiz',email:'andres@huellas.vet',role:'Veterinario',perms:['Clínica','Agenda','Recetas'],shift:'L–S 9–15'},
+        {name:'Dra. Sofía Paz',email:'sofia@huellas.vet',role:'Cirujana',perms:['Clínica','Quirófano','Recetas'],shift:'M–S 10–19'},
+        {name:'Carla Núñez',email:'carla@huellas.vet',role:'Recepción',perms:['Agenda','Clientes','Caja'],shift:'L–V 8–16'},
+        {name:'Diego Lara',email:'diego@huellas.vet',role:'Auxiliar',perms:['Hospitalización','Inventario'],shift:'L–D 14–22'}
+      ],
+      tariffs:[['Consulta general','S/ 450'],['Consulta de urgencia','S/ 900'],['Vacuna séxtuple','S/ 520'],['Esterilización felina','S/ 1,800'],['Hospitalización por día','S/ 1,400']].map(([n,p])=>({n,p})),
+      reminders:[['Vacunas próximas','WhatsApp 7 días antes'],['Confirmación de cita','SMS 24 h antes'],['Cumpleaños de la mascota','Email el mismo día'],['Facturas vencidas','Email cada 7 días']].map(([n,d],i)=>({n,d,track:s.reminders[i]?ACC:'#d9d5cc',align:s.reminders[i]?'flex-end':'flex-start',toggle:()=>this.setState(st=>({reminders:st.reminders.map((r,j)=>j===i?!r:r)}))})),
+      modal:s.modal,
+      layout:{mobile,cols:mobile?'minmax(0,1fr)':'232px minmax(0,1fr)',asidePos:mobile?'fixed':'sticky',asideLeft:mobile?(s.menu?'0px':'-260px'):'auto',asideW:mobile?'248px':'auto',overlay:mobile&&s.menu,headPad:mobile?'12px 16px':'18px 32px',bodyPad:mobile?'18px 16px 40px':'28px 32px 48px'},
+      openMenu:()=>this.setState({menu:true}),closeMenu:()=>this.setState({menu:false}),
+      viewAs:s.viewAs,previewRole:s.viewAs!=='Administrador',backToAdmin:()=>this.setState({viewAs:'Administrador',view:'usuarios'}),
+      roleChips:ROLES.map(r=>({label:r,go:()=>this.setState({viewAs:r}),bg:s.viewAs===r?'#1f1d1a':'#fff',fg:s.viewAs===r?'#fff':'#1f1d1a'})),
+      roleNames:ROLES,
+      permRows:allMods.map(([id,label])=>({label,perm:'ver-'+id,cells:ROLES.map(r=>{const on=r==='Administrador'||(perms[r]||[]).includes(id);const locked=r==='Administrador';return{mark:on?'✓':'',bg:on?'oklch(0.48 0.09 175)':'#fff',border:on?'oklch(0.48 0.09 175)':'#cfcac0',op:locked?'.45':'1',title:locked?'El Administrador tiene todos los permisos':r+' · ver-'+id,toggle:()=>{if(!locked)togglePerm(r,id)}}})})),
+      webOrders:s.sync.orders.map(o=>{const st=s.webStatus[o.id]||0;const L=['Nuevo','Preparando',o.delivery==='delivery'?'En camino':'Listo para recoger','Entregado'];return{...o,deliveryLabel:o.delivery==='delivery'?'Delivery':'Recojo en tienda',totalLabel:money(o.total),status:L[st],...chip(['warn','info','info','ok'][st]),advance:()=>this.setState(x=>({webStatus:{...x.webStatus,[o.id]:Math.min(3,(x.webStatus[o.id]||0)+1)}}))}}),
+      noWebOrders:s.sync.orders.length===0,
+      ...this.extraVals(s)
+    };
+  }
+}
+</script>
+</body>
+</html>

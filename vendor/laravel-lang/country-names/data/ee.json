@@ -1,0 +1,647 @@
+{
+    "af": {
+        "code": "ZA",
+        "native": "Suid-Afrika",
+        "localized": "Anyiehe Africa nutome"
+    },
+    "ak": {
+        "code": "GH",
+        "native": "Gaana",
+        "localized": "Ghana nutome"
+    },
+    "am": {
+        "code": "ET",
+        "native": "ኢትዮጵያ",
+        "localized": "Etiopia nutome"
+    },
+    "ar": {
+        "code": "EG",
+        "native": "مصر",
+        "localized": "Egypte nutome"
+    },
+    "as": {
+        "code": "IN",
+        "native": "ভাৰত",
+        "localized": "India nutome"
+    },
+    "az": {
+        "code": "AZ",
+        "native": "Azərbaycan",
+        "localized": "Azerbaijan nutome"
+    },
+    "be": {
+        "code": "BY",
+        "native": "Беларусь",
+        "localized": "Belarus nutome"
+    },
+    "bg": {
+        "code": "BG",
+        "native": "България",
+        "localized": "Bulgaria nutome"
+    },
+    "bho": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "India nutome"
+    },
+    "bm": {
+        "code": "ML",
+        "native": "Mali",
+        "localized": "Mali nutome"
+    },
+    "bn": {
+        "code": "BD",
+        "native": "বাংলাদেশ",
+        "localized": "Bangladesh nutome"
+    },
+    "bs": {
+        "code": "BA",
+        "native": "Bosna i Hercegovina",
+        "localized": "Bosnia kple Herzergovina nutome"
+    },
+    "ca": {
+        "code": "ES",
+        "native": "Espanya",
+        "localized": "Spain nutome"
+    },
+    "ceb": {
+        "code": "PH",
+        "native": "Pilipinas",
+        "localized": "Filipini nutome"
+    },
+    "ckb": {
+        "code": "IQ",
+        "native": "عێراق",
+        "localized": "Iraqdukɔ"
+    },
+    "cs": {
+        "code": "CZ",
+        "native": "Česko",
+        "localized": "Tsɛk repɔblik nutome"
+    },
+    "cy": {
+        "code": "GB",
+        "native": "Y Deyrnas Unedig",
+        "localized": "United Kingdom nutome"
+    },
+    "da": {
+        "code": "DK",
+        "native": "Danmark",
+        "localized": "Denmark nutome"
+    },
+    "de": {
+        "code": "DE",
+        "native": "Deutschland",
+        "localized": "Germania nutome"
+    },
+    "de_AT": {
+        "code": "AT",
+        "native": "Österreich",
+        "localized": "Austria nutome"
+    },
+    "de_CH": {
+        "code": "CH",
+        "native": "Schweiz",
+        "localized": "Switzerland nutome"
+    },
+    "doi": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "India nutome"
+    },
+    "ee": {
+        "code": "GH",
+        "native": "Ghana nutome",
+        "localized": "Ghana nutome"
+    },
+    "el": {
+        "code": "GR",
+        "native": "Ελλάδα",
+        "localized": "Greece nutome"
+    },
+    "en": {
+        "code": "US",
+        "native": "United States",
+        "localized": "USA nutome"
+    },
+    "en_CA": {
+        "code": "CA",
+        "native": "Canada",
+        "localized": "Canada nutome"
+    },
+    "eo": {
+        "code": "001",
+        "native": "Mondo",
+        "localized": "Xexeme"
+    },
+    "es": {
+        "code": "ES",
+        "native": "España",
+        "localized": "Spain nutome"
+    },
+    "et": {
+        "code": "EE",
+        "native": "Eesti",
+        "localized": "Estonia nutome"
+    },
+    "eu": {
+        "code": "ES",
+        "native": "Espainia",
+        "localized": "Spain nutome"
+    },
+    "fa": {
+        "code": "IR",
+        "native": "ایران",
+        "localized": "Iran nutome"
+    },
+    "fi": {
+        "code": "FI",
+        "native": "Suomi",
+        "localized": "Finland nutome"
+    },
+    "fil": {
+        "code": "PH",
+        "native": "Pilipinas",
+        "localized": "Filipini nutome"
+    },
+    "fr": {
+        "code": "FR",
+        "native": "France",
+        "localized": "France nutome"
+    },
+    "fy": {
+        "code": "NL",
+        "native": "Nederlân",
+        "localized": "Netherlands nutome"
+    },
+    "ga": {
+        "code": "IE",
+        "native": "Éire",
+        "localized": "Ireland nutome"
+    },
+    "gd": {
+        "code": "GB",
+        "native": "An Rìoghachd Aonaichte",
+        "localized": "United Kingdom nutome"
+    },
+    "gl": {
+        "code": "ES",
+        "native": "España",
+        "localized": "Spain nutome"
+    },
+    "gu": {
+        "code": "IN",
+        "native": "ભારત",
+        "localized": "India nutome"
+    },
+    "ha": {
+        "code": "NG",
+        "native": "Nijeriya",
+        "localized": "Nigeria nutome"
+    },
+    "haw": {
+        "code": "US",
+        "native": "ʻAmelika Hui Pū ʻIa",
+        "localized": "USA nutome"
+    },
+    "he": {
+        "code": "IL",
+        "native": "ישראל",
+        "localized": "Israel nutome"
+    },
+    "hi": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "India nutome"
+    },
+    "hr": {
+        "code": "HR",
+        "native": "Hrvatska",
+        "localized": "Kroatsia nutome"
+    },
+    "ht": {
+        "code": "HT",
+        "native": "Haïti",
+        "localized": "Haiti nutome"
+    },
+    "hu": {
+        "code": "HU",
+        "native": "Magyarország",
+        "localized": "Hungari nutome"
+    },
+    "hy": {
+        "code": "AM",
+        "native": "Հայաստան",
+        "localized": "Armenia nutome"
+    },
+    "id": {
+        "code": "ID",
+        "native": "Indonesia",
+        "localized": "Indonesia nutome"
+    },
+    "ig": {
+        "code": "NG",
+        "native": "Naịjịrịa",
+        "localized": "Nigeria nutome"
+    },
+    "is": {
+        "code": "IS",
+        "native": "Ísland",
+        "localized": "Aiseland nutome"
+    },
+    "it": {
+        "code": "IT",
+        "native": "Italia",
+        "localized": "Italia nutome"
+    },
+    "ja": {
+        "code": "JP",
+        "native": "日本",
+        "localized": "Dzapan nutome"
+    },
+    "ka": {
+        "code": "GE",
+        "native": "საქართველო",
+        "localized": "Georgia nutome"
+    },
+    "kk": {
+        "code": "KZ",
+        "native": "Қазақстан",
+        "localized": "Kazakstan nutome"
+    },
+    "km": {
+        "code": "KH",
+        "native": "កម្ពុជា",
+        "localized": "Kambodia nutome"
+    },
+    "kn": {
+        "code": "IN",
+        "native": "ಭಾರತ",
+        "localized": "India nutome"
+    },
+    "ko": {
+        "code": "KR",
+        "native": "대한민국",
+        "localized": "Anyiehe Korea nutome"
+    },
+    "ku": {
+        "code": "TR",
+        "native": "Tirkiye",
+        "localized": "Tɛki nutome"
+    },
+    "ky": {
+        "code": "KG",
+        "native": "Кыргызстан",
+        "localized": "Kirgizstan nutome"
+    },
+    "lb": {
+        "code": "LU",
+        "native": "Lëtzebuerg",
+        "localized": "Lazembɔg nutome"
+    },
+    "lg": {
+        "code": "UG",
+        "native": "Yuganda",
+        "localized": "Uganda nutome"
+    },
+    "ln": {
+        "code": "CD",
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "Kongo Kinshasa nutome"
+    },
+    "lo": {
+        "code": "LA",
+        "native": "ລາວ",
+        "localized": "Laos nutome"
+    },
+    "lt": {
+        "code": "LT",
+        "native": "Lietuva",
+        "localized": "Lituania nutome"
+    },
+    "lv": {
+        "code": "LV",
+        "native": "Latvija",
+        "localized": "Latvia nutome"
+    },
+    "mai": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "India nutome"
+    },
+    "mg": {
+        "code": "MG",
+        "native": "Madagasikara",
+        "localized": "Madagaska nutome"
+    },
+    "mi": {
+        "code": "NZ",
+        "native": "Aotearoa",
+        "localized": "New Zealand nutome"
+    },
+    "mk": {
+        "code": "MK",
+        "native": "Северна Македонија",
+        "localized": "Mk"
+    },
+    "ml": {
+        "code": "IN",
+        "native": "ഇന്ത്യ",
+        "localized": "India nutome"
+    },
+    "mn": {
+        "code": "MN",
+        "native": "Монгол",
+        "localized": "Mongolia nutome"
+    },
+    "mni_Mtei": {
+        "code": "IN",
+        "native": "India",
+        "localized": "India nutome"
+    },
+    "mr": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "India nutome"
+    },
+    "ms": {
+        "code": "MY",
+        "native": "Malaysia",
+        "localized": "Malaysia nutome"
+    },
+    "mt": {
+        "code": "MT",
+        "native": "Malta",
+        "localized": "Malta nutome"
+    },
+    "my": {
+        "code": "MM",
+        "native": "မြန်မာ",
+        "localized": "Myanmar (Burma) nutome"
+    },
+    "nb": {
+        "code": "NO",
+        "native": "Norge",
+        "localized": "Norway nutome"
+    },
+    "ne": {
+        "code": "NP",
+        "native": "नेपाल",
+        "localized": "Nepal nutome"
+    },
+    "nl": {
+        "code": "NL",
+        "native": "Nederland",
+        "localized": "Netherlands nutome"
+    },
+    "nn": {
+        "code": "NO",
+        "native": "Noreg",
+        "localized": "Norway nutome"
+    },
+    "oc": {
+        "code": "FR",
+        "native": "Fr",
+        "localized": "France nutome"
+    },
+    "om": {
+        "code": "ET",
+        "native": "Itoophiyaa",
+        "localized": "Etiopia nutome"
+    },
+    "or": {
+        "code": "IN",
+        "native": "ଭାରତ",
+        "localized": "India nutome"
+    },
+    "pa": {
+        "code": "IN",
+        "native": "ਭਾਰਤ",
+        "localized": "India nutome"
+    },
+    "pl": {
+        "code": "PL",
+        "native": "Polska",
+        "localized": "Poland nutome"
+    },
+    "ps": {
+        "code": "AF",
+        "native": "افغانستان",
+        "localized": "Afghanistan nutome"
+    },
+    "pt": {
+        "code": "BR",
+        "native": "Brasil",
+        "localized": "Brazil nutome"
+    },
+    "pt_BR": {
+        "code": "BR",
+        "native": "Brasil",
+        "localized": "Brazil nutome"
+    },
+    "qu": {
+        "code": "PE",
+        "native": "Perú",
+        "localized": "Peru nutome"
+    },
+    "ro": {
+        "code": "RO",
+        "native": "România",
+        "localized": "Romania nutome"
+    },
+    "ru": {
+        "code": "RU",
+        "native": "Россия",
+        "localized": "Russia nutome"
+    },
+    "rw": {
+        "code": "RW",
+        "native": "U Rwanda",
+        "localized": "Rwanda nutome"
+    },
+    "sa": {
+        "code": "IN",
+        "native": "भारतः",
+        "localized": "India nutome"
+    },
+    "sc": {
+        "code": "IT",
+        "native": "Itàlia",
+        "localized": "Italia nutome"
+    },
+    "sd": {
+        "code": "PK",
+        "native": "پاڪستان",
+        "localized": "Pakistan nutome"
+    },
+    "si": {
+        "code": "LK",
+        "native": "ශ්‍රී ලංකාව",
+        "localized": "Sri Lanka nutome"
+    },
+    "sk": {
+        "code": "SK",
+        "native": "Slovensko",
+        "localized": "Slovakia nutome"
+    },
+    "sl": {
+        "code": "SI",
+        "native": "Slovenija",
+        "localized": "Slovenia nutome"
+    },
+    "sn": {
+        "code": "ZW",
+        "native": "Zimbabwe",
+        "localized": "Zimbabwe nutome"
+    },
+    "so": {
+        "code": "SO",
+        "native": "Soomaaliya",
+        "localized": "Somalia nutome"
+    },
+    "sq": {
+        "code": "AL",
+        "native": "Shqipëri",
+        "localized": "Albania nutome"
+    },
+    "sr_Cyrl": {
+        "code": "RS",
+        "native": "Србија",
+        "localized": "Rs"
+    },
+    "sr_Latn": {
+        "code": "RS",
+        "native": "Serbia",
+        "localized": "Rs"
+    },
+    "sr_Latn_ME": {
+        "code": "ME",
+        "native": "Montenegro",
+        "localized": "Montenegro nutome"
+    },
+    "su": {
+        "code": "ID",
+        "native": "Indonesia",
+        "localized": "Indonesia nutome"
+    },
+    "sv": {
+        "code": "SE",
+        "native": "Sverige",
+        "localized": "Sweden nutome"
+    },
+    "sw": {
+        "code": "TZ",
+        "native": "Tanzania",
+        "localized": "Tanzania nutome"
+    },
+    "ta": {
+        "code": "IN",
+        "native": "இந்தியா",
+        "localized": "India nutome"
+    },
+    "te": {
+        "code": "IN",
+        "native": "భారతదేశం",
+        "localized": "India nutome"
+    },
+    "tg": {
+        "code": "TJ",
+        "native": "Тоҷикистон",
+        "localized": "Tajikistan nutome"
+    },
+    "th": {
+        "code": "TH",
+        "native": "ไทย",
+        "localized": "Thailand nutome"
+    },
+    "ti": {
+        "code": "ET",
+        "native": "ኢትዮጵያ",
+        "localized": "Etiopia nutome"
+    },
+    "tk": {
+        "code": "TM",
+        "native": "Türkmenistan",
+        "localized": "Tɛkmenistan nutome"
+    },
+    "tl": {
+        "code": "PH",
+        "native": "Philippines",
+        "localized": "Filipini nutome"
+    },
+    "tr": {
+        "code": "TR",
+        "native": "Türkiye",
+        "localized": "Tɛki nutome"
+    },
+    "tt": {
+        "code": "RU",
+        "native": "Россия",
+        "localized": "Russia nutome"
+    },
+    "ug": {
+        "code": "CN",
+        "native": "جۇڭگو",
+        "localized": "Tsaina nutome"
+    },
+    "uk": {
+        "code": "UA",
+        "native": "Україна",
+        "localized": "Ukraine nutome"
+    },
+    "ur": {
+        "code": "PK",
+        "native": "پاکستان",
+        "localized": "Pakistan nutome"
+    },
+    "uz_Cyrl": {
+        "code": "UZ",
+        "native": "Uzbekistan",
+        "localized": "Uzbekistan nutome"
+    },
+    "uz_Latn": {
+        "code": "UZ",
+        "native": "Oʻzbekiston",
+        "localized": "Uzbekistan nutome"
+    },
+    "vi": {
+        "code": "VN",
+        "native": "Việt Nam",
+        "localized": "Vietnam nutome"
+    },
+    "xh": {
+        "code": "ZA",
+        "native": "EMzantsi Afrika",
+        "localized": "Anyiehe Africa nutome"
+    },
+    "yi": {
+        "code": "001",
+        "native": "וועלט",
+        "localized": "Xexeme"
+    },
+    "yo": {
+        "code": "NG",
+        "native": "Nàìjíríà",
+        "localized": "Nigeria nutome"
+    },
+    "zh_CN": {
+        "code": "CN",
+        "native": "中国",
+        "localized": "Tsaina nutome"
+    },
+    "zh_HK": {
+        "code": "HK",
+        "native": "中国香港特别行政区",
+        "localized": "Hɔng Kɔng SAR Tsaina nutome"
+    },
+    "zh_TW": {
+        "code": "TW",
+        "native": "台湾",
+        "localized": "Taiwan nutome"
+    },
+    "zu": {
+        "code": "ZA",
+        "native": "Iningizimu Afrika",
+        "localized": "Anyiehe Africa nutome"
+    }
+}

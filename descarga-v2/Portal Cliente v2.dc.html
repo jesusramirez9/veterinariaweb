@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f5f2;font-family:Figtree,system-ui,sans-serif;color:#1f1d1a;-webkit-font-smoothing:antialiased}
+a{color:oklch(0.48 0.09 175);text-decoration:none}a:hover{color:oklch(0.38 0.09 175);text-decoration:underline}
+*{box-sizing:border-box}input,select,button,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header style="position:sticky;top:0;z-index:15;background:#fbfaf8;border-bottom:1px solid #e6e3dc">
+  <div style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <button onClick="{{ goHome }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px">
+      <span style="width:32px;height:32px;border-radius:9px;background:oklch(0.62 0.09 175);display:grid;place-items:center;font-weight:700;color:#10201d">V</span>
+      <span style="font-weight:600;font-size:16px">Clínica Huellas</span>
+    </button>
+    <nav style="display:flex;gap:4px;flex-wrap:wrap">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+        <button onClick="{{ n.go }}" style="border:0;cursor:pointer;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;background:{{ n.bg }};color:{{ n.fg }}" style-hover="background:#efede8">{{ n.label }}</button>
+      </sc-for>
+    </nav>
+    <span style="flex:1"></span>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button onClick="{{ openCart }}" style="white-space:nowrap;padding:8px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center">Carrito<sc-if value="{{ cartCount }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:oklch(0.48 0.09 175);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center">{{ cartCount }}</span></sc-if></button>
+      <sc-if value="{{ isGuest }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ goLogin }}" style="white-space:nowrap;padding:8px 12px;border:0;border-radius:8px;background:transparent;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap">Ingresar</button>
+        <button onClick="{{ goRegister }}" style="white-space:nowrap;padding:8px 14px;border:0;border-radius:8px;background:#1f1d1a;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">Crear cuenta</button>
+      </sc-if>
+      <sc-if value="{{ isClient }}">
+        <button onClick="{{ goAccount }}" style="white-space:nowrap;padding:5px 12px 5px 5px;border:1px solid #dedad2;border-radius:20px;background:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:28px;height:28px;border-radius:50%;background:oklch(0.94 0.03 175);color:oklch(0.38 0.09 175);display:grid;place-items:center;font-size:12px;font-weight:600">AT</span>Mi cuenta</button>
+        <button onClick="{{ logout }}" style="white-space:nowrap;padding:8px 10px;border:0;background:transparent;font-size:13px;color:#6b665e;cursor:pointer">Salir</button>
+      </sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ isGuest }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#efede8;font-size:13px;color:#5c574f">
+      <div style="max-width:1180px;margin:0 auto;padding:7px 24px;line-height:1.5">Estás navegando como visitante. Puedes comprar sin cuenta; para reservar citas y ver el historial de tus mascotas, <button onClick="{{ goLogin }}" style="all:unset;cursor:pointer;color:oklch(0.42 0.09 175);font-weight:600">ingresa</button> o <button onClick="{{ goRegister }}" style="all:unset;cursor:pointer;color:oklch(0.42 0.09 175);font-weight:600">crea tu cuenta</button>.</div>
+    </div>
+  </sc-if>
+</header>
+
+<main style="flex:1;width:100%;max-width:1180px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:28px">
+
+<sc-if value="{{ p.inicio }}" hint-placeholder-val="{{ true }}">
+  <section style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
+      <span style="font-size:13px;font-weight:600;color:oklch(0.45 0.09 175);letter-spacing:.06em;text-transform:uppercase">Lince · Miraflores · Surco</span>
+      <h1 style="margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:700;text-wrap:balance">Cuidamos a tu mascota como parte de la familia</h1>
+      <p style="margin:0;font-size:17px;line-height:1.55;color:#4a463f;max-width:520px;text-wrap:pretty">Reserva tu cita en línea, revisa el carnet de vacunas de tus mascotas y compra alimentos y accesorios con recojo en tienda o delivery.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onClick="{{ goBook }}" style="white-space:nowrap;padding:13px 20px;border:0;border-radius:10px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:oklch(0.42 0.09 175)">Reservar cita</button>
+        <button onClick="{{ goShop }}" style="white-space:nowrap;padding:13px 20px;border:1px solid #cfcac0;border-radius:10px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Ver tienda</button>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;padding-top:6px;font-size:14px;color:#5c574f">
+        <span><strong style="color:#1f1d1a">Emergencias 24 h</strong> · 01 445 2020</span>
+        <span><strong style="color:#1f1d1a">WhatsApp</strong> · 987 654 321</span>
+      </div>
+    </div>
+    <div style="flex:1 1 360px;aspect-ratio:5/4;border-radius:18px;background:repeating-linear-gradient(135deg,#ebe8e2 0 10px,#f3f1ec 10px 20px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a857c">foto: veterinaria con perro en consulta</div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em">Servicios</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">
+      <sc-for list="{{ servicesPublic }}" as="s" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-weight:600;font-size:16px">{{ s.name }}</span>
+          <span style="font-size:14px;color:#5c574f;line-height:1.5;text-wrap:pretty">{{ s.desc }}</span>
+          <span style="font-size:13px;color:#8a857c;margin-top:auto;padding-top:6px">Desde <span style="font-family:'JetBrains Mono',monospace;color:#1f1d1a">{{ s.price }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em">Sucursales</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+      <sc-for list="{{ branches }}" as="b" hint-placeholder-count="3">
+        <div style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+          <div style="aspect-ratio:16/7;background:repeating-linear-gradient(135deg,#ebe8e2 0 10px,#f3f1ec 10px 20px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c">mapa / fachada</div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-weight:600;font-size:16px">{{ b.name }}</span>
+            <span style="font-size:14px;color:#5c574f">{{ b.address }}</span>
+            <span style="font-size:13px;color:#8a857c">{{ b.hours }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.tienda }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em">Tienda</h1><span style="font-size:14px;color:#5c574f">Recojo gratis en sucursal o delivery en Lima Metropolitana.</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input value="{{ q }}" onChange="{{ onQ }}" placeholder="Buscar producto…" style="padding:8px 12px;border:1px solid #dedad2;border-radius:20px;font-size:13px;outline:none;width:200px;background:#fff">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.go }}" style="white-space:nowrap;padding:7px 13px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #dedad2;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button></sc-for>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+    <sc-for list="{{ products }}" as="pr" hint-placeholder-count="8">
+      <div style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px">
+        <button onClick="{{ pr.open }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;">foto del producto</div>
+        <div style="display:flex;flex-direction:column;gap:3px;padding:0 4px"><span style="font-size:12px;color:#8a857c">{{ pr.cat }}</span><span style="font-size:15px;font-weight:500;line-height:1.3">{{ pr.name }}</span></div></button>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px;margin-top:auto;gap:8px;flex-wrap:wrap">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;white-space:nowrap">{{ pr.price }}</span>
+          <button onClick="{{ pr.add }}" style="white-space:nowrap;padding:7px 12px;border:0;border-radius:8px;background:{{ pr.btnBg }};color:{{ pr.btnFg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">{{ pr.btn }}</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ noProducts }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">No encontramos productos</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">Prueba con otra palabra o revisa otra categoría.</span><button onClick="{{ clearQ }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;margin-top:6px">Limpiar búsqueda</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ p.checkout }}">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+      <h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em">Finalizar compra</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ ckSteps }}" as="st" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:{{ st.fg }}"><span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.dotBg }};color:{{ st.dotFg }}">{{ st.n }}</span>{{ st.label }}<span style="width:24px;height:1px;background:#d9d5cc"></span></span></sc-for>
+      </div>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px">
+        <sc-if value="{{ ck.s0 }}">
+          <sc-if value="{{ isGuest }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:#f7f5f1;font-size:14px"><span>¿Ya tienes cuenta? Ingresa para usar tus datos guardados.</span><button onClick="{{ goLoginCk }}" style="white-space:nowrap;padding:7px 12px;border:1px solid #1f1d1a;border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer">Ingresar</button></div>
+            <span style="font-weight:600;font-size:16px">Comprar como invitado</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombres y apellidos<input placeholder="Ej. Carlos Huamán" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">DNI / CE<input placeholder="8 dígitos" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Celular<input placeholder="987 654 321" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input placeholder="tu@correo.com" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+            </div>
+            <label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#3d3a35"><input type="checkbox" style="width:18px;height:18px">Crear una cuenta con estos datos al finalizar</label>
+          </sc-if>
+          <sc-if value="{{ isClient }}">
+            <span style="font-weight:600;font-size:16px">Tus datos</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:15px">
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#8a857c">Nombre</span>{{ profile.name }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#8a857c">DNI</span>41239876</div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#8a857c">Celular</span>{{ profile.phone }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#8a857c">Correo</span>{{ profile.email }}</div>
+            </div>
+          </sc-if>
+        </sc-if>
+        <sc-if value="{{ ck.s1 }}">
+          <span style="font-weight:600;font-size:16px">¿Cómo quieres recibir tu pedido?</span>
+          <sc-for list="{{ deliveryOpts }}" as="o">
+            <button onClick="{{ o.go }}" style="all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:1.5px solid {{ o.border }}">
+              <span style="width:18px;height:18px;border-radius:50%;flex:none;margin-top:2px;border:5px solid {{ o.ring }}"></span>
+              <span style="display:flex;flex-direction:column;gap:3px;flex:1"><span style="font-weight:600;font-size:15px">{{ o.label }}</span><span style="font-size:14px;color:#5c574f">{{ o.desc }}</span></span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{ o.price }}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{ ck.isDelivery }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Dirección de entrega<input placeholder="Calle, número, distrito y referencia" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label></sc-if>
+        </sc-if>
+        <sc-if value="{{ ck.s2 }}">
+          <span style="font-weight:600;font-size:16px">Método de pago</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+            <sc-for list="{{ payOpts }}" as="o"><button onClick="{{ o.go }}" style="white-space:nowrap;padding:14px 10px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;border:1.5px solid {{ o.border }};color:#1f1d1a">{{ o.label }}</button></sc-for>
+          </div>
+          <span style="font-weight:600;font-size:16px;padding-top:6px">Comprobante</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <sc-for list="{{ docOpts }}" as="o"><button onClick="{{ o.go }}" style="white-space:nowrap;padding:10px 16px;border-radius:10px;font-size:14px;cursor:pointer;background:#fff;border:1.5px solid {{ o.border }}">{{ o.label }}</button></sc-for>
+          </div>
+          <sc-if value="{{ ck.isFactura }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">RUC<input placeholder="11 dígitos" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Razón social<input placeholder="Empresa S.A.C." style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+            </div>
+          </sc-if>
+        </sc-if>
+        <div style="display:flex;justify-content:space-between;gap:10px;padding-top:6px">
+          <button onClick="{{ ckBack }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">{{ ck.backLabel }}</button>
+          <button onClick="{{ ckNext }}" style="white-space:nowrap;padding:11px 20px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ ck.nextLabel }}</button>
+        </div>
+      </section>
+    </div>
+    <aside style="flex:1 1 300px;max-width:400px;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:110px">
+      <span style="font-weight:600;font-size:16px">Resumen</span>
+      <sc-for list="{{ cartLines }}" as="c"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>{{ c.qty }} × {{ c.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap">{{ c.total }}</span></div></sc-for>
+      <div style="border-top:1px solid #eeebe5;padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+        <div style="display:flex;justify-content:space-between;color:#5c574f"><span>Subtotal</span><span style="font-family:'JetBrains Mono',monospace">{{ totals.sub }}</span></div>
+        <div style="display:flex;justify-content:space-between;color:#5c574f"><span>Envío</span><span style="font-family:'JetBrains Mono',monospace">{{ totals.ship }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:600;font-size:18px;padding-top:4px"><span>Total</span><span style="font-family:'JetBrains Mono',monospace">{{ totals.total }}</span></div>
+        <span style="font-size:12px;color:#8a857c">Precios incluyen IGV.</span>
+      </div>
+    </aside>
+  </div>
+</sc-if>
+
+<sc-if value="{{ p.exito }}">
+  <section style="max-width:560px;margin:24px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+    <span style="width:52px;height:52px;border-radius:50%;background:oklch(0.94 0.04 160);color:oklch(0.4 0.1 160);display:grid;place-items:center;font-size:24px;font-weight:700">✓</span>
+    <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">{{ success.title }}</h1>
+    <p style="margin:0;font-size:15px;color:#5c574f;line-height:1.55;text-wrap:pretty">{{ success.body }}</p>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;padding:8px 14px;border-radius:8px;background:#f7f5f1">{{ success.code }}</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:6px">
+      <button onClick="{{ success.primary }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ success.primaryLabel }}</button>
+      <button onClick="{{ goHome }}" style="white-space:nowrap;padding:11px 18px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Volver al inicio</button>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.login }}">
+  <section style="width:100%;max-width:420px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /login</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Ingresar</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">{{ loginHint }}</span></div>
+    <sc-if value="{{ status }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.95 0.04 160);color:oklch(0.35 0.09 160);font-size:14px;line-height:1.45">{{ status }}</div></sc-if><sc-if value="{{ errors.login }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.login }}</div></sc-if>
+    <form onSubmit="{{ doLogin }}" style="display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" type="email" placeholder="ana.torres@mail.com" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Contraseña<input name="password" type="password" placeholder="••••••••" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;color:#3d3a35"><input name="remember" type="checkbox" style="width:16px;height:16px">Recordarme</label><button type="button" onClick="{{ goRecover }}" style="all:unset;cursor:pointer;color:oklch(0.45 0.09 175);font-weight:500">¿Olvidaste tu contraseña?</button></div>
+      <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Ingresar</button>
+    </form>
+    <span style="font-size:14px;color:#5c574f;text-align:center">¿Aún no tienes cuenta? <button onClick="{{ goRegister }}" style="all:unset;cursor:pointer;color:oklch(0.45 0.09 175);font-weight:600">Regístrate</button></span>
+    <button onClick="{{ goShop }}" style="all:unset;cursor:pointer;font-size:13px;color:#6b665e;text-align:center">Seguir como visitante</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.dosfa }}">
+  <section style="width:100%;max-width:420px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /two-factor-challenge</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Verificación en dos pasos</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">{{ challenge.text }}</span></div>
+    <sc-if value="{{ errors.challenge }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.challenge }}</div></sc-if>
+    <form onSubmit="{{ doChallenge }}" style="display:flex;flex-direction:column;gap:14px">
+      <sc-if value="{{ challenge.app }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Código de autenticación<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;font-family:'JetBrains Mono',monospace;letter-spacing:.3em;font-size:18px"></label></sc-if>
+      <sc-if value="{{ challenge.recovery }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Código de recuperación<input name="recovery_code" placeholder="abcde-12345" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;font-family:'JetBrains Mono',monospace"></label></sc-if>
+      <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Ingresar</button>
+    </form>
+    <button onClick="{{ toggleRecovery }}" style="all:unset;cursor:pointer;font-size:14px;color:oklch(0.45 0.09 175);font-weight:500;text-align:center">{{ challenge.toggle }}</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.registro }}">
+  <section style="width:100%;max-width:560px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /register</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Crea tu cuenta</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">Para reservar citas, ver el carnet de tus mascotas y seguir tus pedidos.</span></div>
+    <sc-if value="{{ errors.register }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.register }}</div></sc-if>
+    <form onSubmit="{{ doRegister }}" style="display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombre completo<input name="name" placeholder="Ana Torres Ríos" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">DNI / CE<input name="document" placeholder="8 dígitos" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Celular<input name="phone" placeholder="987 654 321" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" type="email" placeholder="tu@correo.com" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Contraseña<input name="password" type="password" placeholder="Mínimo 8 caracteres" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Confirmar contraseña<input name="password_confirmation" type="password" placeholder="Repite la contraseña" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3d3a35;line-height:1.45"><input name="terms" type="checkbox" style="width:18px;height:18px;margin-top:1px">Acepto los términos y condiciones y la política de privacidad (Ley N.° 29733).</label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3d3a35;line-height:1.45"><input name="marketing" type="checkbox" style="width:18px;height:18px;margin-top:1px">Quiero recibir recordatorios de vacunas y promociones por WhatsApp.</label>
+      <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Crear cuenta</button>
+    </form>
+    <span style="font-size:14px;color:#5c574f;text-align:center">¿Ya tienes cuenta? <button onClick="{{ goLogin }}" style="all:unset;cursor:pointer;color:oklch(0.45 0.09 175);font-weight:600">Ingresa</button></span>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.verificar }}">
+  <section style="width:100%;max-width:480px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /email/verification-notification</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Verifica tu correo</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">Te enviamos un enlace de verificación a <strong>{{ profile.email }}</strong>. Ábrelo para activar tu cuenta. Si no lo encuentras, revisa la carpeta de spam.</span></div>
+    <sc-if value="{{ status }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.95 0.04 160);color:oklch(0.35 0.09 160);font-size:14px;line-height:1.45">{{ status }}</div></sc-if>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <button onClick="{{ resendVerification }}" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:11px 16px;font-size:14px">Reenviar correo de verificación</button>
+      <button onClick="{{ logout }}" style="all:unset;cursor:pointer;font-size:14px;color:#6b665e">Cerrar sesión</button>
+    </div>
+    <button type="button" onClick="{{ openVerifyLink }}" style="white-space:nowrap;padding:10px;border:1px dashed #b8b2a7;border-radius:9px;background:#faf9f6;font-size:13px;color:#5c574f;cursor:pointer">Simular clic en el enlace del correo · GET /email/verify/{id}/{hash}</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.bienvenida }}">
+  <section style="width:100%;max-width:560px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">¡Cuenta verificada!</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">Registra a tu primera mascota para poder reservarle citas. Puedes hacerlo más tarde desde tu cuenta.</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombre<input placeholder="Luna" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Especie<select style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;background:#fff"><option>Perro</option><option>Gato</option><option>Ave</option><option>Conejo</option><option>Otro</option></select></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Raza<input placeholder="Golden Retriever" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Fecha de nacimiento<input type="date" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:10px">
+      <button onClick="{{ goAccount }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Omitir</button>
+      <button onClick="{{ goAccount }}" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:11px 20px;font-size:14px">Guardar y continuar</button>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.recuperar }}">
+  <section style="width:100%;max-width:420px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /forgot-password</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">¿Olvidaste tu contraseña?</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">Escribe tu correo y te enviaremos un enlace para crear una nueva.</span></div>
+    <sc-if value="{{ errors.forgot }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.forgot }}</div></sc-if>
+    <sc-if value="{{ recoverPending }}">
+      <form onSubmit="{{ sendRecover }}" style="display:flex;flex-direction:column;gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" type="email" placeholder="tu@correo.com" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Enviar enlace</button>
+      </form>
+    </sc-if>
+    <sc-if value="{{ recoverSent }}">
+      <div style="padding:12px 14px;border-radius:10px;background:oklch(0.95 0.04 160);color:oklch(0.35 0.09 160);font-size:14px;line-height:1.5">Te hemos enviado por correo el enlace para restablecer tu contraseña. Es válido por 60 minutos.</div>
+      <button type="button" onClick="{{ goReset }}" style="white-space:nowrap;padding:10px;border:1px dashed #b8b2a7;border-radius:9px;background:#faf9f6;font-size:13px;color:#5c574f;cursor:pointer">Simular clic en el enlace · GET /reset-password/{token}</button>
+    </sc-if>
+    <button onClick="{{ goLogin }}" style="all:unset;cursor:pointer;font-size:14px;color:oklch(0.45 0.09 175);font-weight:500">‹ Volver a ingresar</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.restablecer }}">
+  <section style="width:100%;max-width:420px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /reset-password</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Crea una nueva contraseña</h1></div>
+    <sc-if value="{{ errors.reset }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.reset }}</div></sc-if>
+    <form onSubmit="{{ doReset }}" style="display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" type="email" placeholder="ana.torres@mail.com" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nueva contraseña<input name="password" type="password" placeholder="Mínimo 8 caracteres" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Confirmar contraseña<input name="password_confirmation" type="password" placeholder="Repite la contraseña" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Restablecer contraseña</button>
+    </form>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.confirmar }}">
+  <section style="width:100%;max-width:420px;margin:16px auto;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:6px"><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /user/confirm-password</span></sc-if><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Confirma tu contraseña</h1><span style="font-size:14px;color:#5c574f;line-height:1.5">Esta es una zona segura. Confirma tu contraseña para continuar.</span></div>
+    <sc-if value="{{ errors.confirm }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.confirm }}</div></sc-if>
+    <form onSubmit="{{ doConfirmPw }}" style="display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Contraseña<input name="password" type="password" placeholder="••••••••" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Confirmar</button>
+    </form>
+    <button onClick="{{ goProfile }}" style="all:unset;cursor:pointer;font-size:14px;color:#6b665e">Cancelar</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.producto }}">
+  <button onClick="{{ goShop }}" style="all:unset;cursor:pointer;font-size:14px;color:oklch(0.45 0.09 175);font-weight:500">‹ Volver a la tienda</button>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px">
+      <div style="aspect-ratio:1;border-radius:16px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;">foto principal del producto</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;"></div><div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;"></div><div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;"></div><div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;"></div></div>
+    </div>
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:13px;color:#8a857c">{{ prod.cat }}</span>
+      <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15">{{ prod.name }}</h1>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500">{{ prod.price }}</span>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#4a463f;text-wrap:pretty">{{ prod.desc }}</p>
+      <span style="font-size:14px;color:oklch(0.4 0.09 160)">{{ prod.stock }}</span>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:6px;border:1px solid #dedad2;border-radius:9px;padding:4px"><button onClick="{{ pqDec }}" style="width:34px;height:34px;border:0;border-radius:7px;background:#f1eee9;cursor:pointer;font-size:16px">−</button><span style="font-family:'JetBrains Mono',monospace;width:28px;text-align:center">{{ pq }}</span><button onClick="{{ pqInc }}" style="width:34px;height:34px;border:0;border-radius:7px;background:#f1eee9;cursor:pointer;font-size:16px">+</button></span>
+        <button onClick="{{ addProd }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;padding:13px 22px;font-size:15px">Agregar al carrito</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5c574f;border-top:1px solid #e6e3dc;padding-top:14px"><span>Recojo gratis en sede en 2 horas.</span><span>Delivery en Lima Metropolitana: S/ 12.00, de 24 a 48 horas.</span></div>
+    </div>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-size:20px;font-weight:600">También te puede interesar</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
+      <sc-for list="{{ prod.related }}" as="r"><button onClick="{{ r.open }}" style="all:unset;cursor:pointer;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;">foto</div><span style="font-size:14px;font-weight:500">{{ r.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{ r.price }}</span></button></sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.planes }}">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:640px"><h1 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em">Planes de salud</h1><span style="font-size:16px;color:#5c574f;line-height:1.5">Una cuota mensual que cubre la prevención de tu mascota. Sin permanencia mínima; cancela cuando quieras.</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3">
+      <div style="background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;border:1.5px solid {{ pl.border }}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-weight:700;font-size:19px">{{ pl.name }}</span><sc-if value="{{ pl.popular }}"><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.03 175);color:oklch(0.38 0.09 175)">Más elegido</span></sc-if></div>
+        <span style="font-size:14px;color:#6b665e">{{ pl.for }}</span>
+        <span style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:500">{{ pl.price }}</span><span style="font-size:14px;color:#6b665e">/ mes</span></span>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;border-top:1px solid #f1eee9;padding-top:12px"><sc-for list="{{ pl.benefits }}" as="b"><span style="display:flex;gap:8px"><span style="color:oklch(0.48 0.09 175);font-weight:700">✓</span>{{ b }}</span></sc-for></div>
+        <button onClick="{{ pl.choose }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-top:auto">Contratar</button>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ planContract.show }}">
+    <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:640px">
+      <sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /planes/{plan}/suscripciones</span></sc-if>
+      <span style="font-weight:600;font-size:17px">Contratar {{ planContract.name }}</span>
+      <span style="font-size:14px;color:#5c574f">¿Para qué mascota?</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ planPets }}" as="o"><button onClick="{{ o.go }}" style="white-space:nowrap;padding:9px 16px;border-radius:9px;font-size:14px;cursor:pointer;background:#fff;border:1.5px solid {{ o.border }}">{{ o.name }}</button></sc-for></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Número de tarjeta<input placeholder="4111 1111 1111 1111" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;font-family:'JetBrains Mono',monospace"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Vencimiento<input placeholder="MM/AA" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">CVV<input placeholder="123" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      </div>
+      <span style="font-size:13px;color:#6b665e;line-height:1.5">El cobro se renueva cada mes el mismo día. Recibirás tu boleta electrónica por correo.</span>
+      <button onClick="{{ confirmPlan }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start">Pagar {{ planContract.price }} y activar</button>
+    </section>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ p.reclamos }}">
+  <section style="width:100%;max-width:760px;margin:0 auto;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;padding:32px">
+    <div style="display:flex;flex-direction:column;gap:6px;border-bottom:2px solid #1f1d1a;padding-bottom:14px">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Libro de Reclamaciones</h1>
+      <span style="font-size:14px;color:#5c574f">Clínica Veterinaria Huellas S.A.C. · RUC 20612345678 · Av. Arequipa 1450, Lince, Lima</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">Hoja de reclamación N.° {{ claim.number }} · {{ claim.date }}</span>
+    </div>
+    <sc-if value="{{ claim.sent }}">
+      <div style="padding:16px;border-radius:10px;background:oklch(0.95 0.04 160);color:oklch(0.33 0.09 160);font-size:15px;line-height:1.55">Registramos tu hoja de reclamación <strong>N.° {{ claim.number }}</strong>. Te enviamos una copia a tu correo y te responderemos en un plazo máximo de 15 días hábiles.</div>
+      <button onClick="{{ goHome }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;align-self:flex-start">Volver al inicio</button>
+    </sc-if>
+    <sc-if value="{{ claim.pending }}">
+      <sc-if value="{{ errors.claim }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px">{{ errors.claim }}</div></sc-if>
+      <form onSubmit="{{ sendClaim }}" style="display:flex;flex-direction:column;gap:18px">
+        <span style="font-weight:600;font-size:15px">1. Identificación del consumidor</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombre completo<input name="name" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">DNI / CE<input name="doc" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Domicilio<input name="address" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Teléfono<input name="phone" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" type="email" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Padre, madre o apoderado (si es menor de edad)<input name="guardian" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        </div>
+        <span style="font-weight:600;font-size:15px">2. Identificación del bien contratado</span>
+        <div style="display:flex;gap:18px;font-size:14px"><label style="display:flex;gap:8px;align-items:center"><input type="radio" name="good" value="producto">Producto</label><label style="display:flex;gap:8px;align-items:center"><input type="radio" name="good" value="servicio" checked>Servicio</label></div>
+        <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr);gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Descripción<input name="good_desc" placeholder="Ej. Consulta general del 02/12/2026" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Monto reclamado (S/)<input name="amount" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        </div>
+        <span style="font-weight:600;font-size:15px">3. Detalle de la reclamación</span>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+          <label style="display:flex;gap:8px;align-items:flex-start;line-height:1.45"><input type="radio" name="kind" value="reclamo" checked style="margin-top:3px"><span><strong>Reclamo:</strong> disconformidad con los productos o servicios adquiridos.</span></label>
+          <label style="display:flex;gap:8px;align-items:flex-start;line-height:1.45"><input type="radio" name="kind" value="queja" style="margin-top:3px"><span><strong>Queja:</strong> malestar por la atención recibida, no relacionado con el producto o servicio.</span></label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Detalle<textarea name="detail" rows="4" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;resize:vertical"></textarea></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Pedido del consumidor<textarea name="request" rows="2" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;resize:vertical"></textarea></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3d3a35;line-height:1.5"><input name="accept" type="checkbox" style="width:18px;height:18px;margin-top:1px">Declaro que los datos consignados son verdaderos. La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante Indecopi.</label>
+        <button type="submit" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start;padding:12px 22px;font-size:15px">Enviar hoja de reclamación</button>
+      </form>
+    </sc-if>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.tele }}">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:2px"><h1 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em">Teleconsulta · {{ tele.pet }}</h1><span style="font-size:14px;color:#6b665e">{{ tele.when }} · Dra. Laura Méndez</span></div><span style="font-family:'JetBrains Mono',monospace;font-size:13px;padding:5px 10px;border-radius:8px;background:#fff;border:1px solid #e6e3dc">{{ tele.state }}</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <div style="position:relative;aspect-ratio:16/10;border-radius:16px;background:#1f1d1a;display:grid;place-items:center;overflow:hidden">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a857c;text-align:center;padding:20px">{{ tele.mainLabel }}</span>
+        <div style="position:absolute;right:14px;bottom:14px;width:26%;aspect-ratio:4/3;border-radius:10px;border:2px solid #3a3732;background:repeating-linear-gradient(135deg,#2c2a26 0 8px,#33302b 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8a857c">{{ tele.selfLabel }}</div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <sc-if value="{{ tele.waiting }}"><button onClick="{{ teleJoin }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;padding:12px 24px;font-size:15px">Unirme a la consulta</button></sc-if>
+        <sc-if value="{{ tele.live }}">
+          <button onClick="{{ teleMic }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">{{ tele.micLabel }}</button>
+          <button onClick="{{ teleCam }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">{{ tele.camLabel }}</button>
+          <button style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Compartir foto</button>
+          <button onClick="{{ teleLeave }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.55 0.15 25);color:#fff;font-size:14px;font-weight:600;cursor:pointer">Salir</button>
+        </sc-if>
+      </div>
+    </div>
+    <aside style="flex:1 1 280px;max-width:360px;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;padding:18px">
+      <span style="font-weight:600;font-size:15px">Antes de empezar</span>
+      <span style="font-size:14px;color:#5c574f;line-height:1.5">Ten a {{ tele.pet }} cerca, en un lugar con buena luz. Si tienes fotos o videos del problema, súbelos aquí para que la veterinaria los revise.</span>
+      <div style="aspect-ratio:16/9;border-radius:10px;border:1.5px dashed #cfcac0;display:grid;place-items:center;font-size:13px;color:#6b665e">Arrastra fotos o videos</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b665e;border-top:1px solid #f1eee9;padding-top:12px"><span>La receta y las indicaciones aparecerán en <strong style="color:#1f1d1a">Mis mascotas</strong> al terminar.</span><span>Costo: S/ 120.00, se cobra al finalizar.</span></div>
+    </aside>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isError }}">
+  <section style="max-width:520px;margin:40px auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:64px;font-weight:500;color:#cfcac0;letter-spacing:-.04em">{{ errorPage.code }}</span>
+    <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">{{ errorPage.title }}</h1>
+    <p style="margin:0;font-size:15px;color:#5c574f;line-height:1.55;text-wrap:pretty">{{ errorPage.body }}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:6px">
+      <button onClick="{{ errorPage.action }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ errorPage.actionLabel }}</button>
+      <button onClick="{{ goHome }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Ir al inicio</button>
+    </div>
+    <span style="font-size:13px;color:#8a857c">¿Una emergencia? Llama al 01 445 2020.</span>
+  </section>
+</sc-if>
+
+<sc-if value="{{ p.reservar }}">
+  <sc-if value="{{ bk.reprog }}"><div style="padding:12px 14px;border-radius:10px;background:oklch(0.95 0.05 80);color:oklch(0.4 0.1 70);font-size:14px;max-width:560px">Reprogramando {{ bk.reprogLabel }}. Elige la nueva sede, día y hora.</div></sc-if>
+  <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#8a857c">Paso {{ bk.n }} de 4</span><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em">{{ bk.title }}</h1></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px"><sc-for list="{{ bk.bars }}" as="b"><span style="height:4px;border-radius:2px;background:{{ b.bg }}"></span></sc-for></div>
+  <sc-if value="{{ bk.s0 }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+      <sc-for list="{{ bkPets }}" as="o"><button onClick="{{ o.go }}" style="all:unset;cursor:pointer;box-sizing:border-box;background:#fff;border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;border:1.5px solid {{ o.border }}"><span style="width:52px;height:52px;border-radius:50%;background:repeating-linear-gradient(135deg,#ebe8e2 0 6px,#f3f1ec 6px 12px);flex:none"></span><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:16px">{{ o.name }}</span><span style="font-size:13px;color:#6b665e">{{ o.desc }}</span></span></button></sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ bk.s1 }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+      <sc-for list="{{ bkServices }}" as="o"><button onClick="{{ o.go }}" style="all:unset;cursor:pointer;box-sizing:border-box;background:#fff;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;border:1.5px solid {{ o.border }}"><span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600;font-size:15px">{{ o.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{ o.price }}</span></span><span style="font-size:13px;color:#6b665e">{{ o.dur }}</span></button></sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ bk.s2 }}">
+    <sc-if value="{{ bk.isTele }}"><span style="font-size:14px;color:#5c574f">La teleconsulta es por videollamada desde tu celular o computadora. Elige día y hora.</span></sc-if>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-for list="{{ bkBranches }}" as="o"><button onClick="{{ o.go }}" style="white-space:nowrap;padding:9px 14px;border-radius:9px;font-size:14px;cursor:pointer;background:#fff;white-space:nowrap;border:1.5px solid {{ o.border }}">{{ o.name }}</button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px">
+      <sc-for list="{{ bkDays }}" as="d"><button onClick="{{ d.go }}" style="white-space:nowrap;padding:12px 6px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid {{ d.border }};background:{{ d.bg }};color:{{ d.fg }}"><span style="font-size:12px">{{ d.dow }}</span><span style="font-size:20px;font-weight:600">{{ d.num }}</span></button></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px">
+      <sc-for list="{{ bkSlots }}" as="t"><button onClick="{{ t.go }}" style="white-space:nowrap;padding:10px 6px;border-radius:9px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:14px;border:1.5px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};text-decoration:{{ t.deco }}">{{ t.time }}</button></sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ bk.s3 }}">
+    <section style="max-width:560px;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ bkSummary }}" as="r"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px solid #f1eee9"><span style="color:#6b665e">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div></sc-for>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Motivo o comentarios (opcional)<textarea rows="3" placeholder="Ej. Se rasca mucho las orejas desde hace una semana" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;resize:vertical"></textarea></label>
+      <span style="font-size:13px;color:#6b665e">El pago se realiza en la clínica. Puedes cancelar sin costo hasta 4 horas antes.</span>
+    </section>
+  </sc-if>
+  <div style="display:flex;gap:10px;max-width:560px;justify-content:space-between">
+    <button onClick="{{ bkBack }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">{{ bk.backLabel }}</button>
+    <button onClick="{{ bkNext }}" style="white-space:nowrap;padding:11px 20px;border:0;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:{{ bk.nextBg }};color:#fff">{{ bk.nextLabel }}</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ p.cuenta }}">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <nav style="flex:1 1 200px;max-width:240px;display:flex;flex-direction:column;gap:2px;position:sticky;top:100px">
+      <div style="display:flex;flex-direction:column;padding:0 12px 14px"><span style="font-weight:600;font-size:16px">{{ profile.name }}</span><span style="font-size:13px;color:#6b665e">Cliente desde 2021</span></div>
+      <sc-for list="{{ accTabs }}" as="t" hint-placeholder-count="7"><button onClick="{{ t.go }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-hover="background:#efede8">{{ t.label }}<sc-if value="{{ t.badge }}"><span style="min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:11px;display:grid;place-items:center">{{ t.badge }}</span></sc-if></button></sc-for>
+    </nav>
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+    <sc-if value="{{ t.resumen }}">
+      <h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em">Hola, Ana</h1>
+      <sc-if value="{{ debtBanner }}"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:oklch(0.95 0.05 80);color:oklch(0.38 0.1 70);font-size:14px"><span>{{ debtBanner }}</span><button onClick="{{ goPagos }}" style="white-space:nowrap;padding:8px 14px;border:0;border-radius:8px;background:#1f1d1a;color:#fff;font-size:13px;font-weight:600;cursor:pointer">Pagar ahora</button></div></sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+        <section style="background:#1f1d1a;color:#f3f1ec;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;color:#b3ada2">Próxima cita</span>
+          <span style="font-size:22px;font-weight:600">{{ nextAppt.when }}</span>
+          <span style="font-size:15px">{{ nextAppt.what }}</span>
+          <span style="font-size:13px;color:#b3ada2">{{ nextAppt.where }}</span>
+          <div style="display:flex;gap:8px;padding-top:6px"><button onClick="{{ goTabCitas }}" style="white-space:nowrap;padding:8px 12px;border:1px solid #5c574f;border-radius:8px;background:transparent;color:#f3f1ec;font-size:13px;cursor:pointer">Ver detalle</button><button onClick="{{ goBook }}" style="white-space:nowrap;padding:8px 12px;border:0;border-radius:8px;background:oklch(0.62 0.09 175);color:#10201d;font-size:13px;font-weight:600;cursor:pointer">Nueva cita</button></div>
+        </section>
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-weight:600;font-size:15px">Recordatorios</span>
+          <sc-for list="{{ reminders }}" as="r"><div style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:{{ r.dot }}"></span><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ r.title }}</span><span style="font-size:13px;color:#6b665e">{{ r.detail }}</span></span></div></sc-for>
+        </section>
+      </div>
+      <section style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-weight:600;font-size:16px">Mis mascotas</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+          <sc-for list="{{ petCards }}" as="pc"><button onClick="{{ pc.open }}" style="all:unset;cursor:pointer;box-sizing:border-box;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center" style-hover="border-color:oklch(0.62 0.09 175)"><span style="width:48px;height:48px;border-radius:50%;background:repeating-linear-gradient(135deg,#ebe8e2 0 6px,#f3f1ec 6px 12px);flex:none"></span><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">{{ pc.name }}</span><span style="font-size:13px;color:#6b665e">{{ pc.desc }}</span></span></button></sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ t.mascotas }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px"><sc-for list="{{ petTabs }}" as="pt"><button onClick="{{ pt.go }}" style="white-space:nowrap;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #dedad2;background:{{ pt.bg }};color:{{ pt.fg }}">{{ pt.name }}</button></sc-for></div>
+        <div style="display:flex;gap:8px"><button onClick="{{ editPet }}" style="white-space:nowrap;padding:8px 14px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:13px;cursor:pointer">Editar datos</button><button onClick="{{ newPet }}" style="white-space:nowrap;padding:8px 14px;border:1px dashed #b8b2a7;border-radius:8px;background:transparent;font-size:13px;cursor:pointer">+ Agregar mascota</button></div>
+      </div>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <div style="width:120px;height:120px;border-radius:14px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8a857c;flex:none">foto</div>
+        <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column"><span style="font-size:24px;font-weight:700">{{ pet.name }}</span><span style="font-size:14px;color:#6b665e">{{ pet.species }} · {{ pet.breed }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;font-size:14px">
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#8a857c">Edad</span>{{ pet.age }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#8a857c">Peso</span>{{ pet.weight }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#8a857c">Sexo</span>{{ pet.sex }}</div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#8a857c">Microchip</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ pet.chip }}</span></div>
+          </div>
+        </div>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #eeebe5;gap:10px;flex-wrap:wrap"><span style="font-weight:600;font-size:15px">Carnet de vacunas</span><button style="white-space:nowrap;padding:7px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:13px;cursor:pointer">Descargar PDF</button></div>
+        <sc-for list="{{ pet.vaccines }}" as="v"><div style="display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid #f1eee9;font-size:14px"><span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ v.name }}</span><span style="font-size:12px;color:#8a857c">Aplicada {{ v.applied }}</span></span><span style="font-size:13px">Próx. {{ v.next }}</span><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ v.chipBg }};color:{{ v.chipFg }}">{{ v.status }}</span></div></sc-for>
+        <sc-if value="{{ pet.noVacc }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">Aún no hay vacunas registradas</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">Cuando apliquemos una vacuna en la clínica aparecerá aquí con su fecha de refuerzo.</span><button onClick="{{ goBook }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;margin-top:6px">Reservar vacunación</button></div></sc-if>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:6px 20px 10px">
+        <div style="padding:10px 0;font-weight:600;font-size:15px">Historial de visitas</div>
+        <sc-for list="{{ pet.visits }}" as="h"><div style="display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #f1eee9;font-size:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ h.date }}</span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:500">{{ h.title }} · {{ h.vet }}</span><span style="color:#5c574f;line-height:1.5">{{ h.note }}</span></span></div></sc-for>
+        <sc-if value="{{ pet.noVisits }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">Sin visitas todavía</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">El historial de consultas, diagnósticos y tratamientos se irá completando con cada visita.</span></div></sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ t.citas }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Mis citas</h1><button onClick="{{ goBook }}" style="white-space:nowrap;padding:9px 14px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer">+ Nueva cita</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ myAppts }}" as="a" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+            <div style="display:flex;gap:16px;align-items:center">
+              <div style="width:56px;flex:none;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;background:#f7f5f1"><span style="font-size:11px;color:#6b665e;text-transform:uppercase">{{ a.mon }}</span><span style="font-size:22px;font-weight:700">{{ a.day }}</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">{{ a.service }} · {{ a.pet }}</span><span style="font-size:13px;color:#6b665e">{{ a.time }} · {{ a.place }}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ a.chipBg }};color:{{ a.chipFg }}">{{ a.status }}</span>
+              <sc-if value="{{ a.isTeleLive }}"><button onClick="{{ a.join }}" style="white-space:nowrap;padding:6px 12px;border:0;border-radius:8px;background:oklch(0.48 0.09 175);color:#fff;font-size:13px;font-weight:600;cursor:pointer">Entrar a la videollamada</button></sc-if>
+              <sc-if value="{{ a.canCancel }}"><button onClick="{{ a.reprog }}" style="white-space:nowrap;padding:6px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:13px;cursor:pointer">Reprogramar</button></sc-if>
+              <sc-if value="{{ a.canCancel }}"><button onClick="{{ a.cancel }}" style="white-space:nowrap;padding:6px 12px;border:1px solid #dedad2;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap">Cancelar</button></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t.pedidos }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Mis pedidos</h1>
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="2">
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">Pedido {{ o.id }}</span><span style="font-size:13px;color:#6b665e">{{ o.date }} · {{ o.items }}</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500">{{ o.total }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+            <sc-for list="{{ o.track }}" as="tr"><div style="display:flex;flex-direction:column;gap:6px"><span style="height:4px;border-radius:2px;background:{{ tr.bg }}"></span><span style="font-size:12px;color:{{ tr.fg }}">{{ tr.label }}</span></div></sc-for>
+          </div>
+        </section>
+      </sc-for>
+    <sc-if value="{{ noOrdersTab }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">Aún no tienes pedidos</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">Compra alimentos, antiparasitarios y accesorios con recojo gratis en tienda.</span><button onClick="{{ goShop }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;margin-top:6px">Ir a la tienda</button></div></sc-if>
+    </sc-if>
+
+    <sc-if value="{{ t.comprobantes }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Comprobantes</h1>
+      <div style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;overflow:hidden">
+        <sc-for list="{{ receipts }}" as="r" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #f1eee9;font-size:14px">
+            <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{ r.type }} {{ r.id }}</span><span style="font-size:13px;color:#6b665e">{{ r.date }} · {{ r.concept }}</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ r.total }}</span>
+            <div style="display:flex;gap:6px"><button style="white-space:nowrap;padding:6px 10px;border:1px solid #dedad2;border-radius:7px;background:#fff;font-size:12px;cursor:pointer">PDF</button><button style="white-space:nowrap;padding:6px 10px;border:1px solid #dedad2;border-radius:7px;background:#fff;font-size:12px;cursor:pointer">XML</button></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t.mensajes }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Mensajes con la clínica</h1>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="padding:18px;display:flex;flex-direction:column;gap:10px;background:#faf9f6;min-height:320px">
+          <sc-for list="{{ chat }}" as="m"><div style="max-width:72%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:3px;align-self:{{ m.align }};background:{{ m.bg }};color:{{ m.fg }}">{{ m.t }}<span style="font-size:11px;opacity:.7;align-self:flex-end">{{ m.who }} · {{ m.time }}</span></div></sc-for>
+        </div>
+        <form onSubmit="{{ sendChat }}" style="display:flex;gap:8px;padding:12px;border-top:1px solid #eeebe5">
+          <input value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Escribe tu consulta…" style="flex:1;min-width:0;padding:10px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none">
+          <button type="submit" style="white-space:nowrap;padding:10px 16px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-weight:600;cursor:pointer">Enviar</button>
+        </form>
+      </section>
+      <span style="font-size:13px;color:#6b665e">Para emergencias llama al 01 445 2020. Este chat se responde en horario de atención.</span>
+    </sc-if>
+
+    <sc-if value="{{ t.pagos }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Pagos pendientes</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+        <div style="flex:999 1 360px;min-width:0;background:#fff;border:1px solid #e6e3dc;border-radius:14px;overflow:hidden">
+          <sc-for list="{{ debts }}" as="d">
+            <button onClick="{{ d.select }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #f1eee9;font-size:14px;background:{{ d.bg }}">
+              <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ d.concept }}</span><span style="font-size:13px;color:#6b665e">{{ d.id }} · vence {{ d.due }}</span></span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{ d.amount }}</span>
+              <span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ d.chipBg }};color:{{ d.chipFg }}">{{ d.status }}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{ noDebts }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">Estás al día</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">No tienes pagos pendientes con la clínica.</span></div></sc-if>
+        </div>
+        <sc-if value="{{ debtSel.show }}">
+          <section style="flex:1 1 300px;max-width:400px;background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;padding:20px">
+            <sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">POST /pagos/{factura}</span></sc-if>
+            <span style="font-weight:600;font-size:16px">Pagar {{ debtSel.amount }}</span>
+            <span style="font-size:14px;color:#5c574f">{{ debtSel.concept }}</span>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ debtPay }}" as="o"><button onClick="{{ o.go }}" style="padding:12px 6px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;border:1.5px solid {{ o.border }}">{{ o.label }}</button></sc-for></div>
+            <sc-if value="{{ debtSel.isWallet }}"><div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:110px;flex:none;border-radius:10px;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;">QR</div><span style="font-size:13px;color:#5c574f;line-height:1.5">Escanea el QR con tu app o yapea al 987 654 321. El pago se confirma automáticamente.</span></div></sc-if>
+            <sc-if value="{{ debtSel.isCard }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f;grid-column:span 2">Número de tarjeta<input placeholder="4111 1111 1111 1111" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;font-family:'JetBrains Mono',monospace"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Vencimiento<input placeholder="MM/AA" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">CVV<input placeholder="123" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label></div></sc-if>
+            <button onClick="{{ payDebt }}" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer;padding:12px">Confirmar pago</button>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ t.plan }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Mi plan de salud</h1>
+      <sc-if value="{{ myPlan.has }}">
+        <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:700;font-size:20px">{{ myPlan.name }} · {{ myPlan.pet }}</span><span style="font-size:14px;color:#6b665e">Próximo cobro: {{ myPlan.next }} · {{ myPlan.price }}</span></span><span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:oklch(0.94 0.04 160);color:oklch(0.38 0.09 160)">Activo</span></div>
+          <sc-for list="{{ myPlan.usage }}" as="u"><div style="display:flex;flex-direction:column;gap:6px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>{{ u.name }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#6b665e">{{ u.label }}</span></div><div style="height:6px;border-radius:3px;background:#f1eee9;overflow:hidden"><div style="height:100%;background:oklch(0.62 0.09 175);width:{{ u.pct }}"></div></div></div></sc-for>
+          <button onClick="{{ cancelPlan }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;align-self:flex-start">Cancelar plan</button>
+        </section>
+      </sc-if>
+      <sc-if value="{{ myPlan.none }}"><div style="padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-weight:600;font-size:15px">No tienes un plan activo</span><span style="font-size:14px;color:#6b665e;max-width:360px;line-height:1.5">Con un plan de salud pagas una cuota mensual y tienes vacunas, consultas y descuentos incluidos.</span><button onClick="{{ goPlans }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;margin-top:6px">Ver planes</button></div></sc-if>
+    </sc-if>
+
+    <sc-if value="{{ t.perfil }}">
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Mi perfil</h1>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:600;font-size:16px">Información del perfil</span><span style="font-size:13px;color:#6b665e;line-height:1.45">Tu nombre, correo y datos de contacto.</span></span><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">PUT /user/profile-information</span></sc-if></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombre completo<input name="name" value="{{ profile.name }}" onChange="{{ onProfile }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Correo electrónico<input name="email" value="{{ profile.email }}" onChange="{{ onProfile }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Celular<input name="phone" value="{{ profile.phone }}" onChange="{{ onProfile }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Dirección<input name="address" value="{{ profile.address }}" onChange="{{ onProfile }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        </div>
+        <sc-if value="{{ emailChanged }}"><span style="font-size:13px;color:oklch(0.45 0.1 70)">Al cambiar el correo deberás verificarlo de nuevo.</span></sc-if>
+        <div style="display:flex;gap:10px;align-items:center"><button onClick="{{ saveProfile }}" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:10px 16px;font-size:14px">Guardar</button><span style="font-size:13px;color:oklch(0.4 0.09 160)">{{ savedMsg }}</span></div>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:600;font-size:16px">Actualizar contraseña</span><span style="font-size:13px;color:#6b665e;line-height:1.45">Usa una contraseña larga que no uses en otros sitios.</span></span><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">PUT /user/password</span></sc-if></div>
+        <sc-if value="{{ errors.pw }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.pw }}</div></sc-if>
+        <form onSubmit="{{ doPassword }}" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Contraseña actual<input name="current_password" type="password" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nueva contraseña<input name="password" type="password" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Confirmar contraseña<input name="password_confirmation" type="password" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center"><button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:10px 16px;font-size:14px">Actualizar contraseña</button><span style="font-size:13px;color:oklch(0.4 0.09 160)">{{ pwStatus }}</span></div>
+        </form>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <span style="display:flex;flex-direction:column;gap:3px"><span style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:16px">Autenticación en dos pasos<span style="font-size:12px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ tf.chipBg }};color:{{ tf.chipFg }}">{{ tf.label }}</span></span><span style="font-size:13px;color:#6b665e;line-height:1.45">{{ tf.desc }}</span></span>
+          <sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">{{ tf.route }}</span></sc-if>
+        </div>
+        <sc-if value="{{ errors.tf }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;line-height:1.45">{{ errors.tf }}</div></sc-if>
+        <sc-if value="{{ tf.off }}"><button onClick="{{ enable2fa }}" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;align-self:flex-start;padding:10px 16px;font-size:14px">Activar</button></sc-if>
+        <sc-if value="{{ tf.setup }}">
+          <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+            <div style="width:180px;height:180px;flex:none;border-radius:10px;border:1px solid #e6e3dc;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;text-align:center;padding:10px">código QR<br>twoFactorQrCodeSvg()</div>
+            <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:14px;line-height:1.5;color:#3d3a35">1. Escanea el código QR con Google Authenticator, Microsoft Authenticator o 1Password.<br>2. Escribe el código de 6 dígitos que muestra la app.</span>
+              <span style="font-size:13px;color:#6b665e">Clave de configuración: <span style="font-family:'JetBrains Mono',monospace;color:#1f1d1a">JBSW Y3DP EHPK 3PXP</span></span>
+              <form onSubmit="{{ confirm2fa }}" style="display:flex;gap:8px;flex-wrap:wrap">
+                <input name="code" inputmode="numeric" maxlength="6" placeholder="123456" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;width:150px;font-family:'JetBrains Mono',monospace;letter-spacing:.25em">
+                <button type="submit" style="white-space:nowrap;padding:12px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:10px 16px;font-size:14px">Confirmar</button>
+                <button type="button" onClick="{{ disable2fa }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Cancelar</button>
+              </form>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ tf.on }}">
+          <sc-if value="{{ showCodes }}">
+            <span style="font-size:14px;color:#3d3a35;line-height:1.5">Guarda estos códigos de recuperación en un lugar seguro. Cada uno sirve una sola vez si pierdes acceso a tu app de autenticación.</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:14px;border-radius:10px;background:#f7f5f1">
+              <sc-for list="{{ codes }}" as="c"><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ c }}</span></sc-for>
+            </div>
+          </sc-if>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-if value="{{ hideCodes }}"><button onClick="{{ revealCodes }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Mostrar códigos de recuperación</button></sc-if>
+            <sc-if value="{{ showCodes }}"><button onClick="{{ regenCodes }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Regenerar códigos</button></sc-if>
+            <button onClick="{{ disable2fa }}" style="white-space:nowrap;padding:11px 16px;border:0;border-radius:9px;background:oklch(0.95 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;font-weight:600;cursor:pointer">Desactivar</button>
+          </div>
+        </sc-if>
+      </section>
+      <section style="background:#fff;border:1px solid #e6e3dc;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;gap:6px">
+        <span style="font-weight:600;font-size:16px;padding-bottom:6px">Notificaciones</span>
+        <sc-for list="{{ prefs }}" as="r"><button onClick="{{ r.toggle }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:10px 0;border-top:1px solid #f1eee9"><span style="display:flex;flex-direction:column"><span>{{ r.n }}</span><span style="font-size:12px;color:#8a857c">{{ r.d }}</span></span><span style="width:38px;height:22px;border-radius:11px;padding:2px;display:flex;flex:none;background:{{ r.track }};justify-content:{{ r.align }}"><span style="width:18px;height:18px;border-radius:50%;background:#fff"></span></span></button></sc-for>
+      </section>
+    </sc-if>
+
+    </div>
+  </div>
+</sc-if>
+
+</main>
+
+<footer style="border-top:1px solid #e6e3dc;background:#efede8">
+  <div style="max-width:1180px;margin:0 auto;padding:28px 24px;display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:#5c574f">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#1f1d1a">Clínica Veterinaria Huellas</span><span>RUC 20612345678</span><span>Lun–Sáb 8:00–20:00 · Dom 9:00–14:00</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#1f1d1a">Contacto</span><span>Emergencias 24 h · 01 445 2020</span><span>WhatsApp · 987 654 321</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#1f1d1a">Legal</span><a href="#">Términos y condiciones</a><a href="#">Política de privacidad</a><button onClick="{{ goClaims }}" style="all:unset;cursor:pointer;color:oklch(0.48 0.09 175);display:flex;align-items:center;gap:6px">Libro de reclamaciones</button></div>
+  </div>
+</footer>
+</div>
+
+<sc-if value="{{ cartOpen }}">
+  <div onClick="{{ closeCart }}" style="position:fixed;inset:0;background:rgba(31,29,26,.35);z-index:30;display:flex;justify-content:flex-end">
+    <aside onClick="{{ stop }}" style="width:min(400px,100%);height:100%;background:#fff;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #eeebe5"><span style="font-weight:600;font-size:17px">Tu carrito</span><button onClick="{{ closeCart }}" style="border:0;background:transparent;font-size:14px;color:#6b665e;cursor:pointer">Cerrar</button></div>
+      <div style="flex:1;overflow:auto;padding:8px 20px;display:flex;flex-direction:column">
+        <sc-if value="{{ cartEmpty }}"><div style="padding:40px 0;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;font-size:14px;color:#6b665e">Tu carrito está vacío.<button onClick="{{ goShop }}" style="white-space:nowrap;padding:9px 14px;border:1px solid #dedad2;border-radius:8px;background:#fff;cursor:pointer">Ir a la tienda</button></div></sc-if>
+        <sc-for list="{{ cartLines }}" as="c">
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1eee9">
+            <span style="width:52px;height:52px;border-radius:8px;background:repeating-linear-gradient(135deg,#ebe8e2 0 6px,#f3f1ec 6px 12px);flex:none"></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font-size:14px;font-weight:500">{{ c.name }}</span>
+              <span style="display:flex;align-items:center;gap:6px"><button onClick="{{ c.dec }}" style="width:26px;height:26px;border:1px solid #dedad2;border-radius:6px;background:#fff;cursor:pointer">−</button><span style="font-family:'JetBrains Mono',monospace;font-size:13px;width:20px;text-align:center">{{ c.qty }}</span><button onClick="{{ c.inc }}" style="width:26px;height:26px;border:1px solid #dedad2;border-radius:6px;background:#fff;cursor:pointer">+</button></span>
+            </span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:14px">{{ c.total }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding:18px 20px;border-top:1px solid #eeebe5;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px"><span>Subtotal</span><span style="font-family:'JetBrains Mono',monospace">{{ totals.sub }}</span></div>
+        <button onClick="{{ goCheckout }}" style="white-space:nowrap;padding:13px;border:0;border-radius:10px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600;cursor:pointer">Ir a pagar</button>
+        <sc-if value="{{ isGuest }}"><span style="font-size:12px;color:#6b665e;text-align:center">Puedes pagar como invitado, sin crear cuenta.</span></sc-if>
+      </div>
+    </aside>
+  </div>
+</sc-if>
+<sc-if value="{{ petModal.open }}">
+  <div onClick="{{ closePet }}" style="position:fixed;inset:0;background:rgba(31,29,26,.4);z-index:30;display:grid;place-items:center;padding:20px">
+    <form onClick="{{ stop }}" onSubmit="{{ savePet }}" style="background:#fff;border-radius:16px;padding:26px;width:min(520px,100%);display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;font-size:20px;font-weight:700">{{ petModal.title }}</h2><sc-if value="{{ showRoutes }}"><span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:#f1eee9;color:#6b665e;white-space:nowrap">{{ petModal.route }}</span></sc-if></div>
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;flex:none;background:repeating-linear-gradient(135deg,#ebe8e2 0 8px,#f3f1ec 8px 16px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a857c;">foto</div><button type="button" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer;padding:8px 12px;font-size:13px">Subir foto</button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Nombre<input name="name" value="{{ petForm.name }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Especie<select name="species" value="{{ petForm.species }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;background:#fff"><option>Perro</option><option>Gato</option><option>Ave</option><option>Conejo</option><option>Otro</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Raza<input name="breed" value="{{ petForm.breed }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Sexo<select name="sex" value="{{ petForm.sex }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none;background:#fff"><option>Hembra</option><option>Macho</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Fecha de nacimiento<input name="birth" type="date" value="{{ petForm.birth }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5c574f">Peso aproximado (kg)<input name="weight" value="{{ petForm.weight }}" onChange="{{ onPetField }}" style="padding:11px 12px;border:1px solid #dedad2;border-radius:9px;font-size:15px;outline:none"></label>
+      </div>
+      <sc-if value="{{ errors.pet }}"><div style="padding:10px 12px;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px">{{ errors.pet }}</div></sc-if>
+      <div style="display:flex;justify-content:space-between;gap:10px;padding-top:4px;flex-wrap:wrap">
+        <sc-if value="{{ petModal.isEdit }}"><button type="button" onClick="{{ deletePet }}" style="white-space:nowrap;padding:11px 14px;border:0;border-radius:9px;background:oklch(0.96 0.03 25);color:oklch(0.42 0.13 25);font-size:14px;font-weight:600;cursor:pointer">Eliminar</button></sc-if>
+        <span style="flex:1"></span>
+        <button type="button" onClick="{{ closePet }}" style="white-space:nowrap;padding:11px 16px;border:1px solid #dedad2;border-radius:9px;background:#fff;font-size:14px;cursor:pointer">Cancelar</button>
+        <button type="submit" style="white-space:nowrap;padding:11px 18px;border:0;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:14px;font-weight:600;cursor:pointer">Guardar</button>
+      </div>
+    </form>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;inicio&quot;,&quot;tienda&quot;,&quot;producto&quot;,&quot;planes&quot;,&quot;reclamos&quot;,&quot;login&quot;,&quot;dosfa&quot;,&quot;registro&quot;,&quot;verificar&quot;,&quot;recuperar&quot;,&quot;restablecer&quot;,&quot;confirmar&quot;,&quot;reservar&quot;,&quot;tele&quot;,&quot;cuenta&quot;,&quot;e404&quot;,&quot;e419&quot;,&quot;e429&quot;,&quot;e500&quot;,&quot;offline&quot;],&quot;default&quot;:&quot;inicio&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;startLoggedIn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;twoFactorEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showRoutes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ACC='oklch(0.48 0.09 175)';
+const CHIP={ok:['oklch(0.94 0.04 160)','oklch(0.38 0.09 160)'],info:['oklch(0.94 0.03 240)','oklch(0.4 0.09 240)'],warn:['oklch(0.95 0.05 80)','oklch(0.45 0.1 70)'],bad:['oklch(0.95 0.03 25)','oklch(0.45 0.13 25)'],mute:['#f1eee9','#5c574f']};
+const chip=k=>({chipBg:CHIP[k][0],chipFg:CHIP[k][1]});
+const money=n=>'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PRODUCTS=[
+  ['Alimento renal 2 kg','Alimentos',129],['Alimento cachorro razas medianas 3 kg','Alimentos',98],['Alimento gato adulto 1.5 kg','Alimentos',62],
+  ['Pipeta antipulgas perro 10–20 kg','Antiparasitarios',39],['Tableta antiparasitaria interna','Antiparasitarios',28],['Collar antipulgas 8 meses','Antiparasitarios',68],
+  ['Champú hipoalergénico 250 ml','Higiene',32],['Arena aglomerante 10 kg','Higiene',45],['Snacks dentales × 7','Higiene',24.5],
+  ['Correa reflectiva','Accesorios',35],['Cama ortopédica M','Accesorios',149],['Juguete mordedor de caucho','Juguetes',18]
+];
+const PETS_INIT=[
+  {name:'Luna',species:'Perro',breed:'Golden Retriever',age:'4 años',weight:'28.4 kg',sex:'Hembra',chip:'985112004563210',
+   vaccines:[['Séxtuple (DHPPi+L)','12 dic 2025','12 dic 2026','warn','Vence pronto'],['Antirrábica','03 mar 2026','03 mar 2027','ok','Vigente'],['Bordetella','10 ago 2025','10 ago 2026','bad','Vencida']],
+   visits:[['02 dic 2026','Consulta general','Dra. Méndez','Buen estado general. Se recomienda limpieza dental en 3 meses.'],['14 sep 2026','Otitis externa','Dr. Ruiz','Tratamiento con gotas óticas por 7 días. Alta en control.']]},
+  {name:'Nala',species:'Gato',breed:'Siamés',age:'9 años',weight:'3.6 kg',sex:'Hembra',chip:'985112004771023',
+   vaccines:[['Triple felina','20 ene 2026','20 ene 2027','ok','Vigente'],['Antirrábica','20 ene 2026','20 ene 2027','ok','Vigente']],
+   visits:[['15 nov 2026','Chequeo senior','Dra. Méndez','Perfil renal dentro de rangos. Radiografía de tórax programada.']]}
+];
+const SERVICES=[['Consulta general','30 min',450],['Vacunación','20 min',520],['Baño y corte','90 min',85],['Limpieza dental','2 h · requiere ayuno',380],['Chequeo senior','45 min',320],['Desparasitación','15 min',40],['Teleconsulta','20 min · videollamada',120]];
+const PLANS=[
+  {name:'Plan Esencial',for:'Cachorros y gatitos hasta 1 año',price:49,benefits:['Todas las vacunas del primer año','2 consultas generales','Desparasitación trimestral','10 % de descuento en tienda']},
+  {name:'Plan Salud Total',for:'Perros y gatos adultos',price:69,popular:true,benefits:['Vacunas anuales incluidas','Consultas ilimitadas en horario normal','1 limpieza dental al año','Desparasitación trimestral','15 % de descuento en tienda y laboratorio']},
+  {name:'Plan Senior',for:'Mascotas de 8 años o más',price:89,benefits:['Chequeo senior semestral con análisis','Consultas ilimitadas','Radiografía anual','20 % de descuento en medicamentos']}
+];
+const ERRS={
+  e404:{code:'404',title:'No encontramos esta página',body:'Es posible que el enlace esté mal escrito o que la página se haya movido.',actionLabel:'Ir a la tienda',to:'tienda'},
+  e419:{code:'419',title:'Tu sesión expiró',body:'Por seguridad cerramos tu sesión después de un tiempo sin actividad. Vuelve a ingresar para continuar.',actionLabel:'Ingresar de nuevo',to:'login'},
+  e429:{code:'429',title:'Demasiados intentos',body:'Detectamos varios intentos seguidos. Espera 60 segundos antes de volver a intentarlo.',actionLabel:'Volver a ingresar',to:'login'},
+  e500:{code:'500',title:'Algo salió mal',body:'Tuvimos un problema en nuestros servidores. Ya estamos trabajando en ello; intenta de nuevo en unos minutos.',actionLabel:'Reintentar',to:'inicio'},
+  offline:{code:'Sin conexión',title:'No hay conexión a internet',body:'Revisa tu wifi o datos móviles. Tus datos no se perdieron; al reconectar podrás continuar donde te quedaste.',actionLabel:'Reintentar',to:'inicio'}
+};
+const PROD_DESC={Alimentos:'Fórmula balanceada elaborada con proteínas de alta calidad. Recomendada por nuestros veterinarios; consulta en la clínica la porción diaria según el peso de tu mascota.',Antiparasitarios:'Protección contra pulgas, garrapatas o parásitos internos según el producto. Revisa el rango de peso antes de aplicar y registra la fecha en el carnet de tu mascota.',Higiene:'Producto de cuidado diario apto para piel sensible. Libre de parabenos.',Accesorios:'Material resistente y fácil de limpiar. Disponible en varias tallas en tienda.',Juguetes:'Juguete de caucho natural no tóxico, ideal para el juego y la salud dental.'};
+const syncPush=(k,item)=>{try{const key='huellas-sync-v1';const d=JSON.parse(localStorage.getItem(key)||'{}');d[k]=[item,...(d[k]||[])].slice(0,20);localStorage.setItem(key,JSON.stringify(d))}catch(e){}};
+const BRANCHES=[{name:'Centro',address:'Av. Arequipa 1450, Lince',hours:'Lun–Sáb 8:00–20:00 · Emergencias 24 h'},{name:'Miraflores',address:'Calle Berlín 322, Miraflores',hours:'Lun–Sáb 9:00–20:00'},{name:'Surco',address:'Av. Primavera 870, Santiago de Surco',hours:'Lun–Dom 9:00–19:00'}];
+const DAYS=[['Mié','9'],['Jue','10'],['Vie','11'],['Sáb','12'],['Lun','14'],['Mar','15']];
+const SLOTS=['09:00','09:30','10:00','10:30','11:00','11:30','12:00','15:00','15:30','16:00','16:30','17:00'];
+const TAKEN=[1,4,5,9];
+const rc=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';const g=()=>Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('');return g()+'-'+g()};
+const CODES0=['k7pfa-q2mxd','w3tnh-8rbzc','yd4ms-npe6j','b9hqx-t2vka','rm5gc-zj7wp','fe2nd-x8kqs','p6vtb-h3mya','zq8wr-c5nfe'];
+const fd=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target).entries())};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+class Component extends DCLogic {
+  state={
+    auth:this.props.startLoggedIn??false, page:this.props.startPage??'inicio', tab:'resumen', after:null,
+    cat:'Todos', cart:{}, cartOpen:false, ck:0, delivery:'recojo', pay:'Yape', doc:'Boleta', success:null,
+    reg:0, recoverSent:false,
+    bk:0, bkPet:null, bkService:null, bkBranch:0, bkDay:null, bkSlot:null,
+    pets:PETS_INIT, q:'', prod:0, pq:1, planSel:null, planPet:0, plan:null, reprog:null, teleAppt:0, teleJoined:false, mic:true, cam:true, claimSent:false, petModal:null, petForm:{}, fails:0,
+    debts:[{id:'F-2320',concept:'Radiografía de tórax · Nala',amount:180,due:'15 dic 2026',paid:false},{id:'F-2311',concept:'Consulta a domicilio · Luna',amount:150,due:'30 nov 2026',paid:false,late:true}], debtSel:0, debtPay:'Yape', paidReceipts:[],
+    appts:[{mon:'Dic',day:'09',time:'18:00',service:'Teleconsulta',pet:'Nala',branch:'Online',status:'Confirmada'},{mon:'Dic',day:'11',time:'09:30',service:'Limpieza dental',pet:'Luna',branch:'Centro',status:'Confirmada'},{mon:'Dic',day:'02',time:'10:00',service:'Consulta general',pet:'Luna',branch:'Centro',status:'Atendida'},{mon:'Nov',day:'15',time:'16:00',service:'Chequeo senior',pet:'Nala',branch:'Miraflores',status:'Atendida'}],
+    orders:[{id:'P-10482',date:'05 dic 2026',items:'Alimento renal 2 kg, Snacks dentales',total:153.5,step:2},{id:'P-10391',date:'18 nov 2026',items:'Arena aglomerante 10 kg',total:45,step:3}],
+    petSel:0, chat:[['in','Hola Ana, le recordamos que la vacuna séxtuple de Luna vence el 12 de diciembre.','Clínica','10:00'],['out','Gracias, ¿puedo ir el viernes en la mañana?','Tú','13:10'],['in','Claro, le reservamos el viernes 11 a las 09:30 junto con la limpieza dental.','Clínica','13:25']],
+    errors:{}, status:'', verified:true, twoFA:this.props.twoFactorEnabled?'on':'off', pwConfirmed:false, recovery:false, codes:CODES0, showCodes:false, pwStatus:'', origEmail:'ana.torres@mail.com',
+    draft:'', profile:{name:'Ana Torres Ríos',phone:'987 112 340',email:'ana.torres@mail.com',address:'Jr. Pumacahua 2210, Lince'}, savedMsg:'', prefs:[true,true,false]
+  };
+  to(page,extra){this.setState({page,cartOpen:false,errors:{},status:'',...(extra||{})});if(typeof window!=='undefined')window.scrollTo(0,0)}
+  needAuth(page,extra){if(this.state.auth&&!this.state.verified)this.to('verificar');else if(this.state.auth)this.to(page,extra);else this.to('login',{after:{page,...(extra||{})}})}
+  more(s,PETS,isTele){
+    const ACCs=ACC;const sel=on=>on?ACCs:'#e6e3dc';
+    const pr=PRODUCTS[s.prod];
+    const err=(k,m)=>this.setState(x=>({errors:{...x.errors,[k]:m}}));
+    const ep=ERRS[s.page];
+    const ta=s.appts[s.teleAppt]||s.appts[0];
+    const debts=s.debts;const dsel=debts[s.debtSel];
+    const unpaid=debts.filter(d=>!d.paid);
+    const blankPet={name:'',species:'Perro',breed:'',sex:'Hembra',birth:'',weight:''};
+    const ageOf=b=>{if(!b)return '—';const y=(new Date('2026-12-08')-new Date(b))/31557600000;return y<1?Math.max(1,Math.round(y*12))+' meses':Math.floor(y)+(Math.floor(y)===1?' año':' años')};
+    const plan=s.plan;
+    return {
+      q:s.q,onQ:e=>this.setState({q:e.target.value}),clearQ:()=>this.setState({q:'',cat:'Todos'}),
+      noProducts:!PRODUCTS.some(x=>(s.cat==='Todos'||x[1]===s.cat)&&(!s.q.trim()||x[0].toLowerCase().includes(s.q.trim().toLowerCase()))),
+      prod:{name:pr[0],cat:pr[1],price:money(pr[2]),desc:PROD_DESC[pr[1]],stock:'En stock en las 3 sedes',related:PRODUCTS.map((x,i)=>({i,x})).filter(o=>o.i!==s.prod&&o.x[1]===pr[1]).concat(PRODUCTS.map((x,i)=>({i,x})).filter(o=>o.x[1]!==pr[1])).slice(0,4).map(o=>({name:o.x[0],price:money(o.x[2]),open:()=>this.to('producto',{prod:o.i,pq:1})}))},
+      pq:String(s.pq),pqInc:()=>this.setState(x=>({pq:x.pq+1})),pqDec:()=>this.setState(x=>({pq:Math.max(1,x.pq-1)})),
+      addProd:()=>this.setState(x=>({cart:{...x.cart,[x.prod]:(x.cart[x.prod]||0)+x.pq},cartOpen:true})),
+      plans:PLANS.map((pl,i)=>({...pl,price:money(pl.price),popular:!!pl.popular,border:s.planSel===i||pl.popular?ACCs:'#e6e3dc',choose:()=>this.needAuth('planes',{planSel:i})})),
+      planContract:{show:s.auth&&s.planSel!==null,name:s.planSel!==null?PLANS[s.planSel].name:'',price:s.planSel!==null?money(PLANS[s.planSel].price):''},
+      planPets:PETS.map((x,i)=>({name:x.name,border:sel(s.planPet===i),go:()=>this.setState({planPet:i})})),
+      confirmPlan:()=>{this.setState(x=>({plan:{i:x.planSel,pet:PETS[x.planPet].name},planSel:null,success:{kind:'plan',code:'SUS-'+(5120+x.planSel)}}));this.to('exito')},
+      goPlans:()=>this.to('planes'),
+      myPlan:plan?{has:true,none:false,name:PLANS[plan.i].name,pet:plan.pet,price:money(PLANS[plan.i].price),next:'08 ene 2027',usage:[['Consultas incluidas',0,plan.i===0?2:0],['Vacunas',0,plan.i===2?0:3],['Limpieza dental',0,plan.i===1?1:0]].filter(u=>u[2]).map(([name,used,tot])=>({name,label:used+' de '+tot,pct:(used/tot*100)+'%'})).concat([{name:'Descuento en tienda',label:'Activo',pct:'100%'}])}:{has:false,none:true},
+      cancelPlan:()=>this.setState({plan:null}),
+      debts:debts.map((d,i)=>({...d,amount:money(d.amount),status:d.paid?'Pagado':d.late?'Vencido':'Pendiente',...chip(d.paid?'ok':d.late?'bad':'warn'),bg:i===s.debtSel&&!d.paid?'#faf9f6':'transparent',select:()=>this.setState({debtSel:i})})),
+      noDebts:unpaid.length===0,
+      debtSel:{show:!!dsel&&!dsel.paid,amount:dsel?money(dsel.amount):'',concept:dsel?dsel.concept:'',isWallet:s.debtPay==='Yape'||s.debtPay==='Plin',isCard:s.debtPay==='Tarjeta'},
+      debtPay:['Yape','Plin','Tarjeta'].map(l=>({label:l,border:sel(s.debtPay===l),go:()=>this.setState({debtPay:l})})),
+      payDebt:()=>this.setState(x=>{const d=x.debts[x.debtSel];const nx=x.debts.findIndex((y,j)=>j!==x.debtSel&&!y.paid);return{debts:x.debts.map((y,j)=>j===x.debtSel?{...y,paid:true}:y),debtSel:nx<0?x.debtSel:nx,paidReceipts:[['Boleta','B001-0'+(490+x.paidReceipts.length),'08 dic 2026',d.concept+' · '+x.debtPay,d.amount],...x.paidReceipts]}}),
+      debtBanner:unpaid.length?'Tienes '+unpaid.length+(unpaid.length===1?' pago pendiente':' pagos pendientes')+' por '+money(unpaid.reduce((a,d)=>a+d.amount,0))+'.':'',
+      goPagos:()=>this.setState({tab:'pagos'}),
+      noOrdersTab:s.orders.length===0,
+      bk:{...this._bk(s,isTele)},
+      claim:{sent:s.claimSent,pending:!s.claimSent,number:'000'+(143+(s.claimSent?0:0))+'-2026',date:'08/12/2026'},
+      sendClaim:e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());if(!v.name||!v.doc)return err('claim','Completa tu nombre y documento de identidad.');if(!v.detail)return err('claim','Describe el detalle de tu reclamo o queja.');if(!v.accept)return err('claim','Debes aceptar la declaración para enviar la hoja.');this.setState({claimSent:true,errors:{}})},
+      goClaims:()=>this.to('reclamos',{claimSent:false}),
+      tele:{pet:ta.pet,when:ta.day+' '+ta.mon.toLowerCase()+' · '+ta.time,waiting:!s.teleJoined,live:s.teleJoined,state:s.teleJoined?'En curso · 03:12':'Sala de espera',mainLabel:s.teleJoined?(s.cam?'video de la veterinaria':'video de la veterinaria · tu cámara está apagada'):'La Dra. Méndez se unirá en breve. Revisa tu cámara y micrófono.',selfLabel:s.cam?'tu cámara':'cámara apagada',micLabel:s.mic?'Silenciar':'Activar micrófono',camLabel:s.cam?'Apagar cámara':'Encender cámara'},
+      teleJoin:()=>this.setState({teleJoined:true}),teleMic:()=>this.setState(x=>({mic:!x.mic})),teleCam:()=>this.setState(x=>({cam:!x.cam})),
+      teleLeave:()=>{this.setState(x=>({teleJoined:false,appts:x.appts.map((y,j)=>j===x.teleAppt?{...y,status:'Atendida'}:y)}));this.to('cuenta',{tab:'citas'})},
+      isError:!!ep,errorPage:ep?{...ep,action:()=>this.to(ep.to)}:{code:'',title:'',body:'',actionLabel:'',action:()=>{}},
+      petModal:s.petModal?{open:true,isEdit:s.petModal==='edit',title:s.petModal==='edit'?'Editar mascota':'Agregar mascota',route:s.petModal==='edit'?'PUT /mascotas/{mascota}':'POST /mascotas'}:{open:false},
+      petForm:s.petForm,
+      onPetField:e=>{const {name,value}=e.target;this.setState(x=>({petForm:{...x.petForm,[name]:value}}))},
+      newPet:()=>this.setState({petModal:'new',petForm:blankPet,errors:{}}),
+      editPet:()=>{const x=PETS[Math.min(s.petSel,PETS.length-1)];this.setState({petModal:'edit',errors:{},petForm:{name:x.name,species:x.species,breed:x.breed,sex:x.sex,birth:x.birth||'',weight:(x.weight||'').replace(' kg','')}})},
+      closePet:()=>this.setState({petModal:null}),
+      savePet:e=>{e.preventDefault();const v=s.petForm;if(!v.name.trim())return err('pet','El campo nombre es obligatorio.');const data={name:v.name.trim(),species:v.species,breed:v.breed||'Mestizo',sex:v.sex,birth:v.birth,weight:v.weight?v.weight+' kg':'—'};
+        if(s.petModal==='edit')this.setState(x=>({petModal:null,pets:x.pets.map((y,j)=>j===Math.min(x.petSel,x.pets.length-1)?{...y,...data,age:v.birth?ageOf(v.birth):y.age}:y)}));
+        else this.setState(x=>({petModal:null,petSel:x.pets.length,tab:'mascotas',pets:[...x.pets,{...data,age:ageOf(v.birth),chip:'—',vaccines:[],visits:[]}]}))},
+      deletePet:()=>{if(PETS.length<2)return err('pet','Debes tener al menos una mascota registrada.');this.setState(x=>({petModal:null,petSel:0,pets:x.pets.filter((y,j)=>j!==Math.min(x.petSel,x.pets.length-1))}))}
+    };
+  }
+  _bk(s,isTele){
+    const ACCs=ACC;
+    const ra=s.reprog!==null?s.appts[s.reprog]:null;
+    return {n:String(s.bk+1),title:ra?'Reprogramar cita':['¿Para quién es la cita?','Elige el servicio','Sede, día y hora','Confirma tu reserva'][s.bk],s0:s.bk===0,s1:s.bk===1,s2:s.bk===2,s3:s.bk===3,isTele,reprog:!!ra,reprogLabel:ra?ra.service+' de '+ra.pet+' ('+ra.day+' '+ra.mon.toLowerCase()+' · '+ra.time+')':'',bars:[0,1,2,3].map(i=>({bg:i<=s.bk?ACCs:'#e6e3dc'})),backLabel:s.bk===0||(ra&&s.bk===2)?'Cancelar':'‹ Atrás',nextLabel:s.bk===3?(ra?'Confirmar nuevo horario':'Confirmar cita'):'Continuar',nextBg:[s.bkPet!==null,s.bkService!==null,s.bkDay!==null&&s.bkSlot!==null,true][s.bk]?ACCs:'#b8b2a7'};
+  }
+  renderVals(){
+    const s=this.state;
+    const PETS=s.pets;
+    const p={};p[s.page]=true;
+    const t={};t[s.tab]=true;
+    const navItems=[['inicio','Inicio'],['tienda','Tienda'],['planes','Planes de salud'],['reservar','Reservar cita']];
+    const cartIds=Object.keys(s.cart).filter(k=>s.cart[k]>0);
+    const sub=cartIds.reduce((a,k)=>a+PRODUCTS[k][2]*s.cart[k],0);
+    const ship=s.delivery==='delivery'?12:0;
+    const setQ=(k,d)=>this.setState(x=>({cart:{...x.cart,[k]:Math.max(0,(x.cart[k]||0)+d)}}));
+    const cartLines=cartIds.map(k=>({name:PRODUCTS[k][0],qty:String(s.cart[k]),total:money(PRODUCTS[k][2]*s.cart[k]),inc:()=>setQ(k,1),dec:()=>setQ(k,-1)}));
+    const cartCount=cartIds.reduce((a,k)=>a+s.cart[k],0);
+    const sel=(on)=>on?ACC:'#e6e3dc';
+    const pet=PETS[Math.min(s.petSel,PETS.length-1)];
+    const err=(k,m)=>this.setState(x=>({errors:{...x.errors,[k]:m}}));
+    const login=()=>{const a=s.after;this.setState({auth:true,after:null,recovery:false});if(a){const {page,...rest}=a;this.to(page,rest)}else this.to('cuenta',{tab:'resumen'})};
+    const placeOrder=()=>{const id='P-'+(10483+s.orders.length-2);syncPush('orders',{id,client:s.auth?s.profile.name:'Invitado',items:cartLines.map(c=>c.qty+' × '+c.name).join(', '),total:sub+ship,delivery:s.delivery,pay:s.pay,at:now()});this.setState(x=>({cart:{},ck:0,orders:[{id,date:'08 dic 2026',items:cartLines.map(c=>c.name).join(', '),total:sub+ship,step:0},...x.orders],success:{kind:'order',code:id}}));this.to('exito')};
+    const bkReady=[s.bkPet!==null,s.bkService!==null,s.bkDay!==null&&s.bkSlot!==null,true][s.bk];
+    const isTele=s.bkService!==null&&SERVICES[s.bkService][0]==='Teleconsulta';
+    const confirmBk=()=>{const d=DAYS[s.bkDay];const svc=SERVICES[s.bkService];const code='CITA-'+(2210+s.appts.length);const appt={mon:'Dic',day:d[1],time:SLOTS[s.bkSlot],service:svc[0],pet:PETS[s.bkPet].name,branch:isTele?'Online':BRANCHES[s.bkBranch].name,status:'Confirmada'};
+      syncPush('bookings',{pet:appt.pet,owner:s.profile.name,reason:(s.reprog!==null?'Reprogramación · ':'')+svc[0],slot:d[0]+' '+d[1]+' dic · '+appt.time,channel:'Portal web',branch:appt.branch,at:now()});
+      this.setState(x=>({bk:0,bkPet:null,bkService:null,bkDay:null,bkSlot:null,reprog:null,appts:x.reprog!==null?x.appts.map((y,j)=>j===x.reprog?appt:y):[appt,...x.appts],success:{kind:x.reprog!==null?'reprog':'appt',code}}));this.to('exito')};
+    const next=s.appts.find(a=>a.status==='Confirmada');
+    const succ=s.success||{kind:'order',code:'—'};
+    return {
+      p,t,isGuest:!s.auth,isClient:s.auth,
+      nav:navItems.map(([id,label])=>({label,go:()=>id==='reservar'?this.needAuth('reservar'):this.to(id),bg:s.page===id?'#efede8':'transparent',fg:s.page===id?'#1f1d1a':'#4a463f'})),
+      goHome:()=>this.to('inicio'),goShop:()=>this.to('tienda'),goLogin:()=>this.to('login'),goRegister:()=>this.to('registro',{reg:0}),goRecover:()=>this.to('recuperar',{recoverSent:false}),
+      goAccount:()=>s.auth&&!s.verified?this.to('verificar'):this.to('cuenta',{tab:'resumen'}),goProfile:()=>this.to('cuenta',{tab:'perfil'}),showRoutes:this.props.showRoutes??true,errors:s.errors,status:s.status,goBook:()=>this.needAuth('reservar'),goTabCitas:()=>this.setState({tab:'citas'}),
+      logout:()=>{this.setState({auth:false,pwConfirmed:false,showCodes:false});this.to('inicio')},
+      openCart:()=>this.setState({cartOpen:true}),closeCart:()=>this.setState({cartOpen:false}),stop:e=>e.stopPropagation(),
+      goCheckout:()=>{if(cartCount)this.to('checkout',{ck:0})},
+      goLoginCk:()=>this.to('login',{after:{page:'checkout',ck:1}}),
+      cartCount:cartCount?String(cartCount):'',cartEmpty:!cartCount,cartLines,
+      totals:{sub:money(sub),ship:ship?money(ship):'Gratis',total:money(sub+ship)},
+      servicesPublic:[['Consultas y medicina general','Diagnóstico, control de peso y seguimiento de enfermedades crónicas.',450],['Vacunación y desparasitación','Calendario completo para perros y gatos con carnet digital.',40],['Cirugía','Esterilizaciones, cirugía de tejidos blandos y odontología.',380],['Laboratorio e imágenes','Análisis de sangre, radiografía y ecografía en la misma clínica.',120],['Peluquería','Baño, corte y deslanado con productos hipoalergénicos.',85],['Emergencias 24 h','Atención inmediata en sede Centro, todos los días.',900]].map(([name,desc,pr])=>({name,desc,price:money(pr)})),
+      branches:BRANCHES,
+      cats:['Todos','Alimentos','Antiparasitarios','Higiene','Accesorios','Juguetes'].map(l=>({label:l,go:()=>this.setState({cat:l}),bg:s.cat===l?'#1f1d1a':'#fff',fg:s.cat===l?'#fff':'#1f1d1a'})),
+      products:PRODUCTS.map((x,i)=>({i,name:x[0],cat:x[1],price:money(x[2]),open:()=>this.to('producto',{prod:i,pq:1}),btn:s.cart[i]?'✓ '+s.cart[i]+' en carrito':'Agregar',btnBg:s.cart[i]?'oklch(0.94 0.03 175)':ACC,btnFg:s.cart[i]?'oklch(0.35 0.09 175)':'#fff',add:()=>setQ(i,1)})).filter(x=>(s.cat==='Todos'||x.cat===s.cat)&&(!s.q.trim()||x.name.toLowerCase().includes(s.q.trim().toLowerCase()))),
+      ckSteps:['Datos','Entrega','Pago'].map((label,i)=>({n:String(i+1),label,fg:i<=s.ck?'#1f1d1a':'#8a857c',dotBg:i<s.ck?'oklch(0.94 0.03 175)':i===s.ck?ACC:'#efede8',dotFg:i<s.ck?'oklch(0.35 0.09 175)':i===s.ck?'#fff':'#8a857c'})),
+      ck:{s0:s.ck===0,s1:s.ck===1,s2:s.ck===2,isDelivery:s.delivery==='delivery',isFactura:s.doc==='Factura',backLabel:s.ck===0?'‹ Seguir comprando':'‹ Atrás',nextLabel:s.ck===2?'Pagar '+money(sub+ship):'Continuar'},
+      ckBack:()=>s.ck===0?this.to('tienda'):this.setState({ck:s.ck-1}),
+      ckNext:()=>s.ck===2?placeOrder():this.setState({ck:s.ck+1}),
+      deliveryOpts:[['recojo','Recojo en tienda','Listo en 2 horas en la sede que elijas.',0],['delivery','Delivery','Lima Metropolitana, de 24 a 48 horas.',12]].map(([id,label,desc,pr])=>({label,desc,price:pr?money(pr):'Gratis',border:sel(s.delivery===id),ring:s.delivery===id?ACC:'#d9d5cc',go:()=>this.setState({delivery:id})})),
+      payOpts:['Yape','Plin','Tarjeta','Pago en tienda'].map(l=>({label:l,border:sel(s.pay===l),go:()=>this.setState({pay:l})})),
+      docOpts:[['Boleta','Boleta (DNI)'],['Factura','Factura (RUC)']].map(([id,label])=>({label,border:sel(s.doc===id),go:()=>this.setState({doc:id})})),
+      success:succ.kind==='plan'?{title:'¡Plan activado!',body:'Tu plan de salud ya está activo. Puedes ver los beneficios y su uso en Mi plan.',code:succ.code,primaryLabel:'Ver mi plan',primary:()=>this.to('cuenta',{tab:'plan'})}:succ.kind==='reprog'?{title:'Cita reprogramada',body:'Guardamos el nuevo horario y te enviamos la confirmación por WhatsApp y correo.',code:succ.code,primaryLabel:'Ver mis citas',primary:()=>this.to('cuenta',{tab:'citas'})}:succ.kind==='order'?{title:'¡Pedido confirmado!',body:(s.delivery==='delivery'?'Te avisaremos por WhatsApp cuando salga a reparto.':'Te avisaremos por WhatsApp cuando esté listo para recoger.')+' Enviamos tu '+s.doc.toLowerCase()+' electrónica al correo.',code:succ.code,primaryLabel:s.auth?'Ver mis pedidos':'Crear cuenta para seguir el pedido',primary:()=>s.auth?this.to('cuenta',{tab:'pedidos'}):this.to('registro',{reg:0})}:{title:'¡Cita reservada!',body:'Te enviaremos un recordatorio por WhatsApp 24 horas antes. Puedes cancelar o reprogramar desde Mis citas.',code:succ.code,primaryLabel:'Ver mis citas',primary:()=>this.to('cuenta',{tab:'citas'})},
+      loginHint:s.after?(s.after.page==='reservar'?'Ingresa para reservar una cita para tus mascotas.':'Ingresa para completar tu compra con tus datos guardados.'):'Accede a tus citas, mascotas y pedidos.',
+      doLogin:e=>{const v=fd(e);if(!v.email)return err('login','El campo correo electrónico es obligatorio.');if(!v.password)return err('login','El campo contraseña es obligatorio.');if(!v.email.includes('@')){if(s.fails>=4){this.setState({fails:0});return this.to('e429')}this.setState({fails:s.fails+1});return err('login','Estas credenciales no coinciden con nuestros registros.')}if(s.twoFA==='on')return this.to('dosfa',{recovery:false});login()},
+      challenge:{app:!s.recovery,recovery:s.recovery,text:s.recovery?'Escribe uno de tus códigos de recuperación de emergencia.':'Abre tu app de autenticación y escribe el código de 6 dígitos.',toggle:s.recovery?'Usar el código de la app':'Usar un código de recuperación'},
+      toggleRecovery:()=>this.setState(x=>({recovery:!x.recovery,errors:{}})),
+      doChallenge:e=>{const v=fd(e);if(!s.recovery){if(!/^\d{6}$/.test(v.code||''))return err('challenge','El código de autenticación en dos pasos no es válido.')}else{const c=(v.recovery_code||'').trim();if(!s.codes.includes(c))return err('challenge','El código de recuperación no es válido.');this.setState(x=>({codes:x.codes.filter(y=>y!==c)}))}login()},
+      doRegister:e=>{const v=fd(e);if(!v.name)return err('register','El campo nombre es obligatorio.');if(!(v.email||'').includes('@'))return err('register','El campo correo electrónico debe ser una dirección válida.');if((v.password||'').length<8)return err('register','La contraseña debe tener al menos 8 caracteres.');if(v.password!==v.password_confirmation)return err('register','La confirmación de la contraseña no coincide.');if(!v.terms)return err('register','Debes aceptar los términos y condiciones.');this.setState(x=>({auth:true,verified:false,profile:{...x.profile,name:v.name,email:v.email,phone:v.phone||x.profile.phone},origEmail:v.email}));this.to('verificar')},
+      resendVerification:()=>this.setState({status:'Se ha enviado un nuevo enlace de verificación a tu correo.'}),
+      openVerifyLink:()=>{this.setState({verified:true});this.to('bienvenida')},
+      goReset:()=>this.to('restablecer'),
+      doReset:e=>{const v=fd(e);if(!(v.email||'').includes('@'))return err('reset','El campo correo electrónico debe ser una dirección válida.');if((v.password||'').length<8)return err('reset','La contraseña debe tener al menos 8 caracteres.');if(v.password!==v.password_confirmation)return err('reset','La confirmación de la contraseña no coincide.');this.to('login',{status:'Tu contraseña ha sido restablecida. Ya puedes ingresar.'})},
+      doConfirmPw:e=>{const v=fd(e);if(!v.password)return err('confirm','La contraseña proporcionada es incorrecta.');this.setState({pwConfirmed:true,twoFA:s.after==='disable2fa'?'off':'setup',after:null});this.to('cuenta',{tab:'perfil'})},
+      tf:{off:s.twoFA==='off',setup:s.twoFA==='setup',on:s.twoFA==='on',label:{off:'Desactivada',setup:'Pendiente de confirmar',on:'Activada'}[s.twoFA],...chip({off:'mute',setup:'warn',on:'ok'}[s.twoFA]),desc:{off:'Añade una capa extra de seguridad: al ingresar te pediremos un código de tu app de autenticación.',setup:'Termina de configurar la verificación en dos pasos.',on:'Al ingresar te pediremos un código de tu app de autenticación.'}[s.twoFA],route:{off:'POST /user/two-factor-authentication',setup:'POST /user/confirmed-two-factor-authentication',on:'GET /user/two-factor-recovery-codes'}[s.twoFA]},
+      enable2fa:()=>s.pwConfirmed?this.setState({twoFA:'setup'}):this.to('confirmar',{after:'enable2fa'}),
+      confirm2fa:e=>{const v=fd(e);if(!/^\d{6}$/.test(v.code||''))return err('tf','El código proporcionado no es válido.');this.setState({twoFA:'on',showCodes:true,errors:{}})},
+      disable2fa:()=>s.pwConfirmed?this.setState({twoFA:'off',showCodes:false,errors:{}}):this.to('confirmar',{after:'disable2fa'}),
+      codes:s.codes,showCodes:s.showCodes,hideCodes:!s.showCodes,
+      revealCodes:()=>s.pwConfirmed?this.setState({showCodes:true}):this.to('confirmar',{after:'enable2fa'}),
+      regenCodes:()=>this.setState({codes:Array.from({length:8},rc)}),
+      doPassword:e=>{const v=fd(e);if(!v.current_password)return err('pw','La contraseña actual es incorrecta.');if((v.password||'').length<8)return err('pw','La nueva contraseña debe tener al menos 8 caracteres.');if(v.password!==v.password_confirmation)return err('pw','La confirmación de la contraseña no coincide.');e.target.reset();this.setState(x=>({pwStatus:'Contraseña actualizada.',errors:{...x.errors,pw:''}}))},
+      emailChanged:s.profile.email!==s.origEmail,
+      recoverPending:!s.recoverSent,recoverSent:s.recoverSent,sendRecover:e=>{const v=fd(e);if(!(v.email||'').includes('@'))return err('forgot','El campo correo electrónico debe ser una dirección válida.');this.setState({recoverSent:true,errors:{}})},
+      reg:{n:String(s.reg+1),title:['Crea tu cuenta','Tu mascota','Verifica tu celular'][s.reg],s0:s.reg===0,s1:s.reg===1,s2:s.reg===2,bars:[0,1,2].map(i=>({bg:i<=s.reg?ACC:'#e6e3dc'})),backLabel:s.reg===0?'Cancelar':'‹ Atrás',nextLabel:s.reg===2?'Crear cuenta':'Continuar'},
+      regBack:()=>s.reg===0?this.to('inicio'):this.setState({reg:s.reg-1}),
+      regNext:()=>s.reg===2?login():this.setState({reg:s.reg+1}),
+      otp:[1,2,3,4,5,6],
+      bk:{n:String(s.bk+1),title:['¿Para quién es la cita?','Elige el servicio','Sede, día y hora','Confirma tu reserva'][s.bk],s0:s.bk===0,s1:s.bk===1,s2:s.bk===2,s3:s.bk===3,bars:[0,1,2,3].map(i=>({bg:i<=s.bk?ACC:'#e6e3dc'})),backLabel:s.bk===0?'Cancelar':'‹ Atrás',nextLabel:s.bk===3?'Confirmar cita':'Continuar',nextBg:bkReady?ACC:'#b8b2a7'},
+      bkBack:()=>s.reprog!==null&&s.bk===2?this.to('cuenta',{tab:'citas',reprog:null,bk:0}):s.bk===0?this.to('cuenta',{tab:'citas'}):this.setState({bk:s.bk-1}),
+      bkNext:()=>{if(!bkReady)return;s.bk===3?confirmBk():this.setState({bk:s.bk+1})},
+      bkPets:PETS.map((x,i)=>({name:x.name,desc:x.species+' · '+x.breed+' · '+x.age,border:sel(s.bkPet===i),go:()=>this.setState({bkPet:i})})),
+      bkServices:SERVICES.map(([name,dur,pr],i)=>({name,dur,price:money(pr),border:sel(s.bkService===i),go:()=>this.setState({bkService:i})})),
+      bkBranches:isTele?[]:BRANCHES.map((b,i)=>({name:b.name,border:sel(s.bkBranch===i),go:()=>this.setState({bkBranch:i,bkSlot:null})})),
+      bkDays:DAYS.map(([dow,num],i)=>({dow,num,border:sel(s.bkDay===i),bg:s.bkDay===i?ACC:'#fff',fg:s.bkDay===i?'#fff':'#1f1d1a',go:()=>this.setState({bkDay:i,bkSlot:null})})),
+      bkSlots:SLOTS.map((time,i)=>{const taken=s.bkDay===null||TAKEN.includes((i+s.bkDay+s.bkBranch)%12);const on=s.bkSlot===i;return{time,border:on?ACC:'#e6e3dc',bg:on?ACC:taken?'#f1eee9':'#fff',fg:on?'#fff':taken?'#b8b2a7':'#1f1d1a',deco:taken&&s.bkDay!==null?'line-through':'none',go:()=>{if(!taken)this.setState({bkSlot:i})}}}),
+      bkSummary:s.bk===3?[{k:'Mascota',v:PETS[s.bkPet].name},{k:'Servicio',v:SERVICES[s.bkService][0]+' · '+money(SERVICES[s.bkService][2])},{k:'Sede',v:isTele?'Videollamada (recibirás el enlace por correo y WhatsApp)':BRANCHES[s.bkBranch].name+' · '+BRANCHES[s.bkBranch].address},{k:'Fecha y hora',v:DAYS[s.bkDay][0]+' '+DAYS[s.bkDay][1]+' dic · '+SLOTS[s.bkSlot]}]:[],
+      accTabs:[['resumen','Resumen'],['mascotas','Mis mascotas'],['citas','Mis citas'],['plan','Mi plan'],['pagos','Pagos',s.debts.filter(d=>!d.paid).length],['pedidos','Pedidos',s.orders.filter(o=>o.step<3).length],['comprobantes','Comprobantes'],['mensajes','Mensajes',1],['perfil','Mi perfil']].map(([id,label,b])=>({label,badge:b?String(b):'',go:()=>this.setState({tab:id}),bg:s.tab===id?'#efede8':'transparent',fg:s.tab===id?'#1f1d1a':'#4a463f'})),
+      nextAppt:next?{when:next.day+' '+next.mon.toLowerCase()+' · '+next.time,what:next.service+' para '+next.pet,where:next.branch==='Online'?'Videollamada · el enlace se activa 10 min antes':'Sede '+next.branch+' · llegar 10 min antes'}:{when:'Sin citas',what:'Reserva tu próxima cita',where:''},
+      reminders:[{title:'Vacuna séxtuple de Luna',detail:'Vence el 12 de diciembre',dot:'oklch(0.65 0.12 70)'},{title:'Bordetella de Luna vencida',detail:'Desde el 10 de agosto',dot:'oklch(0.55 0.14 25)'},{title:'Pedido P-10482 en camino',detail:'Llega hoy entre 15:00 y 19:00',dot:'oklch(0.55 0.09 240)'}],
+      petCards:PETS.map((x,i)=>({name:x.name,desc:x.species+' · '+x.age,open:()=>this.setState({tab:'mascotas',petSel:i})})),
+      petTabs:PETS.map((x,i)=>({name:x.name,go:()=>this.setState({petSel:i}),bg:s.petSel===i?'#1f1d1a':'#fff',fg:s.petSel===i?'#fff':'#1f1d1a'})),
+      pet:{...pet,noVacc:pet.vaccines.length===0,noVisits:pet.visits.length===0,vaccines:pet.vaccines.map(([name,applied,next,k,status])=>({name,applied,next,status,...chip(k)})),visits:pet.visits.map(([date,title,vet,note])=>({date,title,vet,note}))},
+      myAppts:s.appts.map((a,i)=>({...a,place:a.branch==='Online'?'Videollamada':'Sede '+a.branch,isTeleLive:a.branch==='Online'&&a.status==='Confirmada',join:()=>this.to('tele',{teleAppt:i,teleJoined:false}),reprog:()=>{const pi=PETS.findIndex(x=>x.name===a.pet);const si=SERVICES.findIndex(x=>x[0]===a.service);this.setState({reprog:i,bk:2,bkPet:pi<0?0:pi,bkService:si<0?0:si,bkDay:null,bkSlot:null});this.to('reservar')},...chip(a.status==='Confirmada'?'info':a.status==='Cancelada'?'mute':'ok'),canCancel:a.status==='Confirmada',cancel:()=>this.setState(x=>({appts:x.appts.map((y,j)=>j===i?{...y,status:'Cancelada'}:y)}))})),
+      orders:s.orders.map(o=>({...o,total:money(o.total),track:['Recibido','Preparando','En camino','Entregado'].map((label,i)=>({label,bg:i<=o.step?ACC:'#e6e3dc',fg:i<=o.step?'#1f1d1a':'#8a857c'}))})),
+      receipts:[...s.paidReceipts,['Boleta','B001-0485','05 dic 2026','Pedido P-10482',153.5],['Boleta','B001-0476','02 dic 2026','Consulta y vacuna · Luna',970],['Boleta','B001-0431','18 nov 2026','Pedido P-10391',45],['Boleta','B001-0419','15 nov 2026','Chequeo senior · Nala',320]].map(([type,id,date,concept,tot])=>({type,id,date,concept,total:money(tot)})),
+      chat:s.chat.map(([d,tx,who,time])=>({t:tx,who,time,align:d==='out'?'flex-end':'flex-start',bg:d==='out'?ACC:'#fff',fg:d==='out'?'#fff':'#1f1d1a'})),
+      draft:s.draft,onDraft:e=>this.setState({draft:e.target.value}),
+      sendChat:e=>{e.preventDefault();const tx=s.draft.trim();if(!tx)return;this.setState(x=>({draft:'',chat:[...x.chat,['out',tx,'Tú',now()]]}))},
+      profile:s.profile,onProfile:e=>{const {name,value}=e.target;this.setState(x=>({savedMsg:'',profile:{...x.profile,[name]:value}}))},
+      saveProfile:()=>this.setState(x=>({savedMsg:'Guardado.',verified:x.profile.email===x.origEmail?x.verified:false,origEmail:x.profile.email,status:x.profile.email!==x.origEmail?'Se ha enviado un enlace de verificación a tu nuevo correo.':''})),savedMsg:s.savedMsg,
+      prefs:[['Recordatorios de vacunas','WhatsApp 7 días antes'],['Recordatorio de citas','WhatsApp 24 h antes'],['Promociones de la tienda','Correo electrónico']].map(([n,d],i)=>({n,d,track:s.prefs[i]?ACC:'#d9d5cc',align:s.prefs[i]?'flex-end':'flex-start',toggle:()=>this.setState(x=>({prefs:x.prefs.map((v,j)=>j===i?!v:v)}))})),
+      cartOpen:s.cartOpen,
+      ...this.more(s,PETS,isTele)
+    };
+  }
+}
+</script>
+</body>
+</html>

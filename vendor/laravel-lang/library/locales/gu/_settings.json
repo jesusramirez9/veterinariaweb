@@ -1,0 +1,8 @@
+{
+    "excludes": [
+        "OK",
+        "CSV (.csv)",
+        "Excel (.xlsx)",
+        "Nova"
+    ]
+}

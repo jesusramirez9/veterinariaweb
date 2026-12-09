@@ -1,0 +1,1 @@
+<x-errors.page code="500" title="Algo salió mal" action="Reintentar" :href="route('inicio')">Tuvimos un problema en nuestros servidores. Ya estamos trabajando en ello; intenta de nuevo en unos minutos.</x-errors.page>

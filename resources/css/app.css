@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --color-paper: #f6f5f2;
+    --color-paper-2: #fbfaf8;
+    --color-sand: #efede8;
+    --color-line: #e6e3dc;
+    --color-line-2: #dedad2;
+    --color-line-soft: #f1eee9;
+    --color-ink: #1f1d1a;
+    --color-ink-2: #3d3a35;
+    --color-ink-3: #5c574f;
+    --color-muted: #6b665e;
+    --color-faint: #8a857c;
+    --color-night: #1f1d1a;
+    --color-night-2: #2c2a26;
+    --color-night-3: #33302b;
+    --color-night-text: #c9c4ba;
+
+    --color-brand-50: oklch(0.94 0.03 175);
+    --color-brand-100: oklch(0.86 0.05 175);
+    --color-brand-300: oklch(0.62 0.09 175);
+    --color-brand-500: oklch(0.48 0.09 175);
+    --color-brand-600: oklch(0.42 0.09 175);
+    --color-brand-700: oklch(0.38 0.09 175);
+
+    --color-ok-50: oklch(0.94 0.04 160);
+    --color-ok-500: oklch(0.6 0.12 155);
+    --color-ok-700: oklch(0.38 0.09 160);
+    --color-info-50: oklch(0.94 0.03 240);
+    --color-info-700: oklch(0.4 0.09 240);
+    --color-warn-50: oklch(0.95 0.05 80);
+    --color-warn-500: oklch(0.65 0.12 70);
+    --color-warn-700: oklch(0.45 0.1 70);
+    --color-bad-50: oklch(0.95 0.03 25);
+    --color-bad-500: oklch(0.55 0.14 25);
+    --color-bad-700: oklch(0.45 0.13 25);
+}
+
+@layer base {
+    body { @apply bg-paper text-ink font-sans antialiased; }
+    a { @apply text-brand-500 hover:text-brand-700; }
+    input, select, textarea, button { font: inherit; }
+}
+
+@utility striped {
+    background: repeating-linear-gradient(135deg, #ebe8e2 0 8px, #f3f1ec 8px 16px);
+}
+
+@utility striped-dark {
+    background: repeating-linear-gradient(135deg, #2c2a26 0 8px, #33302b 8px 16px);
+}
+
+[x-cloak] { display: none !important; }

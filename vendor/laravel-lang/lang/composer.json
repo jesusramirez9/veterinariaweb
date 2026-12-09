@@ -1,0 +1,36 @@
+{
+    "name": "laravel-lang/lang",
+    "description": "Translations by native speakers for the Laravel ecosystem",
+    "license": "MIT",
+    "keywords": [
+        "laravel-lang",
+        "i18n",
+        "localization",
+        "translations"
+    ],
+    "authors": [
+        {
+            "name": "Laravel-Lang Team",
+            "homepage": "https://github.com/Laravel-Lang"
+        },
+        {
+            "name": "Andrey Helldar",
+            "email": "helldar@dragon-code.pro"
+        }
+    ],
+    "homepage": "https://laravel-lang.com",
+    "support": {
+        "source": "https://github.com/Laravel-Lang/mona"
+    },
+    "require": {
+        "php": "^8.3",
+        "laravel-lang/library": "self.version",
+        "laravel-lang/publisher": "self.version"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}

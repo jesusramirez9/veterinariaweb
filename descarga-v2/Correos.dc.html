@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e6e0;font-family:Figtree,system-ui,sans-serif;color:#1f1d1a;-webkit-font-smoothing:antialiased}
+a{color:oklch(0.48 0.09 175)}a:hover{color:oklch(0.38 0.09 175)}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="max-width:1960px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:720px">
+    <h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em">Correos transaccionales · Clínica Huellas</h1>
+    <span style="font-size:15px;color:#5c574f;line-height:1.5">Plantillas a 600 px de ancho. Cada una indica la clase Mailable o Notification de Laravel que la envía.</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+    <sc-for list="{{ emails }}" as="m" hint-placeholder-count="5">
+      <div style="flex:0 1 600px;min-width:min(100%,360px);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:3px;padding:0 4px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b665e">{{ m.cls }}</span>
+          <span style="font-size:14px"><strong>Asunto:</strong> {{ m.subject }}</span>
+          <span style="font-size:13px;color:#6b665e">De: Clínica Huellas &lt;hola@huellas.vet&gt;</span>
+        </div>
+        <div style="background:#f6f5f2;border-radius:12px;padding:28px 20px">
+          <div style="max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px;padding:0 4px"><span style="width:28px;height:28px;border-radius:8px;background:oklch(0.62 0.09 175);display:grid;place-items:center;font-weight:700;color:#10201d;font-size:14px">V</span><span style="font-weight:600;font-size:15px">Clínica Huellas</span></div>
+            <div style="background:#fff;border-radius:12px;border:1px solid #e6e3dc;padding:32px;display:flex;flex-direction:column;gap:16px">
+              <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25">{{ m.title }}</h2>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#3d3a35">{{ m.intro }}</p>
+              <sc-if value="{{ m.hasRows }}">
+                <div style="display:flex;flex-direction:column;border-radius:10px;background:#f7f5f1;padding:6px 16px">
+                  <sc-for list="{{ m.rows }}" as="r"><div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ebe8e2;font-size:14px"><span style="color:#6b665e">{{ r.k }}</span><span style="font-weight:500;text-align:right">{{ r.v }}</span></div></sc-for>
+                </div>
+              </sc-if>
+              <span style="align-self:flex-start;white-space:nowrap;padding:13px 22px;border-radius:9px;background:oklch(0.48 0.09 175);color:#fff;font-size:15px;font-weight:600">{{ m.cta }}</span>
+              <p style="margin:0;font-size:13px;line-height:1.55;color:#6b665e">{{ m.note }}</p>
+            </div>
+            <div style="padding:0 8px;font-size:12px;line-height:1.6;color:#8a857c;display:flex;flex-direction:column;gap:2px">
+              <span>Clínica Veterinaria Huellas S.A.C. · RUC 20612345678 · Av. Arequipa 1450, Lince, Lima</span>
+              <span>Emergencias 24 h: 01 445 2020 · WhatsApp: 987 654 321</span>
+              <span>{{ m.footer }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const pref='Recibes este correo porque tienes una cuenta en Clínica Huellas. Gestiona tus notificaciones desde Mi perfil.';
+    const E=[
+      {cls:'Illuminate\\Auth\\Notifications\\VerifyEmail',subject:'Verifica tu correo electrónico',title:'Confirma tu correo, Ana',intro:'Gracias por crear tu cuenta. Confirma tu correo para reservar citas y ver el historial de tus mascotas.',cta:'Verificar mi correo',note:'El enlace vence en 60 minutos. Si no creaste esta cuenta, ignora este mensaje.',footer:'Correo de seguridad: se envía aunque hayas desactivado las notificaciones.'},
+      {cls:'Illuminate\\Auth\\Notifications\\ResetPassword',subject:'Restablece tu contraseña',title:'Restablece tu contraseña',intro:'Recibimos una solicitud para cambiar la contraseña de tu cuenta. Haz clic en el botón para crear una nueva.',cta:'Crear nueva contraseña',note:'El enlace vence en 60 minutos. Si no solicitaste el cambio, tu contraseña actual sigue siendo válida.',footer:'Correo de seguridad: se envía aunque hayas desactivado las notificaciones.'},
+      {cls:'App\\Notifications\\CitaConfirmada',subject:'Cita confirmada · Luna, viernes 11 de diciembre',title:'Tu cita está confirmada',intro:'Te esperamos con Luna. Llega 10 minutos antes y trae su carnet de vacunas si lo tienes en papel.',rows:[['Servicio','Limpieza dental'],['Fecha','Viernes 11 dic 2026 · 09:30'],['Sede','Centro · Av. Arequipa 1450, Lince'],['Veterinaria','Dra. Laura Méndez'],['Indicaciones','Ayuno de 8 horas']],cta:'Ver o reprogramar',note:'Puedes cancelar sin costo hasta 4 horas antes desde Mis citas.',footer:pref},
+      {cls:'App\\Mail\\PedidoConfirmado',subject:'Pedido P-10483 confirmado',title:'Recibimos tu pedido',intro:'Te avisaremos por WhatsApp cuando esté listo para recoger. Adjuntamos tu boleta electrónica.',rows:[['Pedido','P-10483'],['Productos','1 × Alimento renal 2 kg · 1 × Snacks dentales × 7'],['Entrega','Recojo en sede Centro'],['Pago','Yape'],['Total','S/ 153.50']],cta:'Seguir mi pedido',note:'Boleta B001-0486 adjunta en PDF y XML.',footer:pref},
+      {cls:'App\\Notifications\\RecordatorioVacuna',subject:'La vacuna séxtuple de Luna vence el 12 de diciembre',title:'Es momento del refuerzo de Luna',intro:'La vacuna séxtuple de Luna vence esta semana. Mantenerla al día la protege de moquillo, parvovirus y leptospirosis.',rows:[['Vacuna','Séxtuple (DHPPi+L)'],['Vence','12 dic 2026'],['Última aplicación','12 dic 2025']],cta:'Reservar vacunación',note:'Si ya la vacunaste en otra clínica, avísanos por WhatsApp para actualizar su carnet.',footer:pref}
+    ];
+    return {emails:E.map(m=>({...m,hasRows:!!m.rows,rows:(m.rows||[]).map(([k,v])=>({k,v}))}))};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Model;
+
+class Mascota extends Model
+{
+    protected $table = 'mascotas';
+
+    protected $guarded = [];
+
+    use SoftDeletes;
+
+    protected $casts = ['nacimiento' => 'date', 'peso_kg' => 'decimal:2'];
+
+    public function user(): BelongsTo { return $this->belongsTo(User::class); }
+    public function vacunas(): HasMany { return $this->hasMany(Vacuna::class)->latest('aplicada_en'); }
+    public function consultas(): HasMany { return $this->hasMany(Consulta::class)->latest('fecha'); }
+    public function citas(): HasMany { return $this->hasMany(Cita::class); }
+
+    public function edad(): string
+    {
+        if (! $this->nacimiento) {
+            return '—';
+        }
+        $meses = (int) $this->nacimiento->diffInMonths(now());
+
+        return $meses < 12 ? max($meses, 1).' meses' : intdiv($meses, 12).(intdiv($meses, 12) === 1 ? ' año' : ' años');
+    }
+}

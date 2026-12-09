@@ -1,0 +1,1 @@
+<x-errors.page code="429" title="Demasiados intentos" action="Volver a ingresar" :href="route('login')">Detectamos varios intentos seguidos. Espera 60 segundos antes de volver a intentarlo.</x-errors.page>

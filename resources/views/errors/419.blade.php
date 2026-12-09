@@ -1,0 +1,1 @@
+<x-errors.page code="419" title="Tu sesión expiró" action="Ingresar de nuevo" :href="route('login')">Por seguridad cerramos tu sesión después de un tiempo sin actividad. Vuelve a ingresar para continuar.</x-errors.page>

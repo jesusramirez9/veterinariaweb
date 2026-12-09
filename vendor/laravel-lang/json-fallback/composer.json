@@ -1,0 +1,35 @@
+{
+    "name": "laravel-lang/json-fallback",
+    "description": "Adds support for fallback JSON string translation",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "laravel-lang",
+        "i18n",
+        "json-fallback",
+        "localization"
+    ],
+    "authors": [
+        {
+            "name": "Andrey Helldar",
+            "email": "helldar@dragon-code.pro",
+            "homepage": "https://dragon-code.pro"
+        },
+        {
+            "name": "Felipe Dsdev",
+            "homepage": "https://github.com/felipe-dsdev"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^12.0 || ^13.0 || dev-master",
+        "illuminate/translation": "^12.0 || ^13.0 || dev-master",
+        "laravel-lang/exceptions": "self.version"
+    },
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "LaravelLang\\JsonFallback\\": "src/"
+        }
+    }
+}

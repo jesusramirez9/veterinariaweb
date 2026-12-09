@@ -1,0 +1,647 @@
+{
+    "af": {
+        "code": "ZA",
+        "native": "Suid-Afrika",
+        "localized": "EMzantsi Afrika"
+    },
+    "ak": {
+        "code": "GH",
+        "native": "Gaana",
+        "localized": "EGhana"
+    },
+    "am": {
+        "code": "ET",
+        "native": "ኢትዮጵያ",
+        "localized": "E-Ethiopia"
+    },
+    "ar": {
+        "code": "EG",
+        "native": "مصر",
+        "localized": "IYiputa"
+    },
+    "as": {
+        "code": "IN",
+        "native": "ভাৰত",
+        "localized": "E-Indiya"
+    },
+    "az": {
+        "code": "AZ",
+        "native": "Azərbaycan",
+        "localized": "E-Azerbaijan"
+    },
+    "be": {
+        "code": "BY",
+        "native": "Беларусь",
+        "localized": "EBelarus"
+    },
+    "bg": {
+        "code": "BG",
+        "native": "България",
+        "localized": "EBulgaria"
+    },
+    "bho": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "E-Indiya"
+    },
+    "bm": {
+        "code": "ML",
+        "native": "Mali",
+        "localized": "EMali"
+    },
+    "bn": {
+        "code": "BD",
+        "native": "বাংলাদেশ",
+        "localized": "EBangladesh"
+    },
+    "bs": {
+        "code": "BA",
+        "native": "Bosna i Hercegovina",
+        "localized": "EBosnia & Herzegovina"
+    },
+    "ca": {
+        "code": "ES",
+        "native": "Espanya",
+        "localized": "ESpain"
+    },
+    "ceb": {
+        "code": "PH",
+        "native": "Pilipinas",
+        "localized": "EPhilippines"
+    },
+    "ckb": {
+        "code": "IQ",
+        "native": "عێراق",
+        "localized": "E-Iraq"
+    },
+    "cs": {
+        "code": "CZ",
+        "native": "Česko",
+        "localized": "ECzechia"
+    },
+    "cy": {
+        "code": "GB",
+        "native": "Y Deyrnas Unedig",
+        "localized": "E-United Kingdom"
+    },
+    "da": {
+        "code": "DK",
+        "native": "Danmark",
+        "localized": "EDenmark"
+    },
+    "de": {
+        "code": "DE",
+        "native": "Deutschland",
+        "localized": "EJamani"
+    },
+    "de_AT": {
+        "code": "AT",
+        "native": "Österreich",
+        "localized": "E-Austria"
+    },
+    "de_CH": {
+        "code": "CH",
+        "native": "Schweiz",
+        "localized": "ESwitzerland"
+    },
+    "doi": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "E-Indiya"
+    },
+    "ee": {
+        "code": "GH",
+        "native": "Ghana nutome",
+        "localized": "EGhana"
+    },
+    "el": {
+        "code": "GR",
+        "native": "Ελλάδα",
+        "localized": "EGreece"
+    },
+    "en": {
+        "code": "US",
+        "native": "United States",
+        "localized": "EMelika"
+    },
+    "en_CA": {
+        "code": "CA",
+        "native": "Canada",
+        "localized": "EKhanada"
+    },
+    "eo": {
+        "code": "001",
+        "native": "Mondo",
+        "localized": "Ihlabathi"
+    },
+    "es": {
+        "code": "ES",
+        "native": "España",
+        "localized": "ESpain"
+    },
+    "et": {
+        "code": "EE",
+        "native": "Eesti",
+        "localized": "E-Estonia"
+    },
+    "eu": {
+        "code": "ES",
+        "native": "Espainia",
+        "localized": "ESpain"
+    },
+    "fa": {
+        "code": "IR",
+        "native": "ایران",
+        "localized": "E-Iran"
+    },
+    "fi": {
+        "code": "FI",
+        "native": "Suomi",
+        "localized": "EFinland"
+    },
+    "fil": {
+        "code": "PH",
+        "native": "Pilipinas",
+        "localized": "EPhilippines"
+    },
+    "fr": {
+        "code": "FR",
+        "native": "France",
+        "localized": "EFrance"
+    },
+    "fy": {
+        "code": "NL",
+        "native": "Nederlân",
+        "localized": "ENetherlands"
+    },
+    "ga": {
+        "code": "IE",
+        "native": "Éire",
+        "localized": "E-Ireland"
+    },
+    "gd": {
+        "code": "GB",
+        "native": "An Rìoghachd Aonaichte",
+        "localized": "E-United Kingdom"
+    },
+    "gl": {
+        "code": "ES",
+        "native": "España",
+        "localized": "ESpain"
+    },
+    "gu": {
+        "code": "IN",
+        "native": "ભારત",
+        "localized": "E-Indiya"
+    },
+    "ha": {
+        "code": "NG",
+        "native": "Nijeriya",
+        "localized": "ENigeria"
+    },
+    "haw": {
+        "code": "US",
+        "native": "ʻAmelika Hui Pū ʻIa",
+        "localized": "EMelika"
+    },
+    "he": {
+        "code": "IL",
+        "native": "ישראל",
+        "localized": "E-Israel"
+    },
+    "hi": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "E-Indiya"
+    },
+    "hr": {
+        "code": "HR",
+        "native": "Hrvatska",
+        "localized": "ECroatia"
+    },
+    "ht": {
+        "code": "HT",
+        "native": "Haïti",
+        "localized": "EHaiti"
+    },
+    "hu": {
+        "code": "HU",
+        "native": "Magyarország",
+        "localized": "EHungary"
+    },
+    "hy": {
+        "code": "AM",
+        "native": "Հայաստան",
+        "localized": "E-Armenia"
+    },
+    "id": {
+        "code": "ID",
+        "native": "Indonesia",
+        "localized": "E-Indonesia"
+    },
+    "ig": {
+        "code": "NG",
+        "native": "Naịjịrịa",
+        "localized": "ENigeria"
+    },
+    "is": {
+        "code": "IS",
+        "native": "Ísland",
+        "localized": "E-Iceland"
+    },
+    "it": {
+        "code": "IT",
+        "native": "Italia",
+        "localized": "E-Italy"
+    },
+    "ja": {
+        "code": "JP",
+        "native": "日本",
+        "localized": "EJapan"
+    },
+    "ka": {
+        "code": "GE",
+        "native": "საქართველო",
+        "localized": "EGeorgia"
+    },
+    "kk": {
+        "code": "KZ",
+        "native": "Қазақстан",
+        "localized": "EKazakhstan"
+    },
+    "km": {
+        "code": "KH",
+        "native": "កម្ពុជា",
+        "localized": "ECambodia"
+    },
+    "kn": {
+        "code": "IN",
+        "native": "ಭಾರತ",
+        "localized": "E-Indiya"
+    },
+    "ko": {
+        "code": "KR",
+        "native": "대한민국",
+        "localized": "EMzantsi Korea"
+    },
+    "ku": {
+        "code": "TR",
+        "native": "Tirkiye",
+        "localized": "ETurkey"
+    },
+    "ky": {
+        "code": "KG",
+        "native": "Кыргызстан",
+        "localized": "EKyrgyzstan"
+    },
+    "lb": {
+        "code": "LU",
+        "native": "Lëtzebuerg",
+        "localized": "ELuxembourg"
+    },
+    "lg": {
+        "code": "UG",
+        "native": "Yuganda",
+        "localized": "E-Uganda"
+    },
+    "ln": {
+        "code": "CD",
+        "native": "Republíki ya Kongó Demokratíki",
+        "localized": "ECongo -Kinshasa"
+    },
+    "lo": {
+        "code": "LA",
+        "native": "ລາວ",
+        "localized": "ELaos"
+    },
+    "lt": {
+        "code": "LT",
+        "native": "Lietuva",
+        "localized": "ELithuania"
+    },
+    "lv": {
+        "code": "LV",
+        "native": "Latvija",
+        "localized": "ELatvia"
+    },
+    "mai": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "E-Indiya"
+    },
+    "mg": {
+        "code": "MG",
+        "native": "Madagasikara",
+        "localized": "EMadagascar"
+    },
+    "mi": {
+        "code": "NZ",
+        "native": "Aotearoa",
+        "localized": "ENew Zealand"
+    },
+    "mk": {
+        "code": "MK",
+        "native": "Северна Македонија",
+        "localized": "EMntla Macedonia"
+    },
+    "ml": {
+        "code": "IN",
+        "native": "ഇന്ത്യ",
+        "localized": "E-Indiya"
+    },
+    "mn": {
+        "code": "MN",
+        "native": "Монгол",
+        "localized": "EMongolia"
+    },
+    "mni_Mtei": {
+        "code": "IN",
+        "native": "India",
+        "localized": "E-Indiya"
+    },
+    "mr": {
+        "code": "IN",
+        "native": "भारत",
+        "localized": "E-Indiya"
+    },
+    "ms": {
+        "code": "MY",
+        "native": "Malaysia",
+        "localized": "EMalaysia"
+    },
+    "mt": {
+        "code": "MT",
+        "native": "Malta",
+        "localized": "EMalta"
+    },
+    "my": {
+        "code": "MM",
+        "native": "မြန်မာ",
+        "localized": "EMyanmar (Burma)"
+    },
+    "nb": {
+        "code": "NO",
+        "native": "Norge",
+        "localized": "ENorway"
+    },
+    "ne": {
+        "code": "NP",
+        "native": "नेपाल",
+        "localized": "ENepal"
+    },
+    "nl": {
+        "code": "NL",
+        "native": "Nederland",
+        "localized": "ENetherlands"
+    },
+    "nn": {
+        "code": "NO",
+        "native": "Noreg",
+        "localized": "ENorway"
+    },
+    "oc": {
+        "code": "FR",
+        "native": "Fr",
+        "localized": "EFrance"
+    },
+    "om": {
+        "code": "ET",
+        "native": "Itoophiyaa",
+        "localized": "E-Ethiopia"
+    },
+    "or": {
+        "code": "IN",
+        "native": "ଭାରତ",
+        "localized": "E-Indiya"
+    },
+    "pa": {
+        "code": "IN",
+        "native": "ਭਾਰਤ",
+        "localized": "E-Indiya"
+    },
+    "pl": {
+        "code": "PL",
+        "native": "Polska",
+        "localized": "EPoland"
+    },
+    "ps": {
+        "code": "AF",
+        "native": "افغانستان",
+        "localized": "E-Afghanistan"
+    },
+    "pt": {
+        "code": "BR",
+        "native": "Brasil",
+        "localized": "EBrazil"
+    },
+    "pt_BR": {
+        "code": "BR",
+        "native": "Brasil",
+        "localized": "EBrazil"
+    },
+    "qu": {
+        "code": "PE",
+        "native": "Perú",
+        "localized": "EPeru"
+    },
+    "ro": {
+        "code": "RO",
+        "native": "România",
+        "localized": "ERomania"
+    },
+    "ru": {
+        "code": "RU",
+        "native": "Россия",
+        "localized": "ERashiya"
+    },
+    "rw": {
+        "code": "RW",
+        "native": "U Rwanda",
+        "localized": "ERwanda"
+    },
+    "sa": {
+        "code": "IN",
+        "native": "भारतः",
+        "localized": "E-Indiya"
+    },
+    "sc": {
+        "code": "IT",
+        "native": "Itàlia",
+        "localized": "E-Italy"
+    },
+    "sd": {
+        "code": "PK",
+        "native": "پاڪستان",
+        "localized": "EPakistan"
+    },
+    "si": {
+        "code": "LK",
+        "native": "ශ්‍රී ලංකාව",
+        "localized": "ESri Lanka"
+    },
+    "sk": {
+        "code": "SK",
+        "native": "Slovensko",
+        "localized": "ESlovakia"
+    },
+    "sl": {
+        "code": "SI",
+        "native": "Slovenija",
+        "localized": "ESlovenia"
+    },
+    "sn": {
+        "code": "ZW",
+        "native": "Zimbabwe",
+        "localized": "EZimbabwe"
+    },
+    "so": {
+        "code": "SO",
+        "native": "Soomaaliya",
+        "localized": "ESomalia"
+    },
+    "sq": {
+        "code": "AL",
+        "native": "Shqipëri",
+        "localized": "E-Albania"
+    },
+    "sr_Cyrl": {
+        "code": "RS",
+        "native": "Србија",
+        "localized": "ESerbia"
+    },
+    "sr_Latn": {
+        "code": "RS",
+        "native": "Serbia",
+        "localized": "ESerbia"
+    },
+    "sr_Latn_ME": {
+        "code": "ME",
+        "native": "Montenegro",
+        "localized": "EMontenegro"
+    },
+    "su": {
+        "code": "ID",
+        "native": "Indonesia",
+        "localized": "E-Indonesia"
+    },
+    "sv": {
+        "code": "SE",
+        "native": "Sverige",
+        "localized": "ESweden"
+    },
+    "sw": {
+        "code": "TZ",
+        "native": "Tanzania",
+        "localized": "ETanzania"
+    },
+    "ta": {
+        "code": "IN",
+        "native": "இந்தியா",
+        "localized": "E-Indiya"
+    },
+    "te": {
+        "code": "IN",
+        "native": "భారతదేశం",
+        "localized": "E-Indiya"
+    },
+    "tg": {
+        "code": "TJ",
+        "native": "Тоҷикистон",
+        "localized": "ETajikistan"
+    },
+    "th": {
+        "code": "TH",
+        "native": "ไทย",
+        "localized": "EThailand"
+    },
+    "ti": {
+        "code": "ET",
+        "native": "ኢትዮጵያ",
+        "localized": "E-Ethiopia"
+    },
+    "tk": {
+        "code": "TM",
+        "native": "Türkmenistan",
+        "localized": "ETurkmenistan"
+    },
+    "tl": {
+        "code": "PH",
+        "native": "Philippines",
+        "localized": "EPhilippines"
+    },
+    "tr": {
+        "code": "TR",
+        "native": "Türkiye",
+        "localized": "ETurkey"
+    },
+    "tt": {
+        "code": "RU",
+        "native": "Россия",
+        "localized": "ERashiya"
+    },
+    "ug": {
+        "code": "CN",
+        "native": "جۇڭگو",
+        "localized": "ETshayina"
+    },
+    "uk": {
+        "code": "UA",
+        "native": "Україна",
+        "localized": "E-Ukraine"
+    },
+    "ur": {
+        "code": "PK",
+        "native": "پاکستان",
+        "localized": "EPakistan"
+    },
+    "uz_Cyrl": {
+        "code": "UZ",
+        "native": "Uzbekistan",
+        "localized": "E-Uzbekistan"
+    },
+    "uz_Latn": {
+        "code": "UZ",
+        "native": "Oʻzbekiston",
+        "localized": "E-Uzbekistan"
+    },
+    "vi": {
+        "code": "VN",
+        "native": "Việt Nam",
+        "localized": "EVietnam"
+    },
+    "xh": {
+        "code": "ZA",
+        "native": "EMzantsi Afrika",
+        "localized": "EMzantsi Afrika"
+    },
+    "yi": {
+        "code": "001",
+        "native": "וועלט",
+        "localized": "Ihlabathi"
+    },
+    "yo": {
+        "code": "NG",
+        "native": "Nàìjíríà",
+        "localized": "ENigeria"
+    },
+    "zh_CN": {
+        "code": "CN",
+        "native": "中国",
+        "localized": "ETshayina"
+    },
+    "zh_HK": {
+        "code": "HK",
+        "native": "中国香港特别行政区",
+        "localized": "EHong Kong SAR China"
+    },
+    "zh_TW": {
+        "code": "TW",
+        "native": "台湾",
+        "localized": "ETaiwan"
+    },
+    "zu": {
+        "code": "ZA",
+        "native": "Iningizimu Afrika",
+        "localized": "EMzantsi Afrika"
+    }
+}
